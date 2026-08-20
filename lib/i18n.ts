@@ -31,8 +31,13 @@ export const DICT = {
     home: { es: "Inicio", en: "Home" },
     about: { es: "Sobre mí", en: "About me" },
     stack: { es: "Stack", en: "Stack" },
+    services: { es: "Servicios", en: "Services" },
     experience: { es: "Experiencia", en: "Experience" },
+    certifications: { es: "Certificaciones", en: "Certifications" },
     education: { es: "Educación", en: "Education" },
+    awards: { es: "Premios", en: "Awards" },
+    testimonials: { es: "Testimonios", en: "Testimonials" },
+    extracurriculars: { es: "Extracurriculares", en: "Extracurriculars" },
     publications: { es: "Publicaciones", en: "Publications" },
     project: { es: "Proyecto", en: "Project" },
     contact: { es: "Contacto", en: "Contact" },
@@ -46,8 +51,8 @@ export const DICT = {
   hero: {
     greeting: { es: "Hola, soy", en: "Hi, I am" },
     roleLine: {
-      es: "Software Developer • Full Stack • Flutter.",
-      en: "Software Developer • Full Stack • Flutter.",
+      es: "Aspiring Software Developer • Aspiring Full Stack Developer • Flutter.",
+      en: "Aspiring Software Developer • Aspiring Full Stack Developer • Flutter.",
     },
     tagline: {
       es: "Especializado en aplicaciones frontend, backend y Flutter.",
@@ -68,8 +73,8 @@ export const DICT = {
       en: "A little bit about who I am.",
     },
     body1: {
-      es: "I am Janarthanan, a Pre-final Year Computer Science and Engineering student currently pursuing my Bachelor’s degree at Annai Mira College of Engineering and Technology, Vellore.",
-      en: "I am Janarthanan, a Pre-final Year Computer Science and Engineering student currently pursuing my Bachelor’s degree at Annai Mira College of Engineering and Technology, Vellore.",
+      es: "I am Janarthanan, a Final Year Computer Science and Engineering student currently pursuing my Bachelor’s degree at Annai Mira College of Engineering and Technology, Vellore.",
+      en: "I am Janarthanan, a Final Year Computer Science and Engineering student currently pursuing my Bachelor’s degree at Annai Mira College of Engineering and Technology, Vellore.",
     },
     body2: {
       es: "I specialize in Frontend Development and work as a Freelance Frontend Developer, building responsive, visually appealing, and user-friendly web interfaces using HTML, CSS, JavaScript, and Bootstrap.",
@@ -82,6 +87,13 @@ export const DICT = {
     body4: {
       es: "As a final year student, I am actively seeking internship opportunities and freelance projects to gain hands-on industry experience and grow as a professional software developer.",
       en: "As a final year student, I am actively seeking internship opportunities and freelance projects to gain hands-on industry experience and grow as a professional software developer.",
+    },
+  },
+  services: {
+    title: { es: "Services", en: "Services" },
+    subtitle: {
+      es: "Lo que ofrezco.",
+      en: "What I offer.",
     },
   },
   stack: {
@@ -101,13 +113,41 @@ export const DICT = {
       es: "Mi trayectoria profesional.",
       en: "My professional journey.",
     },
-    certificate: { es: "Ver Certificado", en: "View Certificate" },
+  },
+  certifications: {
+    title: { es: "Certifications", en: "Certifications" },
+    subtitle: {
+      es: "Mis credenciales y aprendizaje continuo.",
+      en: "My credentials and continuous learning.",
+    },
+    view: { es: "Ver Certificado", en: "View Certificate" },
   },
   education: {
     title: { es: "Education", en: "Education" },
     subtitle: {
       es: "Mi formación académica.",
       en: "My academic background.",
+    },
+  },
+  awards: {
+    title: { es: "Awards & Hackathons", en: "Awards & Hackathons" },
+    subtitle: {
+      es: "Logros y reconocimientos competitivos.",
+      en: "Competitive achievements and recognition.",
+    },
+  },
+  testimonials: {
+    title: { es: "Testimonials", en: "Testimonials" },
+    subtitle: {
+      es: "Recomendaciones de mis roles anteriores.",
+      en: "Recommendations from my previous roles.",
+    },
+  },
+  extracurriculars: {
+    title: { es: "Extracurriculars & Leadership", en: "Extracurriculars & Leadership" },
+    subtitle: {
+      es: "Mis roles en clubes y trabajo voluntario.",
+      en: "My roles in clubs and volunteer work.",
     },
   },
   publications: {

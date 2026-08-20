@@ -133,6 +133,15 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posZ: 0,
     scale: 0.85,
   },
+  activity: {
+    yaw: Math.PI * 0.3,
+    pitch: Math.PI * 0.15,
+    roll: -0.05,
+    posX: 1.2,
+    posY: -0.2,
+    posZ: 0,
+    scale: 0.85,
+  },
   // Contact — mirrors the hero pose (same yaw/pitch/roll and scale) but
   // pushed to the right so the "¿Hablamos?" copy can sit on the left. The
   // Keyboard component also reuses the hero-style cinematic idle swing
@@ -467,17 +476,10 @@ function Keycap({
     [icon.path, icon.hex]
   );
 
-  // Stable THREE.Color objects so useFrame can lerp in place (no garbage
-  // per-tick). Recomputed whenever the season accent changes.
-  const whiteColor = useMemo(() => new THREE.Color("#ffffff"), []);
-  const accentColor = useMemo(() => new THREE.Color(accent), [accent]);
-  // Tinted white for the plastic body — keeps the "white keycap with a
-  // hint of the season" look without going cartoonishly saturated.
-  const bodyTint = useMemo(() => {
-    const c = new THREE.Color(accent);
-    c.lerp(whiteColor, 0.25);
-    return c;
-  }, [accent, whiteColor]);
+  // Stable THREE.Color objects for the dark theme.
+  const baseColor = useMemo(() => new THREE.Color("#111111"), []);
+  const accentColor = useMemo(() => new THREE.Color("#ffffff"), []);
+  const bodyTint = useMemo(() => new THREE.Color("#222222"), []);
 
   useEffect(() => {
     return () => iconTexture.dispose();
@@ -532,16 +534,13 @@ function Keycap({
         targetIntensity,
         0.15
       );
-      // Emissive COLOUR lerps white → season accent so highlighted keys
-      // glow in the current theme (blue in winter, green in spring, …).
+      // Emissive COLOUR lerps from base dark to subtle white
       matRef.current.emissive
-        .copy(whiteColor)
-        .lerp(accentColor, liftAmp.current);
-      // Body tint pushes clearly toward the accent so the key reads as
-      // "tinted white" (e.g. an icy blue-white in winter) rather than pure
-      // plastic when lifted.
+        .copy(baseColor)
+        .lerp(accentColor, liftAmp.current * 0.3);
+      // Body tint pushes toward a slightly lighter grey when lifted.
       matRef.current.color
-        .copy(whiteColor)
+        .copy(baseColor)
         .lerp(bodyTint, liftAmp.current);
     }
   });
@@ -581,14 +580,14 @@ function Keycap({
         >
           <meshPhysicalMaterial
             ref={matRef}
-            color="#ffffff"
+            color="#111111"
             transmission={0}
-            roughness={0.32}
-            clearcoat={isMobile ? 0 : 0.5}
-            clearcoatRoughness={0.18}
-            metalness={0}
-            emissive="#ffffff"
-            emissiveIntensity={0.3}
+            roughness={0.5}
+            clearcoat={isMobile ? 0 : 0.2}
+            clearcoatRoughness={0.4}
+            metalness={0.1}
+            emissive="#111111"
+            emissiveIntensity={0.2}
           />
         </mesh>
         <mesh
@@ -770,13 +769,11 @@ function Keyboard({ mobile }: { mobile: boolean }) {
     <>
       <group ref={ref}>
         <mesh geometry={baseGeom}>
-          {/* Solid matte plastic — color prop controls the tone directly.
-              No transmission/clearcoat so the white environment doesn't
-              wash it out to grey. */}
+          {/* Solid matte black plastic. */}
           <meshStandardMaterial
-            color={palette.keyboardBase}
-            roughness={0.6}
-            metalness={0}
+            color="#050505"
+            roughness={0.8}
+            metalness={0.2}
           />
         </mesh>
         {keycaps}

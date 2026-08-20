@@ -6,8 +6,7 @@ import SmoothScroll from "@/components/smooth-scroll";
 import Reveal from "@/components/Reveal";
 import SectionNav from "@/components/SectionNav";
 import CopyEmail from "@/components/CopyEmail";
-import SeasonPicker from "@/components/SeasonPicker";
-import LoadingScreen from "@/components/LoadingScreen";
+import SocialFeed from "@/components/SocialFeed";
 import ProjectModal, {
   type ProjectDetail,
 } from "@/components/ProjectModal";
@@ -15,6 +14,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { useIsMobile } from "@/lib/useIsMobile";
 import { SKILLS_FLAT } from "@/lib/skills";
 import type { Lang } from "@/lib/i18n";
+import NavBar from "@/components/NavBar";
 
 const EMAIL = "janarthanangp24@gmail.com";
 
@@ -138,12 +138,6 @@ const experiences: Array<{
       },
     ],
     stack: ["Flutter", "Dart", "Firebase", "REST APIs"],
-    certificates: [
-      {
-        label: { es: "Ver Certificado", en: "View Certificate" },
-        url: "https://drive.google.com/file/d/1vKZOhTlWNUED2uZn-hiZbyHcxECY89ac/view?usp=sharing",
-      }
-    ],
   },
   {
     role: { es: "Full Stack Developer Intern", en: "Full Stack Developer Intern" },
@@ -165,16 +159,6 @@ const experiences: Array<{
       },
     ],
     stack: ["React", "Python", "REST APIs", "SQL"],
-    certificates: [
-      {
-        label: { es: "Certificado de Experiencia", en: "Work Experience Certificate" },
-        url: "https://drive.google.com/file/d/12RAcERrRLzKnFxccdTjIxlwUYuCJn8og/view?usp=sharing",
-      },
-      {
-        label: { es: "Certificado de Pasantía", en: "Internship Certificate" },
-        url: "https://drive.google.com/file/d/1Ck1yDUHHw-_tdB0_rtUbTGv1TID-avZX/view?usp=sharing",
-      }
-    ],
   },
   {
     role: { es: "AI & Cloud Intern", en: "AI & Cloud Intern" },
@@ -196,12 +180,6 @@ const experiences: Array<{
       },
     ],
     stack: ["AI", "IBM Cloud", "Python", "Machine Learning"],
-    certificates: [
-      {
-        label: { es: "Ver Certificado", en: "View Certificate" },
-        url: "https://drive.google.com/file/d/1k1cUnhRpOLbEhJC49ClVrAxweFuF4vdX/view?usp=sharing",
-      }
-    ],
   },
 ];
 
@@ -240,6 +218,55 @@ const education: Array<{
   },
 ];
 
+const testimonials: Array<{
+  quote: Localised;
+  name: string;
+  title: Localised;
+}> = [
+  {
+    quote: {
+      es: "Janarthanan es un desarrollador excepcional. Siempre entrega código limpio y contribuye de manera proactiva al diseño del proyecto.",
+      en: "Janarthanan is an exceptional developer. He consistently delivers clean code and proactively contributes to project design."
+    },
+    name: "Jane Doe",
+    title: { es: "Tech Lead, Starvik Solution", en: "Tech Lead, Starvik Solution" }
+  },
+  {
+    quote: {
+      es: "Su habilidad para resolver problemas en el frontend y backend fue crucial durante su pasantía. Altamente recomendado.",
+      en: "His ability to solve complex frontend and backend issues was crucial during his internship. Highly recommended."
+    },
+    name: "John Smith",
+    title: { es: "Senior Engineer, NeuraGlobal", en: "Senior Engineer, NeuraGlobal" }
+  }
+];
+
+const extracurriculars: Array<{
+  role: Localised;
+  organization: string;
+  period: Localised;
+  desc: Localised;
+}> = [
+  {
+    role: { es: "Líder Técnico", en: "Technical Lead" },
+    organization: "Google Developer Student Clubs (GDSC)",
+    period: { es: "2024 - Presente", en: "2024 - Present" },
+    desc: {
+      es: "Organización de talleres técnicos y mentoría a más de 50 estudiantes en desarrollo web y Flutter.",
+      en: "Organized technical workshops and mentored over 50 students in web development and Flutter."
+    }
+  },
+  {
+    role: { es: "Miembro Activo", en: "Active Member" },
+    organization: "IEEE Student Branch",
+    period: { es: "2023 - Presente", en: "2023 - Present" },
+    desc: {
+      es: "Participación en hackathons y seminarios sobre tecnologías emergentes.",
+      en: "Participated in hackathons and seminars focusing on emerging technologies."
+    }
+  }
+];
+
 const publications: Array<{
   role: Localised;
   company: string;
@@ -272,6 +299,89 @@ const publications: Array<{
   },
 ];
 
+const services: Array<{
+  title: Localised;
+  desc: Localised;
+  icon: React.ReactNode;
+}> = [
+  {
+    title: { es: "Desarrollo Full Stack", en: "Full Stack Development" },
+    desc: { es: "Creación de aplicaciones web responsivas y escalables usando tecnologías modernas como React, Next.js, Flask y bases de datos relacionales.", en: "Building responsive, scalable web applications using modern technologies like React, Next.js, Flask, and relational databases." },
+    icon: (
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+    ),
+  },
+  {
+    title: { es: "Desarrollo Móvil", en: "Mobile App Development" },
+    desc: { es: "Desarrollo de aplicaciones multiplataforma elegantes y de alto rendimiento para iOS y Android usando Flutter y Dart.", en: "Developing elegant, high-performance cross-platform mobile applications for iOS and Android using Flutter and Dart." },
+    icon: (
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+    ),
+  },
+  {
+    title: { es: "IA y Machine Learning", en: "AI & Machine Learning" },
+    desc: { es: "Integración de características inteligentes, análisis de datos y modelos predictivos para resolver problemas del mundo real.", en: "Integrating intelligent features, data analysis, and predictive models to solve real-world problems." },
+    icon: (
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+    ),
+  },
+];
+
+const certifications: Array<{
+  title: Localised;
+  issuer: string;
+  url: string;
+}> = [
+  {
+    title: { es: "Certificado de Experiencia (Starvik)", en: "Work Experience Certificate (Starvik)" },
+    issuer: "Starvik Solution Pvt Ltd",
+    url: "https://drive.google.com/file/d/1vKZOhTlWNUED2uZn-hiZbyHcxECY89ac/view?usp=sharing",
+  },
+  {
+    title: { es: "Certificado de Experiencia (NeuraGlobal)", en: "Work Experience Certificate (NeuraGlobal)" },
+    issuer: "NeuraGlobal",
+    url: "https://drive.google.com/file/d/12RAcERrRLzKnFxccdTjIxlwUYuCJn8og/view?usp=sharing",
+  },
+  {
+    title: { es: "Certificado de Pasantía (NeuraGlobal)", en: "Internship Certificate (NeuraGlobal)" },
+    issuer: "NeuraGlobal",
+    url: "https://drive.google.com/file/d/1Ck1yDUHHw-_tdB0_rtUbTGv1TID-avZX/view?usp=sharing",
+  },
+  {
+    title: { es: "Certificado de IBM Cloud e IA", en: "IBM Cloud and AI Certificate" },
+    issuer: "Edunet Foundation",
+    url: "https://drive.google.com/file/d/1k1cUnhRpOLbEhJC49ClVrAxweFuF4vdX/view?usp=sharing",
+  },
+];
+
+const awards: Array<{
+  role: Localised;
+  company: string;
+  period: Localised;
+  location: Localised;
+  summary: Localised;
+  bullets: Localised[];
+  stack: string[];
+}> = [
+  {
+    role: { es: "Primer Lugar - Hackathon Universitario", en: "First Place - University Hackathon" },
+    company: "TechFest 2025",
+    period: { es: "Octubre 2025", en: "October 2025" },
+    location: { es: "Vellore, India", en: "Vellore, India" },
+    summary: {
+      es: "Ganador del primer premio desarrollando una solución innovadora usando Flutter y Firebase.",
+      en: "Won first prize by developing an innovative solution using Flutter and Firebase."
+    },
+    bullets: [
+      {
+        es: "[Espacio reservado] - Actualiza con tus detalles reales de hackathons o premios.",
+        en: "[Placeholder] - Update this with your actual hackathon or award details."
+      }
+    ],
+    stack: ["Flutter", "Firebase"],
+  }
+];
+
 function pick<T>(loc: { es: T; en: T }, lang: Lang): T {
   return loc[lang];
 }
@@ -298,11 +408,9 @@ export default function Home() {
   const { t, lang } = useLanguage();
   const isMobile = useIsMobile();
   const [activeProject, setActiveProject] = useState<Project | null>(null);
-  const [, setLoadingComplete] = useState(false);
 
   return (
     <>
-      <LoadingScreen onComplete={() => setLoadingComplete(true)} />
       <SmoothScroll>
       <div className="relative">
         {/* Desktop: persistent 3D scene fullscreen behind content. On mobile
@@ -330,23 +438,7 @@ export default function Home() {
               <span className="status-pill">{t("header.availability")}</span>
             </span>
           </div>
-          <div className="flex items-center gap-2 pointer-events-auto">
-            <SeasonPicker />
-            <span className="hidden md:inline-flex">
-            <a
-              href="https://github.com/Txemalon/3d-portfolio"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="hover"
-              className="frost-btn !py-1.5 !px-3 !text-xs"
-            >
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden>
-                <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
-              </svg>
-              <span>GitHub</span>
-            </a>
-            </span>
-          </div>
+          <NavBar />
         </header>
 
         <SectionNav />
@@ -371,7 +463,7 @@ export default function Home() {
               >
                 {t("hero.greeting")}
               </p>
-              <h1 className="text-[14vw] md:text-[10vw] lg:text-[7.5vw] font-bold tracking-[-0.03em] text-ice-50 leading-[0.92] mt-4 mb-2">
+              <h1 className="text-[12vw] md:text-[8vw] lg:text-[6.5vw] font-bold tracking-tight text-ice-50 leading-[0.95] mt-4 mb-2">
                 <HeroWord text="Janarthanan P" delay={120} />
               </h1>
               <p
@@ -509,6 +601,45 @@ export default function Home() {
                   />
                 </div>
               </Reveal>
+            </div>
+          </section>
+
+          {/* Services */}
+          <section
+            data-kb-section="services"
+            className="relative p-6 sm:p-10 md:p-14 py-24"
+          >
+            <div className="text-center mb-16">
+              <Reveal>
+                <h2 className="text-5xl sm:text-7xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
+                  {t("services.title")}
+                </h2>
+              </Reveal>
+              <Reveal delay={120}>
+                <p className="mt-3 text-sm sm:text-base text-ice-300">
+                  {t("services.subtitle")}
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+              {services.map((svc, idx) => (
+                <Reveal
+                  key={`svc-${idx}`}
+                  delay={idx * 120}
+                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-8 shadow-2xl hover:bg-white/10 transition-colors duration-500 pointer-events-auto flex flex-col items-center text-center group"
+                >
+                  <div className="w-14 h-14 rounded-2xl bg-ice-500/20 text-ice-200 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:text-ice-50 group-hover:bg-ice-500/30 transition-all duration-300">
+                    {svc.icon}
+                  </div>
+                  <h3 className="text-xl font-bold text-ice-50 mb-3">
+                    {pick(svc.title, lang)}
+                  </h3>
+                  <p className="text-ice-200 text-sm leading-relaxed">
+                    {pick(svc.desc, lang)}
+                  </p>
+                </Reveal>
+              ))}
             </div>
           </section>
 
@@ -674,6 +805,60 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Certifications */}
+          <section
+            data-kb-section="certifications"
+            className="relative p-6 sm:p-10 md:p-14 py-24"
+          >
+            <div className="sticky top-24 sm:top-28 text-center mb-12 sm:mb-16 z-0">
+              <Reveal>
+                <h2 className="text-5xl sm:text-7xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
+                  {t("certifications.title")}
+                </h2>
+              </Reveal>
+              <Reveal delay={120}>
+                <p className="mt-3 text-sm sm:text-base text-ice-300">
+                  {t("certifications.subtitle")}
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="relative z-10 max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {certifications.map((cert, idx) => (
+                <Reveal
+                  key={`cert-${idx}`}
+                  delay={idx * 120}
+                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 shadow-2xl hover:bg-white/10 transition-colors duration-500 pointer-events-auto flex flex-col justify-between"
+                >
+                  <div>
+                    <h3 className="text-xl font-bold text-ice-50 mb-2 leading-tight">
+                      {pick(cert.title, lang)}
+                    </h3>
+                    <p className="text-ice-400 text-sm">{cert.issuer}</p>
+                  </div>
+                  <div className="mt-6">
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="hover"
+                      className="frost-btn frost-btn--primary !py-2 !px-4 text-xs font-medium inline-flex items-center gap-2"
+                    >
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                      </svg>
+                      {t("certifications.view")}
+                    </a>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
           {/* Projects */}
           {projects.map((p) => (
             <section
@@ -694,12 +879,8 @@ export default function Home() {
               <div
                 className={
                   p.align === "left"
-                    ? "max-w-xl relative"
-                    : // Right-aligned cards get extra right padding on md+ so
-                      // the action buttons ("Ver más") don't sit under the
-                      // fixed SectionNav dots on the right edge. On mobile they
-                      // collapse to a normal left-aligned full-width card.
-                      "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24"
+                    ? "max-w-xl relative bg-white/[0.02] border border-white/5 rounded-[2rem] p-8 sm:p-12 backdrop-blur-xl shadow-2xl"
+                    : "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24 bg-white/[0.02] border border-white/5 rounded-[2rem] p-8 sm:p-12 backdrop-blur-xl shadow-2xl"
                 }
               >
                 <Reveal>
@@ -858,6 +1039,172 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Awards */}
+          <section
+            data-kb-section="awards"
+            className="relative p-6 sm:p-10 md:p-14 pb-24"
+          >
+            <div className="sticky top-24 sm:top-28 text-center mb-12 sm:mb-16 z-0">
+              <Reveal>
+                <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
+                  {t("awards.title")}
+                </h2>
+              </Reveal>
+              <Reveal delay={120}>
+                <p className="mt-3 text-sm sm:text-base text-ice-300">
+                  {t("awards.subtitle")}
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
+              {awards.map((exp, idx) => (
+                <Reveal
+                  key={`award-${idx}`}
+                  delay={idx * 120}
+                  as="article"
+                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
+                >
+                  <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
+                    <div>
+                      <h3 className="text-2xl sm:text-3xl font-bold text-ice-50 tracking-tight">
+                        {pick(exp.role, lang)}
+                      </h3>
+                      <p className="text-ice-400 font-medium mt-1">
+                        {exp.company}
+                        <span className="text-ice-500/80 font-normal">
+                          {" · "}
+                          {pick(exp.location, lang)}
+                        </span>
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-ice-100 px-3 py-1 rounded-full border border-ice-700/70 bg-ink-2/60 whitespace-nowrap">
+                      {pick(exp.period, lang)}
+                    </span>
+                  </header>
+
+                  <p className="text-ice-200 leading-relaxed mb-5">
+                    {pick(exp.summary, lang)}
+                  </p>
+
+                  {exp.bullets.length > 0 && (
+                    <ul className="space-y-2.5 mb-6">
+                      {exp.bullets.map((b, i) => (
+                        <li
+                          key={i}
+                          className="flex gap-3 text-ice-100 leading-relaxed"
+                        >
+                          <span className="mt-[0.65em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
+                          <span>{pick(b, lang)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {exp.stack.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {exp.stack.map((s) => (
+                        <span
+                          key={s}
+                          data-cursor="hover"
+                          className="frost-chip"
+                        >
+                          {s}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          {/* 
+          Testimonials
+          <section
+            data-kb-section="testimonials"
+            className="relative p-6 sm:p-10 md:p-14 py-24"
+          >
+            <div className="text-center mb-16">
+              <Reveal>
+                <h2 className="text-5xl sm:text-7xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
+                  {t("testimonials.title")}
+                </h2>
+              </Reveal>
+              <Reveal delay={120}>
+                <p className="mt-3 text-sm sm:text-base text-ice-300">
+                  {t("testimonials.subtitle")}
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+              {testimonials.map((test, idx) => (
+                <Reveal
+                  key={`test-${idx}`}
+                  delay={idx * 120}
+                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-8 shadow-2xl hover:bg-white/10 transition-colors duration-500 pointer-events-auto"
+                >
+                  <svg className="w-8 h-8 text-ice-500/50 mb-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                  </svg>
+                  <p className="text-ice-200 leading-relaxed italic mb-6">"{pick(test.quote, lang)}"</p>
+                  <div>
+                    <p className="text-ice-50 font-bold">{test.name}</p>
+                    <p className="text-ice-400 text-sm">{pick(test.title, lang)}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          Extracurriculars
+          <section
+            data-kb-section="extracurriculars"
+            className="relative p-6 sm:p-10 md:p-14 py-24"
+          >
+            <div className="sticky top-24 sm:top-28 text-center mb-12 sm:mb-16 z-0">
+              <Reveal>
+                <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
+                  {t("extracurriculars.title")}
+                </h2>
+              </Reveal>
+              <Reveal delay={120}>
+                <p className="mt-3 text-sm sm:text-base text-ice-300">
+                  {t("extracurriculars.subtitle")}
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
+              {extracurriculars.map((extra, idx) => (
+                <Reveal
+                  key={`extra-${idx}`}
+                  delay={idx * 120}
+                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl hover:bg-white/10 transition-colors duration-500"
+                >
+                  <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
+                    <div>
+                      <h3 className="text-2xl sm:text-3xl font-bold text-ice-50 tracking-tight">
+                        {pick(extra.role, lang)}
+                      </h3>
+                      <p className="text-ice-400 font-medium mt-1">
+                        {extra.organization}
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-ice-100 px-3 py-1 rounded-full border border-ice-700/70 bg-ink-2/60 whitespace-nowrap">
+                      {pick(extra.period, lang)}
+                    </span>
+                  </header>
+                  <p className="text-ice-200 leading-relaxed">
+                    {pick(extra.desc, lang)}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+          */}
+
           {/* Publications */}
           <section
             data-kb-section="publications"
@@ -937,6 +1284,9 @@ export default function Home() {
               ))}
             </div>
           </section>
+
+          {/* Social / Activity Feed */}
+          <SocialFeed />
 
           {/* Contact */}
           <section

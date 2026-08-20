@@ -15,14 +15,18 @@ export default function SectionNav() {
   const SECTIONS = [
     { id: "hero", label: t("nav.home") },
     { id: "about", label: t("nav.about") },
+    { id: "services", label: t("nav.services") },
     { id: "stack", label: t("nav.stack") },
     { id: "experience", label: t("nav.experience") },
+    { id: "certifications", label: t("nav.certifications") },
     { id: "project1", label: `${t("nav.project")} 01` },
     { id: "project2", label: `${t("nav.project")} 02` },
     { id: "project3", label: `${t("nav.project")} 03` },
     { id: "project4", label: `${t("nav.project")} 04` },
     { id: "education", label: t("nav.education") },
+    { id: "awards", label: t("nav.awards") },
     { id: "publications", label: t("nav.publications") },
+    { id: "activity", label: "Activity" },
     { id: "contact", label: t("nav.contact") },
   ];
 
@@ -30,14 +34,18 @@ export default function SectionNav() {
     const ids = [
       "hero",
       "about",
+      "services",
       "stack",
       "experience",
+      "certifications",
       "project1",
       "project2",
       "project3",
       "project4",
       "education",
+      "awards",
       "publications",
+      "activity",
       "contact",
     ];
     const els = ids.map((id) =>
@@ -85,7 +93,7 @@ export default function SectionNav() {
             aria-current={isActive ? "true" : undefined}
           >
             <span
-              className={`text-[10px] uppercase tracking-[0.25em] text-ice-200 transition-all duration-300 ${
+              className={`text-[10px] uppercase tracking-[0.2em] font-medium text-ice-300 transition-all duration-400 ${
                 isActive
                   ? "opacity-100 -translate-x-1"
                   : "opacity-0 translate-x-2 group-hover:opacity-80 group-hover:translate-x-0"
@@ -94,10 +102,10 @@ export default function SectionNav() {
               {s.label}
             </span>
             <span
-              className={`block rounded-full transition-all duration-300 ${
+              className={`block rounded-full transition-all duration-400 ${
                 isActive
-                  ? "w-2.5 h-2.5 bg-ice-100 shadow-[0_0_12px_rgba(234,242,251,0.6)]"
-                  : "w-1.5 h-1.5 bg-ice-500/60 group-hover:bg-ice-200"
+                  ? "w-2 h-2 bg-ice-50"
+                  : "w-1.5 h-1.5 bg-ice-600/50 group-hover:bg-ice-400"
               }`}
             />
           </button>

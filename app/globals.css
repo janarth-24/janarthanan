@@ -1,115 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  /* Default = winter (ice palette on a deep night sky). Other seasons
-     override these tokens via [data-season="..."] below — every UI token
-     is defined in the same ink/ice shape so existing components re-theme
-     automatically. */
-  --background: #060e1c;
-  --foreground: #e9f2fb;
-  --ink-0: #050b16;
-  --ink-1: #0a1428;
-  --ink-2: #131f3a;
-  --ink-3: #1e2d4d;
-  --ice-50: #f8fbff;
-  --ice-100: #eaf2fb;
-  --ice-200: #cfe0f2;
-  --ice-300: #a6c5e4;
-  --ice-400: #7aa6d0;
-  --ice-500: #4d85b6;
-  --ice-600: #2f6293;
-  --ice-700: #1f4874;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --ink-0: #000000;
+  --ink-1: #111111;
+  --ink-2: #1a1a1a;
+  --ink-3: #262626;
+  --ice-50: #ffffff;
+  --ice-100: #f5f5f5;
+  --ice-200: #e5e5e5;
+  --ice-300: #d4d4d4;
+  --ice-400: #a3a3a3;
+  --ice-500: #737373;
+  --ice-600: #525252;
+  --ice-700: #404040;
 
-  --aurora-1: rgba(31, 72, 116, 0.55);
-  --aurora-2: rgba(122, 166, 208, 0.28);
-  --aurora-3: rgba(47, 98, 147, 0.3);
-  --aurora-4: rgba(166, 197, 228, 0.18);
-  --bg-top: rgba(31, 72, 116, 0.45);
-  --bg-grad-from: #050b18;
-  --bg-grad-mid: #060e1c;
-  --bg-grad-to: #050a14;
-  --vignette: rgba(5, 11, 22, 0.7);
-}
-
-:root[data-season="spring"] {
-  --background: #07160a;
-  --foreground: #eaffec;
-  --ink-0: #060f08;
-  --ink-1: #0a1b10;
-  --ink-2: #132a18;
-  --ink-3: #1e3d24;
-  --ice-50: #f5fff6;
-  --ice-100: #e5fbe8;
-  --ice-200: #c3ebc7;
-  --ice-300: #9ad59f;
-  --ice-400: #6cbb77;
-  --ice-500: #43985a;
-  --ice-600: #2a7542;
-  --ice-700: #1d572f;
-
-  --aurora-1: rgba(42, 117, 66, 0.45);
-  --aurora-2: rgba(154, 213, 159, 0.28);
-  --aurora-3: rgba(67, 152, 90, 0.3);
-  --aurora-4: rgba(195, 235, 199, 0.18);
-  --bg-top: rgba(42, 117, 66, 0.35);
-  --bg-grad-from: #061408;
-  --bg-grad-mid: #07160a;
-  --bg-grad-to: #050f08;
-  --vignette: rgba(6, 14, 8, 0.65);
-}
-
-:root[data-season="summer"] {
-  --background: #06131a;
-  --foreground: #fff6e6;
-  --ink-0: #060f15;
-  --ink-1: #0a1a24;
-  --ink-2: #122a38;
-  --ink-3: #1c3d4d;
-  --ice-50: #fff8e8;
-  --ice-100: #fff0c8;
-  --ice-200: #ffd98f;
-  --ice-300: #ffbc57;
-  --ice-400: #ff9c2f;
-  --ice-500: #e07600;
-  --ice-600: #b35c00;
-  --ice-700: #7a4000;
-
-  --aurora-1: rgba(255, 156, 47, 0.3);
-  --aurora-2: rgba(255, 217, 143, 0.3);
-  --aurora-3: rgba(73, 158, 198, 0.28);
-  --aurora-4: rgba(255, 248, 232, 0.15);
-  --bg-top: rgba(224, 118, 0, 0.28);
-  --bg-grad-from: #08192a;
-  --bg-grad-mid: #061722;
-  --bg-grad-to: #040d16;
-  --vignette: rgba(4, 12, 20, 0.65);
-}
-
-:root[data-season="autumn"] {
-  --background: #17090a;
-  --foreground: #fff0e0;
-  --ink-0: #0f0607;
-  --ink-1: #1c0d0c;
-  --ink-2: #2b1514;
-  --ink-3: #3d2218;
-  --ice-50: #fff5ed;
-  --ice-100: #ffe5d0;
-  --ice-200: #ffc59a;
-  --ice-300: #f59a5a;
-  --ice-400: #e07230;
-  --ice-500: #b85316;
-  --ice-600: #8a3e10;
-  --ice-700: #632b0b;
-
-  --aurora-1: rgba(184, 83, 22, 0.45);
-  --aurora-2: rgba(245, 154, 90, 0.28);
-  --aurora-3: rgba(138, 62, 16, 0.35);
-  --aurora-4: rgba(255, 197, 154, 0.18);
-  --bg-top: rgba(184, 83, 22, 0.35);
-  --bg-grad-from: #1a0a08;
-  --bg-grad-mid: #17090a;
-  --bg-grad-to: #0f0605;
-  --vignette: rgba(15, 6, 7, 0.7);
+  --aurora-1: rgba(255, 255, 255, 0.02);
+  --aurora-2: rgba(255, 255, 255, 0.01);
+  --aurora-3: rgba(255, 255, 255, 0.015);
+  --aurora-4: rgba(255, 255, 255, 0.01);
+  --bg-top: rgba(255, 255, 255, 0.04);
+  --bg-grad-from: #000000;
+  --bg-grad-mid: #0a0a0a;
+  --bg-grad-to: #050505;
+  --vignette: rgba(0, 0, 0, 0.8);
 }
 
 @theme inline {
@@ -199,14 +114,7 @@ body {
 }
 
 .frozen-aurora {
-  background:
-    radial-gradient(1000px 800px at 20% 30%, var(--aurora-1), transparent 70%),
-    radial-gradient(900px 700px at 80% 60%, var(--aurora-2), transparent 70%),
-    radial-gradient(800px 700px at 50% 100%, var(--aurora-3), transparent 70%);
-  filter: blur(40px);
-  animation: aurora-drift 30s ease-in-out infinite alternate;
-  opacity: 0.6;
-  transition: background 800ms ease;
+  display: none;
 }
 .frozen-aurora--alt {
   display: none;
@@ -235,8 +143,8 @@ body {
   opacity: 0;
   transform: var(--reveal-from, translate3d(0, 24px, 0));
   transition:
-    opacity var(--reveal-duration, 700ms) cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms),
-    transform var(--reveal-duration, 700ms) cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms);
+    opacity var(--reveal-duration, 900ms) cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration, 900ms) cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
 .reveal.reveal-in {
@@ -263,20 +171,19 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 9999px; /* Pill shape is cleaner */
-  font-size: 0.9rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--ice-50);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ice-100);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   overflow: hidden;
   transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
-  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .frost-btn::after {
   content: "";
@@ -284,18 +191,19 @@ body {
   inset: 0;
   border-radius: inherit;
   box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-  transition: box-shadow 360ms ease;
+  transition: box-shadow 400ms ease;
   pointer-events: none;
 }
 .frost-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
   transform: translate3d(
     var(--mag-x, 0px),
     calc(var(--mag-y, 0px) - 2px),
     0
   );
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 40px -10px rgba(255, 255, 255, 0.1);
 }
 
 .frost-btn--primary {

@@ -7,6 +7,7 @@ export interface GitHubRepo {
   forks_count: number;
   language: string;
   updated_at: string;
+  fork: boolean;
 }
 
 export async function fetchLatestRepos(username: string, count: number = 4): Promise<GitHubRepo[]> {

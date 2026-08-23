@@ -218,6 +218,7 @@ const education: Array<{
   },
 ];
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const testimonials: Array<{
   quote: Localised;
   name: string;
@@ -241,6 +242,7 @@ const testimonials: Array<{
   }
 ];
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const extracurriculars: Array<{
   role: Localised;
   organization: string;
@@ -1320,31 +1322,61 @@ export default function Home() {
                 <Reveal delay={240}>
                   <h3 className="text-2xl font-semibold text-ice-50 mb-8">Contact</h3>
                 </Reveal>
-                <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+                <form className="space-y-4" onSubmit={async (e) => {
+                  e.preventDefault();
+                  const form = e.target;
+                  const formData = new FormData(form);
+                  const data = {
+                    name: formData.get('name'),
+                    email: formData.get('email'),
+                    subject: formData.get('subject'),
+                    message: formData.get('message')
+                  };
+                  try {
+                    const PocketBase = (await import('pocketbase')).default;
+                    const pb = new PocketBase('http://127.0.0.1:8090');
+                    await pb.collection('contacts').create(data, { requestKey: null });
+                    alert('Message sent successfully!');
+                    form.reset();
+                  } catch (err: any) {
+                    if (!err.isAbort) {
+                      console.error(err);
+                      alert('Failed to send message.');
+                    }
+                  }
+                }}>
                   <Reveal delay={300}>
                     <input 
                       type="text" 
+                      name="name"
                       placeholder="Name" 
+                      required
                       className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-ice-400 focus:ring-1 focus:ring-ice-400 transition-colors"
                     />
                   </Reveal>
                   <Reveal delay={360}>
                     <input 
                       type="email" 
+                      name="email"
                       placeholder="Email" 
+                      required
                       className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-ice-400 focus:ring-1 focus:ring-ice-400 transition-colors"
                     />
                   </Reveal>
                   <Reveal delay={420}>
                     <input 
                       type="text" 
+                      name="subject"
                       placeholder="Subject" 
+                      required
                       className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-ice-400 focus:ring-1 focus:ring-ice-400 transition-colors"
                     />
                   </Reveal>
                   <Reveal delay={480}>
                     <textarea 
+                      name="message"
                       placeholder="Message" 
+                      required
                       rows={4}
                       className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-ice-400 focus:ring-1 focus:ring-ice-400 transition-colors resize-none"
                     ></textarea>

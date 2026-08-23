@@ -104,8 +104,8 @@ export default function SocialFeed() {
             <Reveal delay={100}>
               <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-6 backdrop-blur-md">
                 <div className="text-ice-300 text-sm mb-4">
-                  <p className="mb-2"><strong>Note:</strong> Due to LinkedIn's API restrictions, dynamic fetching without authentication is not possible.</p>
-                  <p>You can embed specific posts here by copying the <em>"Embed this post"</em> code from LinkedIn.</p>
+                  <p className="mb-2"><strong>Note:</strong> Due to LinkedIn&apos;s API restrictions, dynamic fetching without authentication is not possible.</p>
+                  <p>You can embed specific posts here by copying the <em>&quot;Embed this post&quot;</em> code from LinkedIn.</p>
                 </div>
                 
                 {/* Example placeholder for native LinkedIn Embed */}

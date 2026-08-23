@@ -20,6 +20,22 @@ import { useLanguage } from "@/components/LanguageProvider";
 import * as THREE from "three";
 import { SKILLS_GRID, type SkillIcon } from "@/lib/skills";
 
+if (typeof window !== "undefined") {
+  const originalWarn = console.warn;
+  console.warn = (...args) => {
+    if (args[0] && typeof args[0] === 'string' && (
+      args[0].includes('THREE.Clock') || 
+      args[0].includes('mozPressure') || 
+      args[0].includes('mozInputSource') ||
+      args[0].includes('WebGL context was lost') ||
+      args[0].includes('THREE.WebGLRenderer: Context Lost')
+    )) {
+      return;
+    }
+    originalWarn(...args);
+  };
+}
+
 // Per-section keyboard "states" — same idea as Naresh's animated-background-
 // config.ts, but for our R3F keyboard. Values are tweened toward via lerp
 // inside useFrame; the active section is detected via IntersectionObserver
@@ -340,6 +356,13 @@ function installAudioUnlock() {
   if (audioUnlockInstalled || typeof window === "undefined") return;
   audioUnlockInstalled = true;
   const unlock = () => {
+    if (!audioCtx) {
+      const Ctor =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
+      if (Ctor) audioCtx = new Ctor();
+    }
     if (audioCtx && audioCtx.state === "suspended") {
       audioCtx.resume().catch(() => {});
     }
@@ -355,8 +378,8 @@ function installAudioUnlock() {
 // hover for variety. Fetched + decoded once on first play; subsequent hovers
 // just spawn a fresh BufferSource (cheap, can overlap).
 const KEY_SOUND_URLS = [
-  "/sounds/switch_press.mp3",
-  "/sounds/switch_release.mp3",
+  `/sounds/switch_press.mp3`,
+  `/sounds/switch_release.mp3`,
 ] as const;
 const keySoundBuffers: (AudioBuffer | null)[] = [null, null];
 let keySoundsLoading: Promise<void> | null = null;
@@ -382,13 +405,8 @@ function playKeyClick(seed = 0) {
   if (typeof window === "undefined") return;
   try {
     if (!audioCtx) {
-      const Ctor =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      if (!Ctor) return;
-      audioCtx = new Ctor();
       installAudioUnlock();
+      return;
     }
     const ctx = audioCtx;
     if (ctx.state === "suspended") {
@@ -434,7 +452,6 @@ function Keycap({
   highlightsRef,
   activeSectionRef,
   wavePhase,
-  accent,
 }: {
   geometry: THREE.BufferGeometry;
   position: [number, number, number];
@@ -451,9 +468,6 @@ function Keycap({
   // Per-key phase so neighbouring highlighted keys bob out of sync and
   // look like a wave rather than a synchronised jump.
   wavePhase: number;
-  // Season accent colour — highlighted keys glow in this colour, so the
-  // bouncing keys feel "part of" the current theme.
-  accent: string;
 }) {
   const pressRef = useRef<THREE.Group>(null);
   const pressY = useRef(0);
@@ -756,7 +770,6 @@ function Keyboard({ mobile }: { mobile: boolean }) {
           highlightsRef={highlightsRef}
           activeSectionRef={activeSectionRef}
           wavePhase={wavePhase}
-          accent={palette.accent}
           onHoverChange={(h) =>
             setHoveredKey((prev) => (h ? id : prev === id ? null : prev))
           }
@@ -795,7 +808,7 @@ function Keyboard({ mobile }: { mobile: boolean }) {
                 letter stays fixed regardless of how long the title is. */}
             <Text3D
               key={hoveredIcon.slug}
-              font="/fonts/space_grotesk_bold.typeface.json"
+              font={`/fonts/space_grotesk_bold.typeface.json`}
               size={0.25}
               height={0.1}
               curveSegments={12}

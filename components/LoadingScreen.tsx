@@ -21,6 +21,7 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
       clearTimeout(t1);
       clearTimeout(t2);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // Empty dependency array to prevent reset on parent re-renders
 
   if (stage === "hidden") return null;

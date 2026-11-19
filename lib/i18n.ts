@@ -58,7 +58,7 @@ export const DICT = {
       es: "Especializado en aplicaciones frontend, backend y Flutter.",
       en: "Specialized in frontend, backend, and Flutter apps.",
     },
-    cv: { es: "Descargar CV", en: "Download CV" },
+    cv: { es: "Descargar CV", en: "Download Resume" },
     hire: { es: "Contactarme", en: "Contact me" },
     scroll: { es: "Scroll para explorar", en: "Scroll to explore" },
     keysHint: {

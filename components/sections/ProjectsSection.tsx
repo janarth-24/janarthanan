@@ -23,12 +23,18 @@ function ProjectCardMedia({
   if (currentSrc) {
     return (
       <div
-        className={`relative w-full overflow-hidden bg-[#04060d] ${
+        className={`relative w-full overflow-hidden bg-[#04060d] flex items-center justify-center ${
           isFeatured
-            ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px] border-b lg:border-b-0 lg:border-r border-white/10"
+            ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[360px] p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-white/10"
             : "aspect-[16/9] border-b border-white/10"
         }`}
       >
+        {isFeatured && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.12),transparent_70%)]"
+          />
+        )}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={currentSrc}
@@ -36,12 +42,18 @@ function ProjectCardMedia({
           loading="lazy"
           decoding="async"
           onClick={onOpen}
-          className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 cursor-pointer"
+          className={`relative z-10 w-full h-full transition-transform duration-500 cursor-pointer ${
+            isFeatured
+              ? "object-contain rounded-xl max-h-[360px] shadow-2xl border border-white/10 group-hover:scale-[1.02]"
+              : "object-cover object-top group-hover:scale-[1.03]"
+          }`}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070b18]/80 via-transparent to-transparent" />
+        {!isFeatured && (
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070b18]/80 via-transparent to-transparent" />
+        )}
 
-        <div className="absolute top-3 left-3 flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#04060d]/85 backdrop-blur-sm border border-cyan-400/30 text-cyan-300">
+        <div className="absolute top-3 left-3 z-20 flex items-center gap-2">
+          <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#04060d]/90 backdrop-blur-sm border border-cyan-400/30 text-cyan-300">
             {project.num} · {project.category}
           </span>
           {project.featured && (
@@ -52,7 +64,7 @@ function ProjectCardMedia({
         </div>
 
         {images.length > 1 && (
-          <div className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-[#04060d]/85 backdrop-blur-sm px-2 py-1 rounded-full border border-white/15">
+          <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 bg-[#04060d]/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/15">
             {images.map((_, i) => (
               <button
                 key={i}
@@ -62,12 +74,14 @@ function ProjectCardMedia({
                   e.stopPropagation();
                   setActiveIdx(i);
                 }}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
+                className={`px-2 py-0.5 rounded-full text-[10px] font-mono transition-all cursor-pointer ${
                   i === activeIdx
-                    ? "w-5 bg-cyan-400"
-                    : "w-2 bg-slate-500 hover:bg-slate-300"
+                    ? "bg-cyan-400 text-[#04060d] font-semibold"
+                    : "text-slate-300 hover:text-white"
                 }`}
-              />
+              >
+                {isFeatured ? (i === 0 ? "Web" : "Mobile") : i + 1}
+              </button>
             ))}
           </div>
         )}

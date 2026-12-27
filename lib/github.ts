@@ -12,10 +12,23 @@ export interface GitHubRepo {
 }
 
 const REPO_FALLBACKS: Record<string, { description: string; homepage?: string }> = {
+  aquanova: {
+    description:
+      "Full-stack Water Purifier E-Commerce platform with Expo mobile app, React admin panel, Firebase, Razorpay & n8n automation.",
+    homepage: "https://aquanova-blond.vercel.app",
+  },
   VaravuSelavu: {
     description:
       "Personal Finance, Cashflow & Investment Tracker for Web and Mobile (React, TypeScript, FastAPI, PostgreSQL, Expo).",
     homepage: "https://varavu-selavu-sigma.vercel.app",
+  },
+  attendance: {
+    description:
+      "Flutter-based Academic Management app with live GPS geofencing attendance and Firebase Cloud Functions.",
+  },
+  "kidney-disease-prediction": {
+    description:
+      "Machine learning kidney disease classification & risk prediction comparing SVM, Random Forest, and XGBoost.",
   },
   janarthanan: {
     description:

@@ -53,6 +53,35 @@ export const PROJECTS: PortfolioProject[] = [
   {
     num: "02",
     name: {
+      es: "Aquanova (Califnco E-Commerce)",
+      en: "Aquanova (Califnco E-Commerce)",
+    },
+    tagline: {
+      es: "Plataforma E-Commerce full-stack para purificadores de agua",
+      en: "Full-Stack Water Purifier E-Commerce & Admin Platform",
+    },
+    category: "Full Stack",
+    accent: "from-sky-500/20 via-cyan-500/10 to-indigo-500/20",
+    stack: ["TypeScript", "React", "React Native", "Expo", "Firebase", "Razorpay", "n8n"],
+    features: [
+      "Customer & Dealer mobile app (Expo Router) + responsive React Admin Panel",
+      "Firebase Auth, Firestore, Cloud Functions, Razorpay & OpenStreetMap",
+      "n8n AI Instagram workflow automation & Cloudinary media pipeline",
+    ],
+    desc: {
+      es: "Plataforma completa de comercio electrónico con app móvil, panel administrativo, pagos con Razorpay y automatización con n8n.",
+      en: "Full-stack water purifier e-commerce platform with Expo mobile app, React admin panel, Firebase backend, Razorpay, and n8n automation.",
+    },
+    details: {
+      es: "Sistema completo de e-commerce construido con React Native (Expo Router), React + TypeScript, Firebase (Auth, Firestore, Cloud Functions, FCM), Razorpay, OpenStreetMap, Cloudinary y automatización con n8n.",
+      en: "Complete full-stack e-commerce system built with React Native (Expo Router), React + TypeScript, Firebase (Auth, Firestore, Cloud Functions, FCM), Razorpay, OpenStreetMap, Cloudinary, and n8n AI automation.",
+    },
+    url: "https://aquanova-blond.vercel.app",
+    github: "https://github.com/janarth-24/aquanova",
+  },
+  {
+    num: "03",
+    name: {
       es: "Academic Management (Attendance)",
       en: "Academic Management (Attendance)",
     },
@@ -79,7 +108,7 @@ export const PROJECTS: PortfolioProject[] = [
     github: "https://github.com/janarth-24/attendance",
   },
   {
-    num: "03",
+    num: "04",
     name: {
       es: "Predicción de Enfermedad Renal con ML",
       en: "Kidney Disease Prediction using ML",
@@ -107,7 +136,7 @@ export const PROJECTS: PortfolioProject[] = [
     github: "https://github.com/janarth-24/kidney-disease-prediction",
   },
   {
-    num: "04",
+    num: "05",
     name: {
       es: "Detección de Enfermedades en Tomate",
       en: "Tomato Plant Disease Detection",
@@ -135,7 +164,7 @@ export const PROJECTS: PortfolioProject[] = [
     github: "https://github.com/janarth-24/ai-projects-",
   },
   {
-    num: "05",
+    num: "06",
     name: { es: "Master SK Academy", en: "Master SK Academy Website" },
     tagline: {
       es: "Sitio web educativo responsivo",

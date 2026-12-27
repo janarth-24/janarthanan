@@ -32,83 +32,6 @@ const projects: Project[] = [
   {
     num: "01",
     name: {
-      es: "Detección de Enfermedades en Plantas de Tomate",
-      en: "Tomato Plant Disease Detection",
-    },
-    stack: [
-      "Python",
-      "TensorFlow",
-      "OpenCV",
-      "Flask",
-      "HTML",
-      "CSS",
-      "JavaScript",
-    ],
-    desc: {
-      es: "Modelo de deep learning para identificar múltiples enfermedades y predecir la pérdida de rendimiento.",
-      en: "Deep learning model to identify multiple diseases and predict yield loss severity.",
-    },
-    details: {
-      es: "Entrené un modelo de deep learning con imágenes de hojas de tomate para identificar múltiples enfermedades de plantas con alta precisión. Implementé un módulo de predicción de pérdida de rendimiento que estima la pérdida de producción basada en la severidad detectada, e integré el modelo con un backend en Flask para predicciones en tiempo real.",
-      en: "Trained a deep learning model on tomato leaf images to identify multiple plant diseases with high prediction accuracy. Implemented a yield loss prediction module that estimates crop production loss based on the detected disease severity. Integrated the trained machine learning model with a Flask backend for real-time predictions.",
-    },
-    highlights: ["python", "javascript", "html5", "css"],
-    align: "left",
-    section: "project1",
-  },
-  {
-    num: "02",
-    name: {
-      es: "NeuraLingua",
-      en: "NeuraLingua",
-    },
-    stack: [
-      "React.js",
-      "Flask",
-      "Python",
-      "PostgreSQL",
-      "SQLite",
-      "JavaScript",
-    ],
-    desc: {
-      es: "Plataforma de aprendizaje de inglés impulsada por IA con módulos interactivos.",
-      en: "AI-Powered English Learning Platform featuring interactive modules.",
-    },
-    details: {
-      es: "Contribuí al desarrollo de una plataforma de aprendizaje de inglés con IA, con módulos interactivos de Gramática, Escucha, Habla, Lectura, Escritura y Pensamiento Crítico. Desarrollé el frontend y backend usando React.js y Flask, asegurando una integración perfecta mediante APIs REST.",
-      en: "Contributed to the development of an AI-powered English learning platform featuring interactive modules for Grammar, Listening, Speaking, Reading, Writing, Vocabulary, and Critical Thinking. Developed both frontend and backend functionalities using React.js and Flask, ensuring seamless integration between the user interface and REST APIs.",
-    },
-    highlights: ["react", "python", "postgresql", "javascript"],
-    align: "right",
-    section: "project2",
-  },
-  {
-    num: "03",
-    name: {
-      es: "Sitio Web Master SK Academy",
-      en: "Master SK Academy Website",
-    },
-    stack: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Bootstrap",
-    ],
-    desc: {
-      es: "Sitio web educativo responsive para Master SK Academy con interfaz profesional.",
-      en: "Responsive educational website for Master SK Academy with a professional UI.",
-    },
-    details: {
-      es: "Desarrollé un sitio web educativo responsive para Master SK Academy, Vellore, usando HTML, CSS, JavaScript y Bootstrap. El sitio muestra listas de cursos, información académica y detalles de contacto con una interfaz de usuario limpia y profesional, optimizada para todos los dispositivos.",
-      en: "Developed a responsive educational website for Master SK Academy, Vellore, using HTML, CSS, JavaScript, and Bootstrap. The website showcases course listings, academic information, and contact details with a clean and professional user interface, optimized for all devices.",
-    },
-    highlights: ["html5", "css", "javascript"],
-    align: "left",
-    section: "project3",
-  },
-  {
-    num: "04",
-    name: {
       es: "VaravuSelavu",
       en: "VaravuSelavu",
     },
@@ -132,6 +55,83 @@ const projects: Project[] = [
     url: "https://varavu-selavu-sigma.vercel.app",
     github: "https://github.com/janarth-24/VaravuSelavu",
     highlights: ["react", "python", "git", "github"],
+    align: "left",
+    section: "project1",
+  },
+  {
+    num: "02",
+    name: {
+      es: "Detección de Enfermedades en Plantas de Tomate",
+      en: "Tomato Plant Disease Detection",
+    },
+    stack: [
+      "Python",
+      "TensorFlow",
+      "OpenCV",
+      "Flask",
+      "HTML",
+      "CSS",
+      "JavaScript",
+    ],
+    desc: {
+      es: "Modelo de deep learning para identificar múltiples enfermedades y predecir la pérdida de rendimiento.",
+      en: "Deep learning model to identify multiple diseases and predict yield loss severity.",
+    },
+    details: {
+      es: "Entrené un modelo de deep learning con imágenes de hojas de tomate para identificar múltiples enfermedades de plantas con alta precisión. Implementé un módulo de predicción de pérdida de rendimiento que estima la pérdida de producción basada en la severidad detectada, e integré el modelo con un backend en Flask para predicciones en tiempo real.",
+      en: "Trained a deep learning model on tomato leaf images to identify multiple plant diseases with high prediction accuracy. Implemented a yield loss prediction module that estimates crop production loss based on the detected disease severity. Integrated the trained machine learning model with a Flask backend for real-time predictions.",
+    },
+    highlights: ["python", "javascript", "html5", "css"],
+    align: "right",
+    section: "project2",
+  },
+  {
+    num: "03",
+    name: {
+      es: "NeuraLingua",
+      en: "NeuraLingua",
+    },
+    stack: [
+      "React.js",
+      "Flask",
+      "Python",
+      "PostgreSQL",
+      "SQLite",
+      "JavaScript",
+    ],
+    desc: {
+      es: "Plataforma de aprendizaje de inglés impulsada por IA con módulos interactivos.",
+      en: "AI-Powered English Learning Platform featuring interactive modules.",
+    },
+    details: {
+      es: "Contribuí al desarrollo de una plataforma de aprendizaje de inglés con IA, con módulos interactivos de Gramática, Escucha, Habla, Lectura, Escritura y Pensamiento Crítico. Desarrollé el frontend y backend usando React.js y Flask, asegurando una integración perfecta mediante APIs REST.",
+      en: "Contributed to the development of an AI-powered English learning platform featuring interactive modules for Grammar, Listening, Speaking, Reading, Writing, Vocabulary, and Critical Thinking. Developed both frontend and backend functionalities using React.js and Flask, ensuring seamless integration between the user interface and REST APIs.",
+    },
+    highlights: ["react", "python", "postgresql", "javascript"],
+    align: "left",
+    section: "project3",
+  },
+  {
+    num: "04",
+    name: {
+      es: "Sitio Web Master SK Academy",
+      en: "Master SK Academy Website",
+    },
+    stack: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Bootstrap",
+    ],
+    desc: {
+      es: "Sitio web educativo responsive para Master SK Academy con interfaz profesional.",
+      en: "Responsive educational website for Master SK Academy with a professional UI.",
+    },
+    details: {
+      es: "Desarrollé un sitio web educativo responsive para Master SK Academy, Vellore, usando HTML, CSS, JavaScript y Bootstrap. El sitio muestra listas de cursos, información académica y detalles de contacto con una interfaz de usuario limpia y profesional, optimizada para todos los dispositivos.",
+      en: "Developed a responsive educational website for Master SK Academy, Vellore, using HTML, CSS, JavaScript, and Bootstrap. The website showcases course listings, academic information, and contact details with a clean and professional user interface, optimized for all devices.",
+    },
+    highlights: ["html5", "css", "javascript"],
     align: "right",
     section: "project4",
   },

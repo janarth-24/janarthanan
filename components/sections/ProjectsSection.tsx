@@ -70,6 +70,8 @@ export default function ProjectsSection({
                   <img
                     src={p.media[0]}
                     alt={p.name.en}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#070b18] via-transparent to-transparent opacity-70" />

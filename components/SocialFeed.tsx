@@ -3,21 +3,25 @@
 import { useEffect, useState } from "react";
 import Reveal from "@/components/Reveal";
 import { useLanguage } from "@/components/LanguageProvider";
-import { fetchLatestRepos, type GitHubRepo } from "@/lib/github";
+import { fetchLatestRepos, INITIAL_REPOS, type GitHubRepo } from "@/lib/github";
 
 export default function SocialFeed() {
   const { t } = useLanguage();
-  const [repos, setRepos] = useState<GitHubRepo[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [repos, setRepos] = useState<GitHubRepo[]>(INITIAL_REPOS);
+  const [loading] = useState(false);
 
   useEffect(() => {
+    let active = true;
     async function loadRepos() {
-      // Assuming GitHub username is janarth-24
       const data = await fetchLatestRepos("janarth-24", 4);
-      setRepos(data);
-      setLoading(false);
+      if (active && data.length > 0) {
+        setRepos(data);
+      }
     }
     loadRepos();
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (

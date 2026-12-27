@@ -57,12 +57,6 @@ const projects: Project[] = [
     url: "https://varavu-selavu-sigma.vercel.app",
     github: "https://github.com/janarth-24/VaravuSelavu",
     apk: "https://github.com/janarth-24/VaravuSelavu/tree/main/mobile",
-    media: [
-      "./projects/gestor-gastos/dashboard.png",
-      "./projects/gestor-gastos/transacciones.png",
-      "./projects/gestor-gastos/inversiones.png",
-      "./projects/gestor-gastos/wallets.png",
-    ],
     highlights: ["react", "python", "git", "github"],
     align: "left",
     section: "project1",
@@ -91,11 +85,6 @@ const projects: Project[] = [
       es: "Entrené un modelo de deep learning con imágenes de hojas de tomate para identificar múltiples enfermedades de plantas con alta precisión. Implementé un módulo de predicción de pérdida de rendimiento que estima la pérdida de producción basada en la severidad detectada, e integré el modelo con un backend en Flask para predicciones en tiempo real.",
       en: "Trained a deep learning model on tomato leaf images to identify multiple plant diseases with high prediction accuracy. Implemented a yield loss prediction module that estimates crop production loss based on the detected disease severity. Integrated the trained machine learning model with a Flask backend for real-time predictions.",
     },
-    media: [
-      "./projects/revio/analiticas-ia.png",
-      "./projects/revio/analiticas.png",
-      "./projects/revio/dashboard.png",
-    ],
     highlights: ["python", "javascript", "html5", "css"],
     align: "right",
     section: "project2",
@@ -123,11 +112,6 @@ const projects: Project[] = [
       es: "Contribuí al desarrollo de una plataforma de aprendizaje de inglés con IA, con módulos interactivos de Gramática, Escucha, Habla, Lectura, Escritura y Pensamiento Crítico. Desarrollé el frontend y backend usando React.js y Flask, asegurando una integración perfecta mediante APIs REST.",
       en: "Contributed to the development of an AI-powered English learning platform featuring interactive modules for Grammar, Listening, Speaking, Reading, Writing, Vocabulary, and Critical Thinking. Developed both frontend and backend functionalities using React.js and Flask, ensuring seamless integration between the user interface and REST APIs.",
     },
-    media: [
-      "./projects/aptia/panel.png",
-      "./projects/aptia/landing.png",
-      "./projects/aptia/cuestionario.png",
-    ],
     highlights: ["react", "python", "postgresql", "javascript"],
     align: "left",
     section: "project3",
@@ -153,10 +137,6 @@ const projects: Project[] = [
       es: "Desarrollé un sitio web educativo responsive para Master SK Academy, Vellore, usando HTML, CSS, JavaScript y Bootstrap. El sitio muestra listas de cursos, información académica y detalles de contacto con una interfaz de usuario limpia y profesional, optimizada para todos los dispositivos.",
       en: "Developed a responsive educational website for Master SK Academy, Vellore, using HTML, CSS, JavaScript, and Bootstrap. The website showcases course listings, academic information, and contact details with a clean and professional user interface, optimized for all devices.",
     },
-    media: [
-      "./projects/dianas/catalogo.png",
-      "./projects/dianas/packs.png",
-    ],
     highlights: ["html5", "css", "javascript"],
     align: "right",
     section: "project4",
@@ -566,13 +546,13 @@ export default function Home() {
 
         {/* Sticky Futuristic Navbar */}
         <header className="sticky top-0 inset-x-0 z-50 bg-[#04060d]/75 backdrop-blur-md border-b border-cyan-500/15">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-white cursor-pointer"
+              className="flex items-center gap-2.5 text-base sm:text-lg font-bold tracking-tight text-white cursor-pointer"
             >
-              <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" aria-hidden />
+              <span className="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" aria-hidden />
               <span>JANARTHANAN P</span>
             </button>
 
@@ -583,7 +563,7 @@ export default function Home() {
                 href="./resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-[0_0_20px_rgba(56,189,248,0.3)] hover:brightness-110 transition-all"
+                className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-[0_0_20px_rgba(56,189,248,0.3)] hover:brightness-110 transition-all"
               >
                 Resume ↗
               </a>
@@ -592,7 +572,7 @@ export default function Home() {
                 onClick={() => setMobileMenuOpen((v) => !v)}
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
-                className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-cyan-500/25 bg-slate-900/80 text-cyan-300 cursor-pointer"
+                className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-cyan-500/25 bg-slate-900/80 text-cyan-300 cursor-pointer"
               >
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                   {mobileMenuOpen ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -933,6 +913,18 @@ export default function Home() {
                     )}
 
                     <div className="p-6 sm:p-8" data-kb-section={p.section}>
+                      {(!p.media || p.media.length === 0) && (
+                        <div className="flex items-center justify-between gap-2 mb-4">
+                          <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#04060d] border border-cyan-400/30 text-cyan-300">
+                            {p.num} · {p.category}
+                          </span>
+                          {p.num === "01" && (
+                            <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-gradient-to-r from-cyan-500 to-violet-600 text-white">
+                              Featured
+                            </span>
+                          )}
+                        </div>
+                      )}
                       <h3 className="text-2xl font-bold tracking-tight text-white mb-2 group-hover:text-cyan-200 transition-colors">
                         {pick(p.name, lang)}
                       </h3>

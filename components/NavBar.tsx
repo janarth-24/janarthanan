@@ -22,13 +22,13 @@ export default function NavBar() {
   };
 
   return (
-    <nav className="hidden md:flex items-center gap-6 pointer-events-auto bg-white/5 backdrop-blur-md px-6 py-2 rounded-full border border-white/10 shadow-lg">
+    <nav className="hidden md:flex items-center gap-7 pointer-events-auto bg-white/5 backdrop-blur-md px-8 py-3 rounded-full border border-white/10 shadow-lg">
       {NAV_ITEMS.map((item) => (
         <button
           key={item.id}
           type="button"
           onClick={() => goTo(item.id)}
-          className="text-xs font-medium tracking-wide text-ice-300 hover:text-ice-50 transition-colors uppercase relative group"
+          className="text-sm font-medium tracking-wide text-ice-300 hover:text-ice-50 transition-colors uppercase relative group cursor-pointer"
         >
           {item.label}
           <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-ice-50 transition-all duration-300 group-hover:w-full"></span>

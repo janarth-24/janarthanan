@@ -50,8 +50,8 @@ export default function FrozenBackground() {
     let flakes: Flake[] = [];
 
     const seed = () => {
-      // Density tuned to viewport area, capped on either end.
-      const target = Math.min(140, Math.max(50, Math.floor((w * h) / 18000)));
+      // Density tuned to viewport area, capped to keep frame times low during scroll.
+      const target = Math.min(80, Math.max(35, Math.floor((w * h) / 26000)));
       flakes = Array.from({ length: target }, () => makeFlake(true));
     };
 

@@ -106,6 +106,35 @@ const projects: Project[] = [
     align: "left",
     section: "project3",
   },
+  {
+    num: "04",
+    name: {
+      es: "VaravuSelavu",
+      en: "VaravuSelavu",
+    },
+    stack: [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "Python",
+      "PostgreSQL",
+      "React Native",
+      "Expo",
+    ],
+    desc: {
+      es: "Rastreador personal de finanzas, flujo de caja e inversiones para Web y Móvil.",
+      en: "Personal finance, cashflow & investment tracker for Web and Mobile.",
+    },
+    details: {
+      es: "Aplicación full-stack de finanzas personales para registrar ingresos, gastos, transferencias entre cuentas, presupuestos, recordatorios de facturas, metas de ahorro e inversiones. Construida con React + TypeScript en Web, Expo React Native en Móvil y un backend asíncrono con FastAPI y PostgreSQL.",
+      en: "Full-stack personal finance tracker to log income, expenses, account transfers, budgets, bill reminders, savings goals, and investments with CSV/PDF export. Built with React + TypeScript on Web, Expo React Native on Mobile, and an async FastAPI + PostgreSQL backend.",
+    },
+    url: "https://varavu-selavu-sigma.vercel.app",
+    github: "https://github.com/janarth-24/VaravuSelavu",
+    highlights: ["react", "python", "git", "github"],
+    align: "right",
+    section: "project4",
+  },
 ];
 
 const experiences: Array<{
@@ -366,22 +395,42 @@ const awards: Array<{
   stack: string[];
 }> = [
   {
-    role: { es: "Primer Lugar - Hackathon Universitario", en: "First Place - University Hackathon" },
-    company: "TechFest 2025",
-    period: { es: "Octubre 2025", en: "October 2025" },
+    role: { es: "Tesorero, Club Estudiantil IDC-AMECT", en: "Treasurer, IDC-AMECT Student Club" },
+    company: "Annai Mira College of Engineering and Technology",
+    period: { es: "Club Estudiantil", en: "Student Leadership" },
     location: { es: "Vellore, India", en: "Vellore, India" },
     summary: {
-      es: "Ganador del primer premio desarrollando una solución innovadora usando Flutter y Firebase.",
-      en: "Won first prize by developing an innovative solution using Flutter and Firebase."
+      es: "Gestión de planificación financiera y presupuestos apoyando la organización de eventos técnicos y actividades estudiantiles.",
+      en: "Managed financial planning and budgeting while supporting the organization of technical events and student activities.",
+    },
+    bullets: [],
+    stack: ["Leadership", "Event Management", "Budgeting"],
+  },
+  {
+    role: { es: "Participante — Hackathons de Innovación", en: "Hackathon Participant — National & Inter-College" },
+    company: "SIH · MSME Idea Hackathon 4.0 & 5.0 · IDC Nexus",
+    period: { es: "2024 – 2026", en: "2024 – 2026" },
+    location: { es: "India", en: "India" },
+    summary: {
+      es: "Desarrollo colaborativo de soluciones tecnológicas e ideas innovadoras en hackathons nacionales e interuniversitarios.",
+      en: "Collaborated in teams to design and build innovative technology-driven solutions across national and inter-college hackathons.",
     },
     bullets: [
       {
-        es: "[Espacio reservado] - Actualiza con tus detalles reales de hackathons o premios.",
-        en: "[Placeholder] - Update this with your actual hackathon or award details."
-      }
+        es: "Smart India Hackathon (SIH): Desarrollo de soluciones tecnológicas innovadoras para problemas del mundo real a nivel interuniversitario.",
+        en: "Smart India Hackathon (SIH): Participated in the inter-college level hackathon, developing innovative technology solutions to real-world problems.",
+      },
+      {
+        es: "MSME Idea Hackathon 4.0 & 5.0: Presentación de ideas tecnológicas y de emprendimiento en el reto nacional de innovación.",
+        en: "MSME Idea Hackathon 4.0 & 5.0: Participated in the national innovation challenge by presenting startup and technology-driven ideas.",
+      },
+      {
+        es: "IDC Nexus Hackathon: Colaboración en equipo para diseñar y desarrollar soluciones de software innovadoras en un entorno competitivo.",
+        en: "IDC Nexus Hackathon: Collaborated in a team to design and develop innovative software solutions within a competitive environment.",
+      },
     ],
-    stack: ["Flutter", "Firebase"],
-  }
+    stack: ["Problem Solving", "Teamwork", "Full Stack", "AI / ML"],
+  },
 ];
 
 function pick<T>(loc: { es: T; en: T }, lang: Lang): T {
@@ -410,6 +459,7 @@ export default function Home() {
   const { t, lang } = useLanguage();
   const isMobile = useIsMobile();
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [contactStatus, setContactStatus] = useState<null | "sending" | "sent" | "mailto">(null);
 
   return (
     <>
@@ -564,35 +614,35 @@ export default function Home() {
             data-kb-section="about"
             className="relative py-24 md:min-h-screen flex flex-col justify-center p-6 sm:p-10 md:p-14 overflow-hidden"
           >
-            <div className="max-w-5xl relative mx-auto flex flex-col md:flex-row items-center gap-12 md:gap-16">
-              <div className="flex-1 text-center md:text-left">
-                <Reveal>
+            <div className="w-full max-w-5xl relative mx-auto flex flex-col md:flex-row items-center md:items-start gap-10 md:gap-16">
+              <div className="flex-1 w-full max-w-2xl text-left">
+                <Reveal className="text-center md:text-left">
                   <p className="font-mono text-sm text-ice-400 mb-3">
                     {t("about.subtitle")}
                   </p>
                 </Reveal>
-                <Reveal delay={80}>
+                <Reveal delay={80} className="text-center md:text-left">
                   <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ice-50 mb-6">
                     {t("about.title")}
                   </h2>
                 </Reveal>
-                <Reveal delay={160}>
-                  <p className="text-ice-200 text-lg leading-relaxed mb-4">
+                <Reveal delay={160} className="space-y-4 text-left bg-white/[0.02] border border-white/5 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+                  <p className="text-ice-200 text-base sm:text-lg leading-relaxed">
                     {t("about.body1")}
                   </p>
-                  <p className="text-ice-200 text-lg leading-relaxed mb-4">
+                  <p className="text-ice-200 text-base sm:text-lg leading-relaxed">
                     {t("about.body2")}
                   </p>
-                  <p className="text-ice-200 text-lg leading-relaxed mb-4">
+                  <p className="text-ice-200 text-base sm:text-lg leading-relaxed">
                     {t("about.body3")}
                   </p>
-                  <p className="text-ice-200 text-lg leading-relaxed mb-6 md:mb-10">
+                  <p className="text-ice-200 text-base sm:text-lg leading-relaxed">
                     {t("about.body4")}
                   </p>
                 </Reveal>
               </div>
               
-              <Reveal delay={240} className="flex-none">
+              <Reveal delay={240} className="flex-none md:mt-16">
                 <div className="relative w-56 sm:w-64 md:w-72 lg:w-80 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-ice-700/30 shadow-[0_0_40px_rgba(234,242,251,0.1)] pointer-events-auto group">
                   <div className="absolute inset-0 bg-ice-500/20 mix-blend-overlay group-hover:opacity-0 transition-opacity duration-500 z-10"></div>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -731,7 +781,7 @@ export default function Home() {
                   key={`${exp.company}-${idx}`}
                   delay={idx * 120}
                   as="article"
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
+                  className="relative rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
                 >
                   <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
                     <div>
@@ -881,8 +931,8 @@ export default function Home() {
               <div
                 className={
                   p.align === "left"
-                    ? "max-w-xl relative bg-white/[0.02] border border-white/5 rounded-[2rem] p-8 sm:p-12 backdrop-blur-xl shadow-2xl"
-                    : "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24 bg-white/[0.02] border border-white/5 rounded-[2rem] p-8 sm:p-12 backdrop-blur-xl shadow-2xl"
+                    ? "max-w-xl relative bg-white/[0.03] border border-white/5 rounded-[2rem] p-8 sm:p-12 backdrop-blur-sm shadow-2xl"
+                    : "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24 bg-white/[0.03] border border-white/5 rounded-[2rem] p-8 sm:p-12 backdrop-blur-sm shadow-2xl"
                 }
               >
                 <Reveal>
@@ -985,7 +1035,7 @@ export default function Home() {
                   key={`${exp.company}-${idx}`}
                   delay={idx * 120}
                   as="article"
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
+                  className="relative rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
                 >
                   <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
                     <div>
@@ -1065,7 +1115,7 @@ export default function Home() {
                   key={`award-${idx}`}
                   delay={idx * 120}
                   as="article"
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
+                  className="relative rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
                 >
                   <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
                     <div>
@@ -1231,7 +1281,7 @@ export default function Home() {
                   key={`${exp.company}-${idx}`}
                   delay={idx * 120}
                   as="article"
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
+                  className="relative rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
                 >
                   <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
                     <div>
@@ -1295,118 +1345,202 @@ export default function Home() {
             data-kb-section="contact"
             className="relative py-24 md:min-h-screen flex flex-col items-center justify-center p-6 sm:p-10 md:p-14 overflow-hidden pointer-events-auto"
           >
-            <div className="w-full max-w-5xl rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row border border-ice-700/30 bg-ink-1/80 backdrop-blur-xl relative z-10">
+            <div className="w-full max-w-5xl rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row border border-ice-700/30 bg-ink-1/80 backdrop-blur-sm relative z-10">
               {/* Left Side */}
-              <div className="md:w-5/12 bg-gradient-to-br from-blue-500 to-indigo-600 p-8 md:p-12 text-white flex flex-col justify-center relative overflow-hidden">
-                <div className="absolute inset-0 bg-white/5 opacity-50 mix-blend-overlay"></div>
+              <div className="md:w-5/12 bg-gradient-to-br from-blue-600/90 to-indigo-700/90 p-8 md:p-12 text-white flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute inset-0 bg-white/5 opacity-40 mix-blend-overlay pointer-events-none"></div>
                 <div className="relative z-10">
                   <Reveal>
                     <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Let&apos;s Chat</h2>
                   </Reveal>
                   <Reveal delay={80}>
-                    <p className="text-blue-100 text-lg mb-8 leading-relaxed">
+                    <p className="text-blue-100 text-base sm:text-lg mb-8 leading-relaxed">
                       Have a question, project idea, or internship opportunity?
                     </p>
                   </Reveal>
-                  <Reveal delay={160}>
-                    <p className="text-blue-100 text-sm leading-relaxed">
-                      Feel free to contact me using the form.<br/>
-                      I&apos;ll get back to you as soon as possible.
-                    </p>
-                  </Reveal>
                 </div>
+
+                <Reveal delay={160} className="relative z-10 space-y-4 text-sm text-blue-50">
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-none">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                    </span>
+                    <a href={`mailto:${EMAIL}`} className="hover:underline break-all">{EMAIL}</a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-none">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                    </span>
+                    <a href="tel:+919489326089" className="hover:underline">+91 94893 26089</a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-none">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                    </span>
+                    <span>Vellore, Tamil Nadu, India</span>
+                  </div>
+                </Reveal>
               </div>
               
               {/* Right Side */}
               <div className="md:w-7/12 p-8 md:p-12">
                 <Reveal delay={240}>
-                  <h3 className="text-2xl font-semibold text-ice-50 mb-8">Contact</h3>
+                  <h3 className="text-2xl font-semibold text-ice-50 mb-6">Send a Message</h3>
                 </Reveal>
                 <form className="space-y-4" onSubmit={async (e) => {
                   e.preventDefault();
-                  const form = e.target;
+                  const form = e.currentTarget;
                   const formData = new FormData(form);
-                  const data = {
-                    name: formData.get('name'),
-                    email: formData.get('email'),
-                    subject: formData.get('subject'),
-                    message: formData.get('message')
-                  };
+                  const name = String(formData.get("name") || "").trim();
+                  const email = String(formData.get("email") || "").trim();
+                  const subject = String(formData.get("subject") || "").trim();
+                  const message = String(formData.get("message") || "").trim();
+                  setContactStatus("sending");
                   try {
-                    const PocketBase = (await import('pocketbase')).default;
-                    const pb = new PocketBase('http://127.0.0.1:8090');
-                    await pb.collection('contacts').create(data, { requestKey: null });
-                    alert('Message sent successfully!');
-                    form.reset();
-                  } catch (err: any) {
-                    if (!err.isAbort) {
-                      console.error(err);
-                      alert('Failed to send message.');
+                    const pbUrl = process.env.NEXT_PUBLIC_POCKETBASE_URL;
+                    if (pbUrl) {
+                      const PocketBase = (await import("pocketbase")).default;
+                      const pb = new PocketBase(pbUrl);
+                      await pb.collection("contacts").create({ name, email, subject, message }, { requestKey: null });
+                      setContactStatus("sent");
+                      form.reset();
+                      return;
                     }
+                  } catch {
+                    // Fall back to mailto when no backend is configured
                   }
+                  const mailtoBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+                  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
+                  setContactStatus("mailto");
+                  form.reset();
                 }}>
-                  <Reveal delay={300}>
-                    <input 
-                      type="text" 
-                      name="name"
-                      placeholder="Name" 
-                      required
-                      className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-ice-400 focus:ring-1 focus:ring-ice-400 transition-colors"
-                    />
-                  </Reveal>
-                  <Reveal delay={360}>
-                    <input 
-                      type="email" 
-                      name="email"
-                      placeholder="Email" 
-                      required
-                      className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-ice-400 focus:ring-1 focus:ring-ice-400 transition-colors"
-                    />
-                  </Reveal>
-                  <Reveal delay={420}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Reveal delay={300}>
+                      <input 
+                        type="text" 
+                        name="name"
+                        placeholder="Your Name" 
+                        required
+                        className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors"
+                      />
+                    </Reveal>
+                    <Reveal delay={340}>
+                      <input 
+                        type="email" 
+                        name="email"
+                        placeholder="Your Email" 
+                        required
+                        className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors"
+                      />
+                    </Reveal>
+                  </div>
+                  <Reveal delay={400}>
                     <input 
                       type="text" 
                       name="subject"
                       placeholder="Subject" 
                       required
-                      className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-ice-400 focus:ring-1 focus:ring-ice-400 transition-colors"
+                      className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors"
                     />
                   </Reveal>
-                  <Reveal delay={480}>
+                  <Reveal delay={460}>
                     <textarea 
                       name="message"
-                      placeholder="Message" 
+                      placeholder="Tell me about your project or opportunity..." 
                       required
                       rows={4}
-                      className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-ice-400 focus:ring-1 focus:ring-ice-400 transition-colors resize-none"
+                      className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors resize-none"
                     ></textarea>
                   </Reveal>
-                  <Reveal delay={540}>
+                  {contactStatus === "sent" && (
+                    <p className="text-sm text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-2.5">
+                      Message sent successfully! I&apos;ll get back to you soon.
+                    </p>
+                  )}
+                  {contactStatus === "mailto" && (
+                    <p className="text-sm text-blue-300 bg-blue-500/10 border border-blue-400/20 rounded-xl px-4 py-2.5">
+                      Opening your email app to send the message directly to {EMAIL}.
+                    </p>
+                  )}
+                  <Reveal delay={520}>
                     <button 
                       type="submit" 
-                      className="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 rounded-xl transition-colors shadow-[0_0_15px_rgba(59,130,246,0.5)] mt-2"
+                      disabled={contactStatus === "sending"}
+                      className="w-full bg-blue-500 hover:bg-blue-600 disabled:opacity-60 text-white font-medium py-3 rounded-xl transition-colors shadow-[0_0_15px_rgba(59,130,246,0.4)] mt-2 cursor-pointer"
                     >
-                      Submit
+                      {contactStatus === "sending" ? "Sending..." : "Send Message"}
                     </button>
                   </Reveal>
                 </form>
                 
-                <Reveal delay={600}>
-                  <div className="mt-10 flex justify-center gap-4">
-                    <CopyEmail email={EMAIL} className="frost-icon !rounded-full">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
-                    </CopyEmail>
-                    <a href="https://github.com/janarth-24" target="_blank" rel="noopener noreferrer" className="frost-icon !rounded-full">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/janarthanan-p-/" target="_blank" rel="noopener noreferrer" className="frost-icon !rounded-full">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
-                    </a>
+                <Reveal delay={580}>
+                  <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between gap-4">
+                    <span className="text-xs text-ice-400">Or connect directly:</span>
+                    <div className="flex gap-3">
+                      <CopyEmail email={EMAIL} className="frost-icon !rounded-full">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                      </CopyEmail>
+                      <a href="https://github.com/janarth-24" target="_blank" rel="noopener noreferrer" className="frost-icon !rounded-full" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+                      </a>
+                      <a href="https://www.linkedin.com/in/janarthanan-p-/" target="_blank" rel="noopener noreferrer" className="frost-icon !rounded-full" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+                      </a>
+                    </div>
                   </div>
                 </Reveal>
               </div>
             </div>
           </section>
+
+          {/* Footer */}
+          <footer className="relative z-10 border-t border-white/10 bg-ink-0/60 backdrop-blur-sm pointer-events-auto">
+            <div className="max-w-6xl mx-auto px-6 sm:px-10 md:px-14 py-12">
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                <div>
+                  <p className="text-lg font-semibold text-ice-50 tracking-tight">Janarthanan P</p>
+                  <p className="text-sm text-ice-400 mt-1">
+                    Aspiring Software, Full Stack &amp; Flutter Developer · Vellore, India
+                  </p>
+                </div>
+
+                <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ice-300">
+                  <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="hover:text-ice-50 transition-colors cursor-pointer">
+                    Home
+                  </button>
+                  <button type="button" onClick={() => document.querySelector('[data-kb-section="about"]')?.scrollIntoView({ behavior: "smooth" })} className="hover:text-ice-50 transition-colors cursor-pointer">
+                    About
+                  </button>
+                  <button type="button" onClick={() => document.querySelector('[data-kb-section="experience"]')?.scrollIntoView({ behavior: "smooth" })} className="hover:text-ice-50 transition-colors cursor-pointer">
+                    Experience
+                  </button>
+                  <button type="button" onClick={() => document.querySelector('[data-kb-section="project1"]')?.scrollIntoView({ behavior: "smooth" })} className="hover:text-ice-50 transition-colors cursor-pointer">
+                    Projects
+                  </button>
+                  <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-ice-50 transition-colors">
+                    Resume
+                  </a>
+                </nav>
+
+                <div className="flex items-center gap-3">
+                  <CopyEmail email={EMAIL} className="frost-icon !rounded-full">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                  </CopyEmail>
+                  <a href="https://github.com/janarth-24" target="_blank" rel="noopener noreferrer" className="frost-icon !rounded-full" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+                  </a>
+                  <a href="https://www.linkedin.com/in/janarthanan-p-/" target="_blank" rel="noopener noreferrer" className="frost-icon !rounded-full" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ice-500">
+                <p>© {new Date().getFullYear()} Janarthanan P. All rights reserved.</p>
+                <p>Built with Next.js, Tailwind CSS &amp; React Three Fiber</p>
+              </div>
+            </div>
+          </footer>
         </main>
 
         <ProjectModal

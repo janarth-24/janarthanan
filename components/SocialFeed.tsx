@@ -53,35 +53,68 @@ export default function SocialFeed() {
             </Reveal>
 
             {loading ? (
-              <div className="flex justify-center items-center h-48 text-ice-400">Loading...</div>
+              <div className="space-y-4">
+                {[0, 1, 2].map((i) => (
+                  <div
+                    key={i}
+                    className="h-32 rounded-2xl bg-white/[0.02] border border-white/5 animate-pulse"
+                  />
+                ))}
+              </div>
             ) : repos.length > 0 ? (
               repos.map((repo, idx) => (
-                <Reveal key={repo.id} delay={idx * 100}>
-                  <a
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block bg-white/[0.02] border border-white/5 rounded-2xl p-6 backdrop-blur-md hover:bg-white/[0.04] transition-all duration-300 pointer-events-auto"
-                  >
-                    <h4 className="text-lg font-bold text-ice-50">{repo.name}</h4>
-                    <p className="text-sm text-ice-300 mt-2 mb-4 line-clamp-2">
-                      {repo.description || "No description provided."}
-                    </p>
-                    <div className="flex items-center gap-4 text-xs text-ice-400">
-                      {repo.language && (
-                        <span className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-ice-500" />
-                          {repo.language}
-                        </span>
+                <Reveal key={repo.id} delay={idx * 80}>
+                  <div className="group bg-white/[0.02] border border-white/5 rounded-2xl p-6 backdrop-blur-sm hover:bg-white/[0.05] hover:border-white/15 transition-all duration-300 pointer-events-auto">
+                    <div className="flex items-start justify-between gap-3">
+                      <a
+                        href={repo.html_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor="hover"
+                        className="text-lg font-bold text-ice-50 hover:text-blue-300 transition-colors inline-flex items-center gap-2"
+                      >
+                        {repo.name}
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden>
+                          <path d="M7 17L17 7M7 7h10v10" />
+                        </svg>
+                      </a>
+                      {repo.homepage && (
+                        <a
+                          href={repo.homepage}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor="hover"
+                          className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/20 hover:bg-blue-500/25 transition-colors whitespace-nowrap"
+                        >
+                          Live Demo ↗
+                        </a>
                       )}
-                      <span className="flex items-center gap-1">
-                        ★ {repo.stargazers_count}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        ⑂ {repo.forks_count}
+                    </div>
+
+                    <p className="text-sm text-ice-300 mt-2 mb-4 line-clamp-2 leading-relaxed">
+                      {repo.description}
+                    </p>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ice-400">
+                      <div className="flex items-center gap-4">
+                        {repo.language && (
+                          <span className="flex items-center gap-1.5 text-ice-200">
+                            <span className="w-2 h-2 rounded-full bg-blue-400" />
+                            {repo.language}
+                          </span>
+                        )}
+                        <span className="flex items-center gap-1">
+                          ★ {repo.stargazers_count}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          ⑂ {repo.forks_count}
+                        </span>
+                      </div>
+                      <span className="font-mono text-[11px] text-ice-500">
+                        Updated {new Date(repo.updated_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
                       </span>
                     </div>
-                  </a>
+                  </div>
                 </Reveal>
               ))
             ) : (
@@ -89,28 +122,45 @@ export default function SocialFeed() {
             )}
           </div>
 
-          {/* LinkedIn Column */}
+          {/* LinkedIn & Highlights Column */}
           <div className="flex flex-col gap-6">
             <Reveal>
               <h3 className="text-2xl font-semibold text-ice-100 mb-2 flex items-center gap-3">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden>
                   <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.4 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 6.99V22h-4.56v-6.59c0-1.57-.03-3.6-2.19-3.6-2.19 0-2.53 1.71-2.53 3.48V22H7.62V8z" />
                 </svg>
-                LinkedIn Updates
+                LinkedIn &amp; Publications
               </h3>
             </Reveal>
 
-            {/* Note about LinkedIn embedding */}
             <Reveal delay={100}>
-              <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-6 backdrop-blur-md">
-                <div className="text-ice-300 text-sm mb-4">
-                  <p className="mb-2"><strong>Note:</strong> Due to LinkedIn&apos;s API restrictions, dynamic fetching without authentication is not possible.</p>
-                  <p>You can embed specific posts here by copying the <em>&quot;Embed this post&quot;</em> code from LinkedIn.</p>
+              <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6 pointer-events-auto">
+                <div>
+                  <span className="inline-block text-[10px] uppercase tracking-widest text-blue-300 border border-blue-400/30 bg-blue-500/10 rounded-full px-2.5 py-0.5 mb-3">
+                    Published Research Paper
+                  </span>
+                  <h4 className="text-base sm:text-lg font-semibold text-ice-50 leading-snug">
+                    A Comprehensive Study of Artificial Intelligence Applications in Kidney Disease and Future Directions for Research
+                  </h4>
+                  <p className="text-xs sm:text-sm text-ice-300 mt-2 leading-relaxed">
+                    Proceedings of ICCIS 3.0 · Dwaraka Doss Goverdhan Doss Vaishnav College, Chennai (Sep 2025) · ISBN: 978-93-94412-34-7
+                  </p>
                 </div>
-                
-                {/* Example placeholder for native LinkedIn Embed */}
-                <div className="bg-ink-1/50 rounded-xl flex items-center justify-center p-4 border border-dashed border-white/10 min-h-[300px]">
-                  <span className="text-ice-400 text-sm">LinkedIn Embed Code Goes Here</span>
+
+                <div className="border-t border-white/10 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <p className="text-sm font-medium text-ice-100">Janarthanan P</p>
+                    <p className="text-xs text-ice-400">Software · Full Stack · Flutter Developer</p>
+                  </div>
+                  <a
+                    href="https://www.linkedin.com/in/janarthanan-p-/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="hover"
+                    className="frost-btn frost-btn--primary !py-2 !px-4 text-xs font-medium inline-flex items-center gap-2 self-start sm:self-auto"
+                  >
+                    Connect on LinkedIn ↗
+                  </a>
                 </div>
               </div>
             </Reveal>

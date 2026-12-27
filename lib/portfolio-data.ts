@@ -13,6 +13,7 @@ export type PortfolioProject = {
   url?: string;
   github?: string;
   apk?: string;
+  media?: string[];
   featured?: boolean;
 };
 
@@ -48,6 +49,10 @@ export const PROJECTS: PortfolioProject[] = [
     url: "https://varavu-selavu-sigma.vercel.app",
     github: "https://github.com/janarth-24/VaravuSelavu",
     apk: "https://github.com/janarth-24/VaravuSelavu/tree/main/mobile",
+    media: [
+      "https://raw.githubusercontent.com/janarth-24/VaravuSelavu/main/docs/screenshots/web-dashboard.png",
+      "https://raw.githubusercontent.com/janarth-24/VaravuSelavu/main/docs/screenshots/mobile-app.jpg",
+    ],
     featured: true,
   },
   {
@@ -78,6 +83,11 @@ export const PROJECTS: PortfolioProject[] = [
     },
     url: "https://aquanova-blond.vercel.app",
     github: "https://github.com/janarth-24/aquanova",
+    media: [
+      "https://raw.githubusercontent.com/janarth-24/aquanova/main/docs/screenshots/admin-dashboard.png",
+      "https://raw.githubusercontent.com/janarth-24/aquanova/main/docs/screenshots/mobile-home.png",
+      "https://raw.githubusercontent.com/janarth-24/aquanova/main/docs/screenshots/mobile-catalog.png",
+    ],
   },
   {
     num: "03",
@@ -106,6 +116,10 @@ export const PROJECTS: PortfolioProject[] = [
       en: "Academic Management (AM) is a Flutter + Firebase application that streamlines academic workflows with live GPS geofencing attendance verification.",
     },
     github: "https://github.com/janarth-24/attendance",
+    media: [
+      "https://raw.githubusercontent.com/janarth-24/attendance/main/assets/images/Blue%20Banner.png",
+      "https://raw.githubusercontent.com/janarth-24/attendance/main/assets/images/Splash1.png",
+    ],
   },
   {
     num: "04",
@@ -134,6 +148,9 @@ export const PROJECTS: PortfolioProject[] = [
       en: "Developed a machine learning-based kidney disease prediction system using Python and Scikit-learn. Performed data preprocessing, feature scaling, EDA, and compared SVM, Random Forest, and XGBoost models to predict risk levels.",
     },
     github: "https://github.com/janarth-24/kidney-disease-prediction",
+    media: [
+      "https://raw.githubusercontent.com/janarth-24/kidney-disease-prediction/main/reports/figures/shap_summary.png",
+    ],
   },
   {
     num: "05",
@@ -188,6 +205,9 @@ export const PROJECTS: PortfolioProject[] = [
     },
     url: "https://master-sk-academy.vercel.app",
     github: "https://github.com/janarth-24/Master_SK_Academy",
+    media: [
+      "https://raw.githubusercontent.com/janarth-24/Master_SK_Academy/main/image/backgroun.jpg",
+    ],
   },
 ];
 

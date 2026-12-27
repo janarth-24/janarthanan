@@ -60,30 +60,52 @@ export default function ProjectsSection({
             }`}
           >
             <div>
-              {/* Unique Futuristic Visual Header */}
-              <div
-                onClick={() => onSelectProject(p)}
-                className={`relative p-6 sm:p-7 bg-gradient-to-br ${p.accent} border-b border-white/10 cursor-pointer overflow-hidden`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#04060d]/80 border border-cyan-400/30 text-cyan-300">
-                    {p.num} · {p.category}
-                  </span>
-                  {p.featured && (
-                    <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-gradient-to-r from-cyan-500 to-violet-600 text-white">
-                      Featured Project
+              {/* Real GitHub Project Screenshot (or clean gradient header if none) */}
+              {p.media && p.media[0] ? (
+                <div
+                  onClick={() => onSelectProject(p)}
+                  className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#04060d] cursor-pointer"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.media[0]}
+                    alt={p.name.en}
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070b18] via-transparent to-transparent opacity-70" />
+                  <div className="absolute top-3 left-3 flex items-center gap-2">
+                    <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#04060d]/85 backdrop-blur-sm border border-cyan-400/30 text-cyan-300">
+                      {p.num} · {p.category}
                     </span>
-                  )}
+                    {p.featured && (
+                      <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-gradient-to-r from-cyan-500 to-violet-600 text-white">
+                        Featured
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-4 group-hover:text-cyan-200 transition-colors">
-                  {p.name.en}
-                </h3>
-                <p className="text-xs sm:text-sm font-mono text-cyan-200/80 mt-1">
-                  {p.tagline.en}
-                </p>
-              </div>
+              ) : (
+                <div
+                  onClick={() => onSelectProject(p)}
+                  className={`relative p-6 sm:p-7 bg-gradient-to-br ${p.accent} border-b border-white/10 cursor-pointer overflow-hidden`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#04060d]/80 border border-cyan-400/30 text-cyan-300">
+                      {p.num} · {p.category}
+                    </span>
+                  </div>
+                </div>
+              )}
 
               <div className="p-6 sm:p-7 space-y-5">
+                <div>
+                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white group-hover:text-cyan-200 transition-colors">
+                    {p.name.en}
+                  </h3>
+                  <p className="text-xs sm:text-sm font-mono text-cyan-200/80 mt-1">
+                    {p.tagline.en}
+                  </p>
+                </div>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                   {p.desc.en}
                 </p>

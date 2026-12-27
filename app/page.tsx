@@ -990,161 +990,173 @@ export default function Home() {
             </div>
           </section>
 
-          {/* 5. EXPERIENCE & EDUCATION (Modern Animated Timeline) */}
+          {/* 5. EXPERIENCE (Modern Animated Timeline) */}
           <section
             data-kb-section="experience"
             className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/10"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-              {/* Experience Timeline */}
-              <div className="lg:col-span-7">
-                <Reveal className="mb-8">
-                  <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-2">
-                    {t("experience.subtitle")}
-                  </p>
-                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                    {t("experience.title")}
-                  </h2>
-                </Reveal>
+            <Reveal className="mb-10">
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-2">
+                {t("experience.subtitle")}
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                {t("experience.title")}
+              </h2>
+            </Reveal>
 
-                <div className="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-cyan-400 before:via-blue-500 before:to-violet-600">
-                  {experiences.map((exp, idx) => (
-                    <Reveal
-                      key={`${exp.company}-${idx}`}
-                      delay={idx * 80}
-                      as="article"
-                      className="relative rounded-2xl bg-[#070b18]/90 border border-white/10 p-6 hover:border-cyan-400/40 transition-colors"
-                    >
-                      <span
-                        aria-hidden
-                        className="absolute -left-[23px] top-7 w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-[#04060d] shadow-[0_0_12px_#22d3ee]"
-                      />
-                      <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
-                        <div>
-                          <h3 className="text-lg font-bold text-white">{pick(exp.role, lang)}</h3>
-                          <p className="text-sm text-cyan-300/90">
-                            {exp.company} · {pick(exp.location, lang)}
-                          </p>
-                        </div>
-                        <span className="font-mono text-xs text-slate-300 px-2.5 py-1 rounded-full border border-white/10 bg-[#04060d] self-start">
-                          {pick(exp.period, lang)}
-                        </span>
-                      </header>
-
-                      <ul className="space-y-2 mb-4 text-sm text-slate-300">
-                        {exp.bullets.map((b, i) => (
-                          <li key={i} className="flex gap-2.5 leading-relaxed">
-                            <span className="mt-2 flex-none w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                            <span>{pick(b, lang)}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
-                        <div className="flex flex-wrap gap-1.5">
-                          {exp.stack.map((s) => (
-                            <span key={s} className="px-2.5 py-0.5 rounded-md text-xs bg-[#04060d] border border-white/10 text-slate-300">
-                              {s}
-                            </span>
-                          ))}
-                        </div>
-                        {exp.certificates && exp.certificates.length > 0 && (
-                          <div className="flex flex-wrap gap-3">
-                            {exp.certificates.map((cert, i) => (
-                              <a
-                                key={i}
-                                href={cert.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-xs font-medium text-cyan-300 hover:underline"
-                              >
-                                {pick(cert.label, lang)} ↗
-                              </a>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </Reveal>
-                  ))}
-                </div>
-              </div>
-
-              {/* Education, Certificates, Publications & Achievements */}
-              <div className="lg:col-span-5 space-y-6" data-kb-section="education">
-                <Reveal className="mb-2">
-                  <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-400 mb-2">
-                    {t("education.subtitle")}
-                  </p>
-                  <h2 className="text-3xl font-bold tracking-tight text-white">
-                    {t("education.title")} &amp; Research
-                  </h2>
-                </Reveal>
-
-                {education.map((edu, idx) => (
-                  <Reveal
-                    key={`edu-${idx}`}
-                    delay={idx * 70}
-                    className="rounded-2xl bg-[#070b18]/90 border border-white/10 p-5"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-base font-bold text-white">{pick(edu.role, lang)}</h3>
-                      <span className="font-mono text-xs text-cyan-300">{pick(edu.period, lang)}</span>
+            <div className="relative pl-6 sm:pl-8 space-y-6 before:content-[''] before:absolute before:left-[7px] sm:before:left-[9px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-cyan-400 before:via-blue-500 before:to-violet-600">
+              {experiences.map((exp, idx) => (
+                <Reveal
+                  key={`${exp.company}-${idx}`}
+                  delay={idx * 80}
+                  as="article"
+                  className="relative rounded-2xl bg-[#070b18]/90 border border-white/10 p-6 sm:p-7 hover:border-cyan-400/40 transition-colors"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute -left-[23px] sm:-left-[29px] top-7 w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-[#04060d] shadow-[0_0_12px_#22d3ee]"
+                  />
+                  <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-bold text-white">{pick(exp.role, lang)}</h3>
+                      <p className="text-sm text-cyan-300/90 mt-0.5">
+                        {exp.company} · {pick(exp.location, lang)}
+                      </p>
                     </div>
-                    <p className="text-sm text-slate-400 mt-1">{edu.company}</p>
-                    <p className="text-sm text-slate-300 mt-2">{pick(edu.summary, lang)}</p>
-                  </Reveal>
-                ))}
+                    <span className="font-mono text-xs text-slate-300 px-3 py-1 rounded-full border border-white/10 bg-[#04060d] self-start whitespace-nowrap">
+                      {pick(exp.period, lang)}
+                    </span>
+                  </header>
 
-                {publications.map((pub, idx) => (
-                  <Reveal
-                    key={`pub-${idx}`}
-                    className="rounded-2xl bg-[#070b18]/90 border border-violet-500/30 p-5"
-                    data-kb-section="publications"
-                  >
-                    <span className="inline-block text-[10px] uppercase tracking-wider text-violet-300 border border-violet-400/30 bg-violet-500/10 rounded-full px-2.5 py-0.5 mb-2">
+                  <ul className="space-y-2 mb-4 text-sm text-slate-300">
+                    {exp.bullets.map((b, i) => (
+                      <li key={i} className="flex gap-2.5 leading-relaxed">
+                        <span className="mt-2 flex-none w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                        <span>{pick(b, lang)}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+                    <div className="flex flex-wrap gap-1.5">
+                      {exp.stack.map((s) => (
+                        <span key={s} className="px-2.5 py-0.5 rounded-md text-xs bg-[#04060d] border border-white/10 text-slate-300">
+                          {s}
+                        </span>
+                      ))}
+                    </div>
+                    {exp.certificates && exp.certificates.length > 0 && (
+                      <div className="flex flex-wrap gap-3">
+                        {exp.certificates.map((cert, i) => (
+                          <a
+                            key={i}
+                            href={cert.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-medium text-cyan-300 hover:underline"
+                          >
+                            {pick(cert.label, lang)} ↗
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          {/* 6. EDUCATION, RESEARCH & CREDENTIALS */}
+          <section
+            data-kb-section="education"
+            className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/10"
+          >
+            <Reveal className="mb-10">
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-400 mb-2">
+                {t("education.subtitle")}
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                {t("education.title")}{" & "}Research
+              </h2>
+            </Reveal>
+
+            {/* Education Row */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              {education.map((edu, idx) => (
+                <Reveal
+                  key={`edu-${idx}`}
+                  delay={idx * 70}
+                  className="rounded-2xl bg-[#070b18]/90 border border-white/10 p-6 hover:border-violet-400/40 transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-1">
+                      <h3 className="text-base sm:text-lg font-bold text-white">{pick(edu.role, lang)}</h3>
+                      <span className="font-mono text-xs text-cyan-300 whitespace-nowrap">{pick(edu.period, lang)}</span>
+                    </div>
+                    <p className="text-sm text-slate-400">{edu.company}</p>
+                  </div>
+                  <p className="text-sm text-slate-200 mt-4 pt-3 border-t border-white/10 font-medium">
+                    {pick(edu.summary, lang)}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+
+            {/* Research, Leadership & Certificates Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {publications.map((pub, idx) => (
+                <Reveal
+                  key={`pub-${idx}`}
+                  className="rounded-2xl bg-[#070b18]/90 border border-violet-500/30 p-6 flex flex-col justify-between"
+                  data-kb-section="publications"
+                >
+                  <div>
+                    <span className="inline-block text-[10px] uppercase tracking-wider text-violet-300 border border-violet-400/30 bg-violet-500/10 rounded-full px-2.5 py-0.5 mb-3">
                       Published Paper · {pub.company}
                     </span>
-                    <h3 className="text-base font-bold text-white mb-1">{pick(pub.role, lang)}</h3>
-                    <p className="text-xs text-slate-300 leading-relaxed mb-2">{pick(pub.summary, lang)}</p>
-                    <p className="text-xs font-mono text-cyan-300">ISBN: 978-93-94412-34-7</p>
-                  </Reveal>
-                ))}
-
-                <Reveal className="rounded-2xl bg-[#070b18]/90 border border-white/10 p-5" data-kb-section="awards">
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-cyan-300 mb-3">
-                    Leadership &amp; Hackathons
-                  </h3>
-                  <div className="space-y-3 text-xs sm:text-sm text-slate-300">
-                    {awards.map((aw, idx) => (
-                      <div key={idx} className="pb-2 border-b border-white/5 last:border-none last:pb-0">
-                        <p className="font-semibold text-white">{pick(aw.role, lang)}</p>
-                        <p className="text-xs text-slate-400 mt-0.5">{aw.company}</p>
-                        <p className="text-xs text-slate-300 mt-1">{pick(aw.summary, lang)}</p>
-                      </div>
-                    ))}
+                    <h3 className="text-base font-bold text-white mb-2">{pick(pub.role, lang)}</h3>
+                    <p className="text-xs text-slate-300 leading-relaxed mb-3">{pick(pub.summary, lang)}</p>
                   </div>
+                  <p className="text-xs font-mono text-cyan-300 pt-3 border-t border-white/10">
+                    ISBN: 978-93-94412-34-7
+                  </p>
                 </Reveal>
+              ))}
 
-                <Reveal className="rounded-2xl bg-[#070b18]/90 border border-white/10 p-5" data-kb-section="certifications">
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-cyan-300 mb-3">
-                    Verified Certificates
-                  </h3>
-                  <div className="space-y-2">
-                    {certifications.map((cert, i) => (
-                      <a
-                        key={i}
-                        href={cert.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#04060d] border border-white/10 hover:border-cyan-400/40 transition-colors text-xs"
-                      >
-                        <span className="font-medium text-slate-200">{pick(cert.title, lang)}</span>
-                        <span className="text-cyan-300">↗</span>
-                      </a>
-                    ))}
-                  </div>
-                </Reveal>
-              </div>
+              <Reveal className="rounded-2xl bg-[#070b18]/90 border border-white/10 p-6" data-kb-section="awards">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-cyan-300 mb-4">
+                  Leadership &amp; Hackathons
+                </h3>
+                <div className="space-y-3 text-xs sm:text-sm text-slate-300">
+                  {awards.map((aw, idx) => (
+                    <div key={idx} className="pb-3 border-b border-white/10 last:border-none last:pb-0">
+                      <p className="font-semibold text-white">{pick(aw.role, lang)}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{aw.company}</p>
+                      <p className="text-xs text-slate-300 mt-1 leading-relaxed">{pick(aw.summary, lang)}</p>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+
+              <Reveal className="rounded-2xl bg-[#070b18]/90 border border-white/10 p-6" data-kb-section="certifications">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-cyan-300 mb-4">
+                  Verified Certificates
+                </h3>
+                <div className="space-y-2.5">
+                  {certifications.map((cert, i) => (
+                    <a
+                      key={i}
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#04060d] border border-white/10 hover:border-cyan-400/40 transition-colors text-xs"
+                    >
+                      <span className="font-medium text-slate-200">{pick(cert.title, lang)}</span>
+                      <span className="text-cyan-300">↗</span>
+                    </a>
+                  ))}
+                </div>
+              </Reveal>
             </div>
           </section>
 

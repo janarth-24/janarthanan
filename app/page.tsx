@@ -636,16 +636,16 @@ export default function Home() {
           {/* 1. FUTURISTIC HERO */}
           <section
             data-kb-section="hero"
-            className="min-h-[calc(100vh-4rem)] max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row items-center justify-between gap-10"
+            className="lg:min-h-[calc(100vh-4rem)] max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:py-12 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12"
           >
-            <div className="w-full lg:w-7/12 space-y-6">
+            <div className="w-full lg:w-7/12 space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono">
                 <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
                 {t("header.availability")}
               </div>
 
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[0.98] text-white">
-                <span className="block text-slate-300 text-lg sm:text-xl font-mono font-normal tracking-widest uppercase mb-3">
+                <span className="block text-slate-300 text-sm sm:text-lg font-mono font-normal tracking-widest uppercase mb-3">
                   {t("hero.greeting")}
                 </span>
                 <span className="bg-gradient-to-r from-white via-cyan-200 to-violet-300 bg-clip-text text-transparent">
@@ -653,19 +653,19 @@ export default function Home() {
                 </span>
               </h1>
 
-              <p className="text-base sm:text-xl font-semibold text-cyan-300/95 tracking-wide">
-                Software Developer <span className="text-violet-400">|</span> Full Stack Developer <span className="text-violet-400">|</span> Python Developer
+              <p className="text-sm sm:text-lg font-semibold text-cyan-300/95 tracking-wide">
+                Software Developer <span className="text-violet-400">|</span> Full Stack <span className="text-violet-400">|</span> Python &amp; Flutter
               </p>
 
               <p className="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
                 Final-year Computer Science &amp; Engineering student crafting scalable web platforms, Flutter mobile apps, and AI-driven systems with clean architecture.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => scrollToSection("project1")}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-[0_0_25px_rgba(34,211,238,0.35)] hover:brightness-110 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-[0_0_25px_rgba(34,211,238,0.35)] hover:brightness-110 transition-all cursor-pointer"
                 >
                   View Projects
                   <span aria-hidden>→</span>
@@ -674,7 +674,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => scrollToSection("contact")}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-slate-900/80 border border-cyan-400/30 text-cyan-100 hover:border-cyan-300 hover:bg-cyan-500/10 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-xl text-sm font-semibold bg-slate-900/80 border border-cyan-400/30 text-cyan-100 hover:border-cyan-300 hover:bg-cyan-500/10 transition-all cursor-pointer"
                 >
                   {t("hero.hire")}
                 </button>
@@ -689,7 +689,7 @@ export default function Home() {
                 </a>
               </div>
 
-              <div className="flex items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="https://github.com/janarth-24"
                   target="_blank"
@@ -712,11 +712,18 @@ export default function Home() {
                     <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.4 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 6.99V22h-4.56v-6.59c0-1.57-.03-3.6-2.19-3.6-2.19 0-2.53 1.71-2.53 3.48V22H7.62V8z" />
                   </svg>
                 </a>
+                <span className="hidden sm:inline-block h-5 w-px bg-white/10 mx-1" aria-hidden />
+                <div className="flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-400">
+                  <span className="px-2.5 py-1 rounded-md bg-slate-900/60 border border-white/10">React</span>
+                  <span className="px-2.5 py-1 rounded-md bg-slate-900/60 border border-white/10">Python</span>
+                  <span className="px-2.5 py-1 rounded-md bg-slate-900/60 border border-white/10">Flutter</span>
+                  <span className="px-2.5 py-1 rounded-md bg-slate-900/60 border border-white/10">FastAPI</span>
+                </div>
               </div>
             </div>
 
             {/* 3D Animated Digital Cyber Sphere */}
-            <div className="w-full lg:w-5/12 h-[320px] sm:h-[400px] lg:h-[460px] relative">
+            <div className="w-full lg:w-5/12 h-[270px] sm:h-[360px] lg:h-[460px] relative">
               <div
                 aria-hidden
                 className="absolute inset-8 rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-600/20 blur-3xl pointer-events-none"

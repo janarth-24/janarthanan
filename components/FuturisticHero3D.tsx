@@ -39,7 +39,7 @@ function CyberSphere({ isMobile }: { isMobile: boolean }) {
   });
 
   return (
-    <group ref={groupRef} scale={isMobile ? 0.82 : 1.08}>
+    <group ref={groupRef} scale={isMobile ? 0.85 : 0.92}>
       <Float speed={1.6} rotationIntensity={0.25} floatIntensity={0.45}>
         {/* Outer wireframe geodesic sphere */}
         <mesh ref={outerRef}>
@@ -123,7 +123,7 @@ export default function FuturisticHero3D() {
     <div className="w-full h-full" aria-hidden>
       <Canvas
         dpr={[1, 1.5]}
-        camera={{ position: [0, 0, 5.4], fov: 45 }}
+        camera={{ position: [0, 0, 7.0], fov: 45 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={0.6} />

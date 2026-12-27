@@ -27,6 +27,7 @@ type Project = ProjectDetail & {
   align: "left" | "right";
   section: "project1" | "project2" | "project3" | "project4";
   category: "Full Stack" | "AI / ML" | "Web";
+  apk?: string;
 };
 
 const projects: Project[] = [
@@ -55,6 +56,13 @@ const projects: Project[] = [
     },
     url: "https://varavu-selavu-sigma.vercel.app",
     github: "https://github.com/janarth-24/VaravuSelavu",
+    apk: "https://github.com/janarth-24/VaravuSelavu/tree/main/mobile",
+    media: [
+      "./projects/gestor-gastos/dashboard.png",
+      "./projects/gestor-gastos/transacciones.png",
+      "./projects/gestor-gastos/inversiones.png",
+      "./projects/gestor-gastos/wallets.png",
+    ],
     highlights: ["react", "python", "git", "github"],
     align: "left",
     section: "project1",
@@ -83,6 +91,11 @@ const projects: Project[] = [
       es: "Entrené un modelo de deep learning con imágenes de hojas de tomate para identificar múltiples enfermedades de plantas con alta precisión. Implementé un módulo de predicción de pérdida de rendimiento que estima la pérdida de producción basada en la severidad detectada, e integré el modelo con un backend en Flask para predicciones en tiempo real.",
       en: "Trained a deep learning model on tomato leaf images to identify multiple plant diseases with high prediction accuracy. Implemented a yield loss prediction module that estimates crop production loss based on the detected disease severity. Integrated the trained machine learning model with a Flask backend for real-time predictions.",
     },
+    media: [
+      "./projects/revio/analiticas-ia.png",
+      "./projects/revio/analiticas.png",
+      "./projects/revio/dashboard.png",
+    ],
     highlights: ["python", "javascript", "html5", "css"],
     align: "right",
     section: "project2",
@@ -110,6 +123,11 @@ const projects: Project[] = [
       es: "Contribuí al desarrollo de una plataforma de aprendizaje de inglés con IA, con módulos interactivos de Gramática, Escucha, Habla, Lectura, Escritura y Pensamiento Crítico. Desarrollé el frontend y backend usando React.js y Flask, asegurando una integración perfecta mediante APIs REST.",
       en: "Contributed to the development of an AI-powered English learning platform featuring interactive modules for Grammar, Listening, Speaking, Reading, Writing, Vocabulary, and Critical Thinking. Developed both frontend and backend functionalities using React.js and Flask, ensuring seamless integration between the user interface and REST APIs.",
     },
+    media: [
+      "./projects/aptia/panel.png",
+      "./projects/aptia/landing.png",
+      "./projects/aptia/cuestionario.png",
+    ],
     highlights: ["react", "python", "postgresql", "javascript"],
     align: "left",
     section: "project3",
@@ -135,6 +153,10 @@ const projects: Project[] = [
       es: "Desarrollé un sitio web educativo responsive para Master SK Academy, Vellore, usando HTML, CSS, JavaScript y Bootstrap. El sitio muestra listas de cursos, información académica y detalles de contacto con una interfaz de usuario limpia y profesional, optimizada para todos los dispositivos.",
       en: "Developed a responsive educational website for Master SK Academy, Vellore, using HTML, CSS, JavaScript, and Bootstrap. The website showcases course listings, academic information, and contact details with a clean and professional user interface, optimized for all devices.",
     },
+    media: [
+      "./projects/dianas/catalogo.png",
+      "./projects/dianas/packs.png",
+    ],
     highlights: ["html5", "css", "javascript"],
     align: "right",
     section: "project4",
@@ -462,9 +484,9 @@ function HeroWord({
 
 export default function Home() {
   const { t, lang } = useLanguage();
-  const isMobile = useIsMobile();
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [projectFilter, setProjectFilter] = useState<"All" | "Full Stack" | "AI / ML" | "Web">("All");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contactStatus, setContactStatus] = useState<null | "sending" | "sent" | "mailto">(null);
 
   const filteredProjects =
@@ -472,130 +494,161 @@ export default function Home() {
       ? projects
       : projects.filter((p) => p.category === projectFilter);
 
-  return (
-    <>
-      <SmoothScroll>
-      <div className="relative">
-        {/* Desktop: persistent 3D scene fullscreen behind content. */}
-        {!isMobile && (
-          <div className="fixed inset-0 z-0">
-            <FrozenKeyboard />
-          </div>
-        )}
+  const scrollToSection = (id: string) => {
+    setMobileMenuOpen(false);
+    const el = document.querySelector<HTMLElement>(`[data-kb-section="${id}"]`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
-        {/* Header */}
-        <header className="fixed top-0 inset-x-0 z-50 px-6 sm:px-10 md:px-14 py-4 flex items-center justify-between bg-ink-0/60 backdrop-blur-md border-b border-white/5 pointer-events-auto">
-          <div className="flex items-center gap-3">
+  return (
+    <SmoothScroll>
+      <div className="min-h-screen bg-[#09090b] text-zinc-100 relative selection:bg-blue-500/30 selection:text-white">
+        {/* Subtle ambient top glow */}
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_75%_50%_at_50%_-10%,rgba(59,130,246,0.14),transparent)] z-0"
+        />
+
+        {/* Sticky Header */}
+        <header className="sticky top-0 inset-x-0 z-50 bg-[#09090b]/80 backdrop-blur-md border-b border-white/10">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              data-cursor="hover"
-              className="text-sm font-semibold tracking-tight text-ice-50 whitespace-nowrap cursor-pointer"
+              className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-50 cursor-pointer"
             >
-              Janarthanan P
+              <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden />
+              <span>Janarthanan P</span>
             </button>
-            <span className="hidden lg:inline-flex">
-              <span className="status-pill">{t("header.availability")}</span>
-            </span>
+
+            <NavBar />
+
+            <div className="flex items-center gap-2">
+              <a
+                href="./resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-full bg-zinc-100 text-zinc-950 hover:bg-white transition-colors"
+              >
+                Resume ↗
+              </a>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
+                className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                  {mobileMenuOpen ? (
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  ) : (
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                  )}
+                </svg>
+              </button>
+            </div>
           </div>
-          <NavBar />
-          <a
-            href="./resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="hover"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-ice-50 transition-colors"
-          >
-            Resume ↗
-          </a>
+
+          {/* Mobile Drawer Menu */}
+          {mobileMenuOpen && (
+            <div className="md:hidden border-t border-white/10 bg-[#09090b]/95 backdrop-blur-md px-4 py-4 space-y-2">
+              {[
+                { id: "hero", label: t("nav.home") },
+                { id: "about", label: t("nav.about") },
+                { id: "project1", label: t("nav.project") },
+                { id: "experience", label: t("nav.experience") },
+                { id: "education", label: t("nav.education") },
+                { id: "contact", label: t("nav.contact") },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5 cursor-pointer"
+                >
+                  {item.label}
+                </button>
+              ))}
+              <a
+                href="./resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-zinc-100 text-zinc-950 mt-2"
+              >
+                {t("hero.cv")} ↗
+              </a>
+            </div>
+          )}
         </header>
 
-        <SectionNav />
-
-        <main className="relative z-10 pointer-events-none">
-          {/* Hero */}
+        <main className="relative z-10">
+          {/* 1. Hero (Single Column) */}
           <section
             data-kb-section="hero"
-            className="min-h-screen flex flex-col justify-center px-6 sm:px-10 md:px-14 pt-20 pb-10 max-w-6xl mx-auto"
+            className="max-w-3xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-white/10"
           >
-            {isMobile && (
-              <div className="w-full h-[32vh] mt-4 mb-2 pointer-events-auto">
-                <FrozenKeyboard mobile />
+            <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-8">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border border-white/15 flex-none">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="./profile.png"
+                  alt="Janarthanan P"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
-            )}
-            <div className="max-w-2xl">
-              <p
-                className="text-[11px] uppercase tracking-[0.3em] text-ice-300 mb-4 fade-in-up"
-                style={{ ["--d" as string]: "0ms" }}
-              >
-                {t("hero.greeting")}
-              </p>
-              <h1 className="text-5xl sm:text-7xl md:text-[5.25rem] font-bold tracking-tight text-ice-50 leading-[0.95]">
-                <HeroWord text="Janarthanan P" delay={120} />
-              </h1>
-              <p
-                className="mt-6 text-base sm:text-lg text-ice-200 max-w-xl leading-relaxed fade-in-up"
-                style={{ ["--d" as string]: "420ms" }}
-              >
-                {t("hero.roleLine")}
-                <br />
-                {t("hero.tagline")}
-              </p>
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  {t("header.availability")}
+                </span>
+                <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-50 leading-tight">
+                  <HeroWord text="Janarthanan P" delay={80} />
+                </h1>
+                <p className="text-sm sm:text-base text-zinc-400 mt-1">
+                  Aspiring Software Engineer · Full Stack &amp; Flutter Developer · Vellore, India
+                </p>
+              </div>
+            </div>
 
-              {/* CTAs */}
-              <div
-                className="mt-8 flex flex-wrap items-center gap-3 pointer-events-auto fade-in-up"
-                style={{ ["--d" as string]: "620ms" }}
+            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed mb-8">
+              {t("hero.tagline")} Final-year Computer Science &amp; Engineering student with three internships, a published AI research paper, and production web &amp; mobile apps.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="./resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition-colors"
               >
-                <a
-                  href={lang === "en" ? "./cv_en.pdf" : "./cv.pdf"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="hover"
-                  data-magnetic
-                  className="frost-btn frost-btn--primary"
-                >
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                    <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
-                    <path d="M14 3v5h5" />
-                  </svg>
-                  {t("hero.cv")}
-                </a>
-                <button
-                  type="button"
-                  data-cursor="hover"
-                  data-magnetic
-                  className="frost-btn"
-                  onClick={() =>
-                    document
-                      .querySelector<HTMLElement>('[data-kb-section="project1"]')
-                      ?.scrollIntoView({ behavior: "smooth", block: "start" })
-                  }
-                >
-                  View Projects
-                </button>
-                <button
-                  type="button"
-                  data-cursor="hover"
-                  data-magnetic
-                  className="frost-btn"
-                  onClick={() =>
-                    document
-                      .querySelector<HTMLElement>('[data-kb-section="contact"]')
-                      ?.scrollIntoView({ behavior: "smooth", block: "start" })
-                  }
-                >
-                  {t("hero.hire")}
-                </button>
-                <div className="basis-full h-0 md:hidden" aria-hidden />
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                  <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
+                  <path d="M14 3v5h5" />
+                </svg>
+                {t("hero.cv")}
+              </a>
+              <button
+                type="button"
+                onClick={() => scrollToSection("project1")}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 border border-white/10 text-zinc-100 hover:bg-zinc-800 transition-colors cursor-pointer"
+              >
+                View Projects
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection("contact")}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 border border-white/10 text-zinc-100 hover:bg-zinc-800 transition-colors cursor-pointer"
+              >
+                {t("hero.hire")}
+              </button>
+              <div className="flex items-center gap-2 sm:ml-auto">
                 <a
                   href="https://www.linkedin.com/in/janarthanan-p-/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cursor="hover"
-                  data-magnetic
-                  className="frost-icon"
                   aria-label="LinkedIn"
+                  className="w-10 h-10 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
                 >
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>
                     <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.4 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 6.99V22h-4.56v-6.59c0-1.57-.03-3.6-2.19-3.6-2.19 0-2.53 1.71-2.53 3.48V22H7.62V8z" />
@@ -605,10 +658,8 @@ export default function Home() {
                   href="https://github.com/janarth-24"
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cursor="hover"
-                  data-magnetic
-                  className="frost-icon"
                   aria-label="GitHub"
+                  className="w-10 h-10 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
                 >
                   <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden>
                     <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
@@ -616,235 +667,190 @@ export default function Home() {
                 </a>
               </div>
             </div>
-
-            <div
-              className="mt-12 md:mt-auto flex items-center gap-3 fade-in-up"
-              style={{ ["--d" as string]: "820ms" }}
-            >
-              <span className="scroll-indicator">
-                <span>{t("hero.scroll")}</span>
-                <span className="scroll-indicator__rail" />
-              </span>
-              <span className="text-[11px] uppercase tracking-[0.25em] text-ice-400 hidden sm:inline">
-                {t("hero.keysHint")}
-              </span>
-            </div>
           </section>
 
-          {/* Bento About & Technical Stack */}
+          {/* 2. About & Metrics (Single Column) */}
           <section
             data-kb-section="about"
-            className="relative py-20 px-6 sm:px-10 md:px-14"
+            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
           >
-            <div className="max-w-6xl mx-auto">
-              <Reveal className="mb-10">
-                <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
-                  {t("about.subtitle")}
-                </p>
-                <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-ice-50">
-                  {t("about.title")}
-                </h2>
-              </Reveal>
+            <Reveal>
+              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
+                {t("about.subtitle")}
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50 mb-6">
+                {t("about.title")}
+              </h2>
+            </Reveal>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pointer-events-auto">
-                {/* Bio Card */}
-                <Reveal className="lg:col-span-7 rounded-2xl bg-white/[0.03] border border-white/10 p-6 sm:p-8 backdrop-blur-sm flex flex-col justify-between gap-6">
-                  <div className="space-y-4 text-ice-200 text-sm sm:text-base leading-relaxed">
-                    <p>{t("about.body1")}</p>
-                    <p>{t("about.body2")}</p>
-                    <p>{t("about.body3")}</p>
-                    <p>{t("about.body4")}</p>
+            <Reveal delay={80} className="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed mb-8">
+              <p>{t("about.body1")}</p>
+              <p>{t("about.body2")}</p>
+              <p>{t("about.body3")}</p>
+              <p>{t("about.body4")}</p>
+            </Reveal>
+
+            <Reveal delay={140} className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {[
+                { value: "8.445", label: "B.E. CGPA" },
+                { value: "3", label: "Internships" },
+                { value: "1", label: "Published Paper" },
+                { value: "4+", label: "Projects Built" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl bg-zinc-900/70 border border-white/10 p-4"
+                >
+                  <p className="text-xl sm:text-2xl font-bold text-zinc-50">{stat.value}</p>
+                  <p className="text-xs text-zinc-400 mt-0.5">{stat.label}</p>
+                </div>
+              ))}
+            </Reveal>
+          </section>
+
+          {/* 3. Skills & Capabilities (Single Column) */}
+          <section
+            data-kb-section="stack"
+            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
+          >
+            <Reveal>
+              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
+                Technical Stack
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50 mb-6">
+                {t("stack.title")}
+              </h2>
+            </Reveal>
+
+            <Reveal delay={80} className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-6 mb-6">
+              <div className="flex flex-wrap gap-2">
+                {SKILLS_FLAT.map((s) => (
+                  <span
+                    key={s.slug}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-950 border border-white/10 text-xs sm:text-sm text-zinc-200"
+                  >
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style={{ color: `#${s.hex}` }} aria-hidden>
+                      <path d={s.path} />
+                    </svg>
+                    {s.title}
+                  </span>
+                ))}
+              </div>
+            </Reveal>
+
+            <div className="space-y-3" data-kb-section="services">
+              {services.map((svc, idx) => (
+                <Reveal
+                  key={`svc-${idx}`}
+                  delay={idx * 60}
+                  className="rounded-2xl bg-zinc-900/50 border border-white/10 p-5 flex items-start gap-4"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-400/20 text-blue-300 flex items-center justify-center flex-none">
+                    {svc.icon}
                   </div>
-
-                  {/* Key Metrics Row */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/10">
-                    <div className="rounded-xl bg-white/[0.03] border border-white/5 p-3">
-                      <p className="text-xl font-bold text-ice-50">8.445</p>
-                      <p className="text-[11px] text-ice-400 mt-0.5">B.E. CGPA</p>
-                    </div>
-                    <div className="rounded-xl bg-white/[0.03] border border-white/5 p-3">
-                      <p className="text-xl font-bold text-ice-50">3</p>
-                      <p className="text-[11px] text-ice-400 mt-0.5">Internships</p>
-                    </div>
-                    <div className="rounded-xl bg-white/[0.03] border border-white/5 p-3">
-                      <p className="text-xl font-bold text-ice-50">1</p>
-                      <p className="text-[11px] text-ice-400 mt-0.5">Published Paper</p>
-                    </div>
-                    <div className="rounded-xl bg-white/[0.03] border border-white/5 p-3">
-                      <p className="text-xl font-bold text-ice-50">4+</p>
-                      <p className="text-[11px] text-ice-400 mt-0.5">Projects Built</p>
-                    </div>
+                  <div>
+                    <h3 className="text-base font-semibold text-zinc-100">
+                      {pick(svc.title, lang)}
+                    </h3>
+                    <p className="text-sm text-zinc-400 mt-1 leading-relaxed">
+                      {pick(svc.desc, lang)}
+                    </p>
                   </div>
                 </Reveal>
-
-                {/* Portrait & Core Stack Card */}
-                <div className="lg:col-span-5 flex flex-col gap-5" data-kb-section="stack">
-                  <Reveal delay={100} className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm flex items-center gap-5">
-                    <div className="relative w-24 h-28 sm:w-28 sm:h-32 flex-none rounded-xl overflow-hidden border border-white/15 group">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="./profile.png"
-                        alt="Janarthanan P"
-                        className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500"
-                      />
-                    </div>
-                    <div>
-                      <p className="text-lg font-bold text-ice-50">Janarthanan P</p>
-                      <p className="text-xs text-ice-300 mt-1">B.E. Computer Science &amp; Engineering (2027)</p>
-                      <p className="text-xs text-ice-400 mt-1">Vellore, Tamil Nadu, India</p>
-                      <a
-                        href="./resume.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block mt-3 text-xs font-medium text-blue-300 hover:underline"
-                      >
-                        View Full Resume ↗
-                      </a>
-                    </div>
-                  </Reveal>
-
-                  <Reveal delay={180} className="flex-1 rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm">
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-sm font-semibold uppercase tracking-wider text-ice-200">
-                        {t("stack.title")}
-                      </h3>
-                      <span className="text-[11px] font-mono text-ice-400">{SKILLS_FLAT.length} tools</span>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {SKILLS_FLAT.map((s) => (
-                        <span
-                          key={s.slug}
-                          data-cursor="hover"
-                          className="frost-chip inline-flex items-center gap-1.5"
-                        >
-                          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style={{ color: `#${s.hex}` }} aria-hidden>
-                            <path d={s.path} />
-                          </svg>
-                          {s.title}
-                        </span>
-                      ))}
-                    </div>
-                  </Reveal>
-                </div>
-              </div>
+              ))}
             </div>
           </section>
 
-          {/* Services / Capabilities */}
+          {/* 4. Projects (Single Column with Images + APK Link) */}
           <section
-            data-kb-section="services"
-            className="relative py-16 px-6 sm:px-10 md:px-14"
+            data-kb-section="project1"
+            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
           >
-            <div className="max-w-6xl mx-auto">
-              <Reveal className="mb-10">
-                <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
-                  {t("services.subtitle")}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <Reveal>
+                <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
+                  {t("projects.kicker")}
                 </p>
-                <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ice-50">
-                  {t("services.title")}
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
+                  Selected Projects
                 </h2>
               </Reveal>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pointer-events-auto">
-                {services.map((svc, idx) => (
-                  <Reveal
-                    key={`svc-${idx}`}
-                    delay={idx * 90}
-                    className="rounded-2xl bg-white/[0.03] backdrop-blur-sm border border-white/10 p-7 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-300 group"
+              <div className="flex flex-wrap gap-2">
+                {(["All", "Full Stack", "AI / ML", "Web"] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setProjectFilter(cat)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                      projectFilter === cat
+                        ? "bg-zinc-100 text-zinc-950 border-zinc-100"
+                        : "bg-zinc-900 text-zinc-300 border-white/10 hover:border-white/25"
+                    }`}
                   >
-                    <div className="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/20 text-blue-300 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                      {svc.icon}
-                    </div>
-                    <h3 className="text-lg font-semibold text-ice-50 mb-2">
-                      {pick(svc.title, lang)}
-                    </h3>
-                    <p className="text-ice-300 text-sm leading-relaxed">
-                      {pick(svc.desc, lang)}
-                    </p>
-                  </Reveal>
+                    {cat}
+                  </button>
                 ))}
               </div>
             </div>
-          </section>
 
-          {/* Featured Projects Bento Grid */}
-          <section
-            data-kb-section="project1"
-            className="relative py-20 px-6 sm:px-10 md:px-14"
-          >
-            <div className="max-w-6xl mx-auto">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                <Reveal>
-                  <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
-                    {t("projects.kicker")}
-                  </p>
-                  <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ice-50">
-                    Selected Projects
-                  </h2>
-                </Reveal>
-
-                <div className="flex flex-wrap gap-2 pointer-events-auto">
-                  {(["All", "Full Stack", "AI / ML", "Web"] as const).map((cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setProjectFilter(cat)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                        projectFilter === cat
-                          ? "bg-ice-50 text-ink-0 border-ice-50"
-                          : "bg-white/[0.03] text-ice-300 border-white/10 hover:border-white/25"
-                      }`}
+            <div className="space-y-8">
+              {filteredProjects.map((p, idx) => (
+                <Reveal
+                  key={p.num}
+                  delay={idx * 70}
+                  as="article"
+                  className="rounded-2xl bg-zinc-900/60 border border-white/10 overflow-hidden hover:border-white/20 transition-colors group"
+                >
+                  {/* Project Preview Image */}
+                  {p.media && p.media[0] && (
+                    <div
+                      className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-zinc-950 cursor-pointer"
+                      onClick={() => setActiveProject(p)}
                     >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pointer-events-auto">
-                {filteredProjects.map((p, idx) => (
-                  <Reveal
-                    key={p.num}
-                    delay={idx * 80}
-                    as="article"
-                    className={`rounded-2xl bg-white/[0.03] border border-white/10 p-6 sm:p-8 backdrop-blur-sm hover:bg-white/[0.06] hover:border-white/20 transition-all duration-300 flex flex-col justify-between ${
-                      p.num === "01" && projectFilter === "All" ? "md:col-span-2" : ""
-                    }`}
-                  >
-                    <div data-kb-section={p.section} data-kb-highlights={(p.highlights ?? []).join(",")}>
-                      <div className="flex items-center justify-between gap-3 mb-4">
-                        <span className="font-mono text-xs text-ice-400">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={p.media[0]}
+                        alt={pick(p.name, lang)}
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3 flex items-center gap-2">
+                        <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-zinc-950/85 backdrop-blur-sm border border-white/10 text-zinc-200">
                           {p.num} · {p.category}
                         </span>
                         {p.num === "01" && (
-                          <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/20">
+                          <span className="px-2.5 py-1 rounded-md text-[11px] font-medium bg-blue-500/90 text-white">
                             Featured
                           </span>
                         )}
                       </div>
+                    </div>
+                  )}
 
-                      <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-ice-50 mb-3">
-                        {pick(p.name, lang)}
-                      </h3>
-                      <p className="text-sm sm:text-base text-ice-300 leading-relaxed mb-5 max-w-2xl">
-                        {pick(p.desc, lang)}
-                      </p>
+                  <div className="p-5 sm:p-7" data-kb-section={p.section}>
+                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-50 mb-2">
+                      {pick(p.name, lang)}
+                    </h3>
+                    <p className="text-sm sm:text-base text-zinc-300 leading-relaxed mb-5">
+                      {pick(p.desc, lang)}
+                    </p>
 
-                      <div className="flex flex-wrap gap-1.5 mb-6">
-                        {p.stack.map((s) => (
-                          <span key={s} data-cursor="hover" className="frost-chip">
-                            {s}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="flex flex-wrap gap-1.5 mb-6">
+                      {p.stack.map((s) => (
+                        <span
+                          key={s}
+                          className="px-2.5 py-1 rounded-md text-xs bg-zinc-950 border border-white/10 text-zinc-300"
+                        >
+                          {s}
+                        </span>
+                      ))}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+                    <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/10">
                       <button
                         type="button"
                         onClick={() => setActiveProject(p)}
-                        data-cursor="hover"
-                        className="frost-btn frost-btn--primary !py-2 !px-4 text-xs"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition-colors cursor-pointer"
                       >
                         {t("projects.viewMore")} →
                       </button>
@@ -853,9 +859,23 @@ export default function Home() {
                           href={p.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="frost-btn !py-2 !px-4 text-xs"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-zinc-950 border border-white/10 text-zinc-200 hover:border-white/25 transition-colors"
                         >
                           Live Demo ↗
+                        </a>
+                      )}
+                      {p.apk && (
+                        <a
+                          href={p.apk}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+                        >
+                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                            <rect x="7" y="2" width="10" height="20" rx="2" />
+                            <path d="M12 18h.01" />
+                          </svg>
+                          Android APK / Mobile ↗
                         </a>
                       )}
                       {p.github && (
@@ -863,279 +883,280 @@ export default function Home() {
                           href={p.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="frost-btn !py-2 !px-4 text-xs"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-zinc-950 border border-white/10 text-zinc-200 hover:border-white/25 transition-colors"
                         >
                           GitHub ↗
                         </a>
                       )}
                     </div>
-                  </Reveal>
-                ))}
-              </div>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </section>
 
-          {/* Experience & Education Bento */}
+          {/* 5. Experience (Single Column) */}
           <section
             data-kb-section="experience"
-            className="relative py-20 px-6 sm:px-10 md:px-14"
+            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
           >
-            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 pointer-events-auto">
-              {/* Experience Column */}
-              <div className="lg:col-span-7 space-y-5">
-                <Reveal className="mb-6">
-                  <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
-                    {t("experience.subtitle")}
-                  </p>
-                  <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ice-50">
-                    {t("experience.title")}
-                  </h2>
-                </Reveal>
+            <Reveal className="mb-8">
+              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
+                {t("experience.subtitle")}
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
+                {t("experience.title")}
+              </h2>
+            </Reveal>
 
-                {experiences.map((exp, idx) => (
-                  <Reveal
-                    key={`${exp.company}-${idx}`}
-                    delay={idx * 90}
-                    as="article"
-                    className="rounded-2xl bg-white/[0.03] backdrop-blur-sm border border-white/10 p-6 sm:p-7 hover:bg-white/[0.05] transition-colors"
-                  >
-                    <header className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                      <div>
-                        <h3 className="text-lg sm:text-xl font-bold text-ice-50">
-                          {pick(exp.role, lang)}
-                        </h3>
-                        <p className="text-sm text-ice-400 mt-0.5">
-                          {exp.company} · {pick(exp.location, lang)}
-                        </p>
+            <div className="space-y-5">
+              {experiences.map((exp, idx) => (
+                <Reveal
+                  key={`${exp.company}-${idx}`}
+                  delay={idx * 70}
+                  as="article"
+                  className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-7"
+                >
+                  <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                    <div>
+                      <h3 className="text-lg font-bold text-zinc-50">
+                        {pick(exp.role, lang)}
+                      </h3>
+                      <p className="text-sm text-zinc-400">
+                        {exp.company} · {pick(exp.location, lang)}
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-zinc-300 px-2.5 py-1 rounded-full border border-white/10 bg-zinc-950 self-start whitespace-nowrap">
+                      {pick(exp.period, lang)}
+                    </span>
+                  </header>
+
+                  <ul className="space-y-2 mb-4 text-sm text-zinc-300">
+                    {exp.bullets.map((b, i) => (
+                      <li key={i} className="flex gap-2.5 leading-relaxed">
+                        <span className="mt-2 flex-none w-1.5 h-1.5 rounded-full bg-blue-400" />
+                        <span>{pick(b, lang)}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+                    <div className="flex flex-wrap gap-1.5">
+                      {exp.stack.map((s) => (
+                        <span key={s} className="px-2.5 py-0.5 rounded-md text-xs bg-zinc-950 border border-white/10 text-zinc-300">
+                          {s}
+                        </span>
+                      ))}
+                    </div>
+                    {exp.certificates && exp.certificates.length > 0 && (
+                      <div className="flex flex-wrap gap-3">
+                        {exp.certificates.map((cert, i) => (
+                          <a
+                            key={i}
+                            href={cert.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-medium text-blue-400 hover:underline"
+                          >
+                            {pick(cert.label, lang)} ↗
+                          </a>
+                        ))}
                       </div>
-                      <span className="font-mono text-xs text-ice-200 px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03]">
-                        {pick(exp.period, lang)}
-                      </span>
-                    </header>
+                    )}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
 
-                    <ul className="space-y-2 mb-4 text-sm text-ice-200">
-                      {exp.bullets.map((b, i) => (
-                        <li key={i} className="flex gap-2.5 leading-relaxed">
-                          <span className="mt-2 flex-none w-1.5 h-1.5 rounded-full bg-blue-400" />
+          {/* 6. Education & Certifications (Single Column) */}
+          <section
+            data-kb-section="education"
+            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
+          >
+            <Reveal className="mb-8">
+              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
+                {t("education.subtitle")}
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
+                {t("education.title")} &amp; {t("certifications.title")}
+              </h2>
+            </Reveal>
+
+            <div className="space-y-4 mb-8">
+              {education.map((edu, idx) => (
+                <Reveal
+                  key={`edu-${idx}`}
+                  delay={idx * 70}
+                  className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-6"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-zinc-50">
+                        {pick(edu.role, lang)}
+                      </h3>
+                      <p className="text-sm text-zinc-400 mt-0.5">{edu.company}</p>
+                    </div>
+                    <span className="font-mono text-xs text-zinc-300 px-2.5 py-1 rounded-full border border-white/10 bg-zinc-950 self-start">
+                      {pick(edu.period, lang)}
+                    </span>
+                  </div>
+                  <p className="text-sm text-zinc-300 mt-3">{pick(edu.summary, lang)}</p>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={120} className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-6" data-kb-section="certifications">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-300 mb-4">
+                Verified Certificates
+              </h3>
+              <div className="space-y-2.5">
+                {certifications.map((cert, i) => (
+                  <a
+                    key={i}
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 p-3 rounded-xl bg-zinc-950 border border-white/10 hover:border-white/25 transition-colors group"
+                  >
+                    <div>
+                      <p className="text-sm font-medium text-zinc-100 group-hover:text-blue-400 transition-colors">
+                        {pick(cert.title, lang)}
+                      </p>
+                      <p className="text-xs text-zinc-400">{cert.issuer}</p>
+                    </div>
+                    <span className="text-xs text-zinc-400">↗</span>
+                  </a>
+                ))}
+              </div>
+            </Reveal>
+          </section>
+
+          {/* 7. Publications & Achievements (Single Column) */}
+          <section
+            data-kb-section="publications"
+            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
+          >
+            <Reveal className="mb-8">
+              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
+                Research &amp; Recognition
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
+                Publications &amp; Achievements
+              </h2>
+            </Reveal>
+
+            <div className="space-y-5" data-kb-section="awards">
+              {publications.map((pub, idx) => (
+                <Reveal
+                  key={`pub-${idx}`}
+                  className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-7"
+                >
+                  <span className="inline-block text-[11px] uppercase tracking-wider text-blue-300 border border-blue-400/30 bg-blue-500/10 rounded-full px-2.5 py-0.5 mb-3">
+                    Published Paper · {pub.company}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-bold text-zinc-50 mb-2">
+                    {pick(pub.role, lang)}
+                  </h3>
+                  <p className="text-sm text-zinc-300 leading-relaxed mb-3">
+                    {pick(pub.summary, lang)}
+                  </p>
+                  <ul className="space-y-1.5 text-sm text-zinc-300 mb-4">
+                    {pub.bullets.map((b, i) => (
+                      <li key={i} className="flex gap-2">
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-400 flex-none" />
+                        <span>{pick(b, lang)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-1.5">
+                    {pub.stack.map((s) => (
+                      <span key={s} className="px-2.5 py-0.5 rounded-md text-xs bg-zinc-950 border border-white/10 text-zinc-300">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </Reveal>
+              ))}
+
+              {awards.map((aw, idx) => (
+                <Reveal
+                  key={`aw-${idx}`}
+                  delay={idx * 70}
+                  className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-6"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-zinc-50">
+                        {pick(aw.role, lang)}
+                      </h3>
+                      <p className="text-xs text-zinc-400 mt-0.5">{aw.company}</p>
+                    </div>
+                    <span className="font-mono text-xs text-zinc-400">{pick(aw.period, lang)}</span>
+                  </div>
+                  <p className="text-sm text-zinc-300 leading-relaxed">{pick(aw.summary, lang)}</p>
+                  {aw.bullets.length > 0 && (
+                    <ul className="mt-3 space-y-1.5 text-sm text-zinc-300">
+                      {aw.bullets.map((b, i) => (
+                        <li key={i} className="flex gap-2">
+                          <span className="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-400 flex-none" />
                           <span>{pick(b, lang)}</span>
                         </li>
                       ))}
                     </ul>
-
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/5">
-                      <div className="flex flex-wrap gap-1.5">
-                        {exp.stack.map((s) => (
-                          <span key={s} className="frost-chip">{s}</span>
-                        ))}
-                      </div>
-                      {exp.certificates && exp.certificates.length > 0 && (
-                        <div className="flex flex-wrap gap-2">
-                          {exp.certificates.map((cert, i) => (
-                            <a
-                              key={i}
-                              href={cert.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-xs font-medium text-blue-300 hover:underline"
-                            >
-                              {pick(cert.label, lang)} ↗
-                            </a>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-
-              {/* Education & Certifications Column */}
-              <div className="lg:col-span-5 space-y-5" data-kb-section="education">
-                <Reveal className="mb-6">
-                  <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
-                    {t("education.subtitle")}
-                  </p>
-                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ice-50">
-                    {t("education.title")}
-                  </h2>
+                  )}
                 </Reveal>
-
-                {education.map((edu, idx) => (
-                  <Reveal
-                    key={`edu-${idx}`}
-                    delay={idx * 90}
-                    className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-base sm:text-lg font-bold text-ice-50">
-                        {pick(edu.role, lang)}
-                      </h3>
-                      <span className="font-mono text-xs text-ice-300">{pick(edu.period, lang)}</span>
-                    </div>
-                    <p className="text-sm text-ice-400 mt-1">{edu.company}</p>
-                    <p className="text-sm text-ice-200 mt-2">{pick(edu.summary, lang)}</p>
-                  </Reveal>
-                ))}
-
-                {/* Verified Certificates */}
-                <Reveal delay={180} className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm" data-kb-section="certifications">
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-ice-200 mb-4">
-                    {t("certifications.title")}
-                  </h3>
-                  <div className="space-y-3">
-                    {certifications.map((cert, i) => (
-                      <a
-                        key={i}
-                        href={cert.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:border-white/20 transition-colors group"
-                      >
-                        <div>
-                          <p className="text-xs sm:text-sm font-medium text-ice-100 group-hover:text-blue-300 transition-colors">
-                            {pick(cert.title, lang)}
-                          </p>
-                          <p className="text-[11px] text-ice-400">{cert.issuer}</p>
-                        </div>
-                        <span className="text-xs text-ice-400">↗</span>
-                      </a>
-                    ))}
-                  </div>
-                </Reveal>
-              </div>
+              ))}
             </div>
           </section>
 
-          {/* Leadership, Hackathons & Publications Bento */}
-          <section
-            data-kb-section="publications"
-            className="relative py-16 px-6 sm:px-10 md:px-14"
-          >
-            <div className="max-w-6xl mx-auto">
-              <Reveal className="mb-10">
-                <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
-                  Research &amp; Recognition
-                </p>
-                <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ice-50">
-                  Publications &amp; Achievements
-                </h2>
-              </Reveal>
+          {/* 8. Activity & GitHub Repositories (Single Column) */}
+          <div className="border-b border-white/10">
+            <SocialFeed />
+          </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pointer-events-auto" data-kb-section="awards">
-                {publications.map((pub, idx) => (
-                  <Reveal
-                    key={`pub-${idx}`}
-                    className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 sm:p-8 backdrop-blur-sm flex flex-col justify-between"
-                  >
-                    <div>
-                      <span className="inline-block text-[10px] uppercase tracking-widest text-blue-300 border border-blue-400/30 bg-blue-500/10 rounded-full px-2.5 py-0.5 mb-3">
-                        Published Paper · {pub.company}
-                      </span>
-                      <h3 className="text-xl font-bold text-ice-50 mb-2">
-                        {pick(pub.role, lang)}
-                      </h3>
-                      <p className="text-sm text-ice-300 leading-relaxed mb-4">
-                        {pick(pub.summary, lang)}
-                      </p>
-                      <ul className="space-y-1.5 text-xs sm:text-sm text-ice-200 mb-5">
-                        {pub.bullets.map((b, i) => (
-                          <li key={i} className="flex gap-2">
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-none" />
-                            <span>{pick(b, lang)}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {pub.stack.map((s) => (
-                        <span key={s} className="frost-chip">{s}</span>
-                      ))}
-                    </div>
-                  </Reveal>
-                ))}
-
-                <div className="space-y-5">
-                  {awards.map((aw, idx) => (
-                    <Reveal
-                      key={`aw-${idx}`}
-                      delay={idx * 90}
-                      className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm"
-                    >
-                      <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
-                        <h3 className="text-base sm:text-lg font-bold text-ice-50">
-                          {pick(aw.role, lang)}
-                        </h3>
-                        <span className="font-mono text-xs text-ice-400">{pick(aw.period, lang)}</span>
-                      </div>
-                      <p className="text-xs text-ice-400 mb-2">{aw.company}</p>
-                      <p className="text-sm text-ice-200 leading-relaxed">{pick(aw.summary, lang)}</p>
-                      {aw.bullets.length > 0 && (
-                        <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-ice-300">
-                          {aw.bullets.map((b, i) => (
-                            <li key={i} className="flex gap-2">
-                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-ice-400 flex-none" />
-                              <span>{pick(b, lang)}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </Reveal>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Social / Activity Feed */}
-          <SocialFeed />
-
-          {/* Contact */}
+          {/* 9. Contact (Single Column) */}
           <section
             data-kb-section="contact"
-            className="relative py-24 md:min-h-screen flex flex-col items-center justify-center p-6 sm:p-10 md:p-14 overflow-hidden pointer-events-auto"
+            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16"
           >
-            <div className="w-full max-w-5xl rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row border border-ice-700/30 bg-ink-1/80 backdrop-blur-sm relative z-10">
-              {/* Left Side */}
-              <div className="md:w-5/12 bg-gradient-to-br from-blue-600/90 to-indigo-700/90 p-8 md:p-12 text-white flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute inset-0 bg-white/5 opacity-40 mix-blend-overlay pointer-events-none"></div>
-                <div className="relative z-10">
-                  <Reveal>
-                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Let&apos;s Chat</h2>
-                  </Reveal>
-                  <Reveal delay={80}>
-                    <p className="text-blue-100 text-base sm:text-lg mb-8 leading-relaxed">
-                      Have a question, project idea, or internship opportunity?
-                    </p>
-                  </Reveal>
-                </div>
+            <Reveal className="mb-8">
+              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
+                Get in touch
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
+                Let&apos;s Connect
+              </h2>
+              <p className="text-sm text-zinc-400 mt-2">
+                Have a question, project idea, or software/internship opportunity? Reach out directly or send a message below.
+              </p>
+            </Reveal>
 
-                <Reveal delay={160} className="relative z-10 space-y-4 text-sm text-blue-50">
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-none">
-                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
-                    </span>
-                    <a href={`mailto:${EMAIL}`} className="hover:underline break-all">{EMAIL}</a>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-none">
-                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-                    </span>
-                    <a href="tel:+919489326089" className="hover:underline">+91 94893 26089</a>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-none">
-                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
-                    </span>
-                    <span>Vellore, Tamil Nadu, India</span>
-                  </div>
-                </Reveal>
+            <div className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-7 space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="p-3.5 rounded-xl bg-zinc-950 border border-white/10 hover:border-white/25 transition-colors"
+                >
+                  <p className="text-xs text-zinc-400">Email</p>
+                  <p className="text-zinc-100 font-medium mt-0.5 truncate">{EMAIL}</p>
+                </a>
+                <a
+                  href="tel:+919489326089"
+                  className="p-3.5 rounded-xl bg-zinc-950 border border-white/10 hover:border-white/25 transition-colors"
+                >
+                  <p className="text-xs text-zinc-400">Phone</p>
+                  <p className="text-zinc-100 font-medium mt-0.5">+91 94893 26089</p>
+                </a>
+                <div className="p-3.5 rounded-xl bg-zinc-950 border border-white/10">
+                  <p className="text-xs text-zinc-400">Location</p>
+                  <p className="text-zinc-100 font-medium mt-0.5">Vellore, India</p>
+                </div>
               </div>
-              
-              {/* Right Side */}
-              <div className="md:w-7/12 p-8 md:p-12">
-                <Reveal delay={240}>
-                  <h3 className="text-2xl font-semibold text-ice-50 mb-6">Send a Message</h3>
-                </Reveal>
-                <form className="space-y-4" onSubmit={async (e) => {
+
+              <form
+                className="space-y-4"
+                onSubmit={async (e) => {
                   e.preventDefault();
                   const form = e.currentTarget;
                   const formData = new FormData(form);
@@ -1155,137 +1176,91 @@ export default function Home() {
                       return;
                     }
                   } catch {
-                    // Fall back to mailto when no backend is configured
+                    // Fall back to mailto
                   }
                   const mailtoBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
                   window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
                   setContactStatus("mailto");
                   form.reset();
-                }}>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <Reveal delay={300}>
-                      <input 
-                        type="text" 
-                        name="name"
-                        placeholder="Your Name" 
-                        required
-                        className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors"
-                      />
-                    </Reveal>
-                    <Reveal delay={340}>
-                      <input 
-                        type="email" 
-                        name="email"
-                        placeholder="Your Email" 
-                        required
-                        className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors"
-                      />
-                    </Reveal>
-                  </div>
-                  <Reveal delay={400}>
-                    <input 
-                      type="text" 
-                      name="subject"
-                      placeholder="Subject" 
-                      required
-                      className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors"
-                    />
-                  </Reveal>
-                  <Reveal delay={460}>
-                    <textarea 
-                      name="message"
-                      placeholder="Tell me about your project or opportunity..." 
-                      required
-                      rows={4}
-                      className="w-full bg-ice-500/10 border border-ice-500/20 rounded-xl px-4 py-3 text-ice-50 placeholder-ice-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors resize-none"
-                    ></textarea>
-                  </Reveal>
-                  {contactStatus === "sent" && (
-                    <p className="text-sm text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-2.5">
-                      Message sent successfully! I&apos;ll get back to you soon.
-                    </p>
-                  )}
-                  {contactStatus === "mailto" && (
-                    <p className="text-sm text-blue-300 bg-blue-500/10 border border-blue-400/20 rounded-xl px-4 py-2.5">
-                      Opening your email app to send the message directly to {EMAIL}.
-                    </p>
-                  )}
-                  <Reveal delay={520}>
-                    <button 
-                      type="submit" 
-                      disabled={contactStatus === "sending"}
-                      className="w-full bg-blue-500 hover:bg-blue-600 disabled:opacity-60 text-white font-medium py-3 rounded-xl transition-colors shadow-[0_0_15px_rgba(59,130,246,0.4)] mt-2 cursor-pointer"
-                    >
-                      {contactStatus === "sending" ? "Sending..." : "Send Message"}
-                    </button>
-                  </Reveal>
-                </form>
-                
-                <Reveal delay={580}>
-                  <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between gap-4">
-                    <span className="text-xs text-ice-400">Or connect directly:</span>
-                    <div className="flex gap-3">
-                      <CopyEmail email={EMAIL} className="frost-icon !rounded-full">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
-                      </CopyEmail>
-                      <a href="https://github.com/janarth-24" target="_blank" rel="noopener noreferrer" className="frost-icon !rounded-full" aria-label="GitHub">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
-                      </a>
-                      <a href="https://www.linkedin.com/in/janarthanan-p-/" target="_blank" rel="noopener noreferrer" className="frost-icon !rounded-full" aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
-                      </a>
-                    </div>
-                  </div>
-                </Reveal>
-              </div>
+                }}
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    required
+                    className="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-blue-400"
+                  />
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Your Email"
+                    required
+                    className="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-blue-400"
+                  />
+                </div>
+                <input
+                  type="text"
+                  name="subject"
+                  placeholder="Subject"
+                  required
+                  className="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-blue-400"
+                />
+                <textarea
+                  name="message"
+                  placeholder="Tell me about your project or opportunity..."
+                  required
+                  rows={4}
+                  className="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-blue-400 resize-none"
+                />
+                {contactStatus === "sent" && (
+                  <p className="text-sm text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-2.5">
+                    Message sent successfully! I&apos;ll get back to you soon.
+                  </p>
+                )}
+                {contactStatus === "mailto" && (
+                  <p className="text-sm text-blue-300 bg-blue-500/10 border border-blue-400/20 rounded-xl px-4 py-2.5">
+                    Opening your email app to send the message directly to {EMAIL}.
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={contactStatus === "sending"}
+                  className="w-full bg-zinc-100 hover:bg-white disabled:opacity-60 text-zinc-950 font-semibold text-sm py-3 rounded-xl transition-colors cursor-pointer"
+                >
+                  {contactStatus === "sending" ? "Sending..." : "Send Message"}
+                </button>
+              </form>
             </div>
           </section>
 
-          {/* Footer */}
-          <footer className="relative z-10 border-t border-white/10 bg-ink-0/60 backdrop-blur-sm pointer-events-auto">
-            <div className="max-w-6xl mx-auto px-6 sm:px-10 md:px-14 py-12">
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-                <div>
-                  <p className="text-lg font-semibold text-ice-50 tracking-tight">Janarthanan P</p>
-                  <p className="text-sm text-ice-400 mt-1">
-                    Aspiring Software, Full Stack &amp; Flutter Developer · Vellore, India
-                  </p>
-                </div>
-
-                <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ice-300">
-                  <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="hover:text-ice-50 transition-colors cursor-pointer">
-                    Home
-                  </button>
-                  <button type="button" onClick={() => document.querySelector('[data-kb-section="about"]')?.scrollIntoView({ behavior: "smooth" })} className="hover:text-ice-50 transition-colors cursor-pointer">
-                    About
-                  </button>
-                  <button type="button" onClick={() => document.querySelector('[data-kb-section="experience"]')?.scrollIntoView({ behavior: "smooth" })} className="hover:text-ice-50 transition-colors cursor-pointer">
-                    Experience
-                  </button>
-                  <button type="button" onClick={() => document.querySelector('[data-kb-section="project1"]')?.scrollIntoView({ behavior: "smooth" })} className="hover:text-ice-50 transition-colors cursor-pointer">
-                    Projects
-                  </button>
-                  <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-ice-50 transition-colors">
-                    Resume
-                  </a>
-                </nav>
-
-                <div className="flex items-center gap-3">
-                  <CopyEmail email={EMAIL} className="frost-icon !rounded-full">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
-                  </CopyEmail>
-                  <a href="https://github.com/janarth-24" target="_blank" rel="noopener noreferrer" className="frost-icon !rounded-full" aria-label="GitHub">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
-                  </a>
-                  <a href="https://www.linkedin.com/in/janarthanan-p-/" target="_blank" rel="noopener noreferrer" className="frost-icon !rounded-full" aria-label="LinkedIn">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
-                  </a>
-                </div>
+          {/* 10. Footer */}
+          <footer className="border-t border-white/10 bg-[#09090b]">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+              <div>
+                <p className="text-sm font-semibold text-zinc-100">Janarthanan P</p>
+                <p className="text-xs text-zinc-400 mt-1">
+                  © {new Date().getFullYear()} · Built with Next.js &amp; Tailwind CSS
+                </p>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ice-500">
-                <p>© {new Date().getFullYear()} Janarthanan P. All rights reserved.</p>
-                <p>Built with Next.js, Tailwind CSS &amp; React Three Fiber</p>
+              <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-400">
+                <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="hover:text-zinc-100 cursor-pointer">
+                  Top
+                </button>
+                <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-100">
+                  Resume
+                </a>
+                <a href="https://github.com/janarth-24" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-100">
+                  GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/janarthanan-p-/" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-100">
+                  LinkedIn
+                </a>
+                <CopyEmail email={EMAIL} className="hover:text-zinc-100 cursor-pointer">
+                  <span>Copy Email</span>
+                </CopyEmail>
               </div>
             </div>
           </footer>
@@ -1295,9 +1270,7 @@ export default function Home() {
           project={activeProject}
           onClose={() => setActiveProject(null)}
         />
-        <SectionNav />
       </div>
     </SmoothScroll>
-    </>
   );
 }

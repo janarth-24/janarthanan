@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
-import FrozenBackground from "@/components/FrozenBackground";
 import ScrollProgress from "@/components/ScrollProgress";
 import MagneticTargets from "@/components/MagneticTargets";
 import SeasonProvider, {
@@ -70,7 +69,6 @@ export default function RootLayout({
       >
         <LanguageProvider>
           <SeasonProvider>
-            <FrozenBackground />
             <ScrollProgress />
             {children}
             <CustomCursor />

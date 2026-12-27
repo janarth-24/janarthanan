@@ -23,24 +23,24 @@ export default function SocialFeed() {
   return (
     <section
       data-kb-section="activity"
-      className="relative py-14 sm:py-16 px-4 sm:px-6"
+      className="relative py-20 px-4 sm:px-6 lg:px-8"
     >
-      <div className="max-w-3xl mx-auto space-y-10">
+      <div className="max-w-6xl mx-auto space-y-10">
         <div>
           <Reveal>
-            <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-2">
               Open Source &amp; Research
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
               {t("activity.title") || "Activity & Updates"}
             </h2>
-            <p className="mt-2 text-sm text-zinc-400">
+            <p className="mt-2 text-sm text-slate-400">
               {t("activity.subtitle") || "Recent repositories and professional updates."}
             </p>
           </Reveal>
         </div>
 
-        <div className="space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* GitHub Column */}
           <div className="flex flex-col gap-4">
             <Reveal>

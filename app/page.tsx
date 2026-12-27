@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import FrozenKeyboard from "@/components/FrozenKeyboard";
+import FuturisticHero3D from "@/components/FuturisticHero3D";
 import SmoothScroll from "@/components/smooth-scroll";
 import Reveal from "@/components/Reveal";
 import SectionNav from "@/components/SectionNav";
@@ -482,6 +482,56 @@ function HeroWord({
   );
 }
 
+const SKILL_CATEGORIES = [
+  {
+    "title": "Programming",
+    "accent": "from-cyan-400 to-blue-500",
+    "items": [
+      "Python",
+      "Java",
+      "C",
+      "C++"
+    ]
+  },
+  {
+    "title": "Frontend & Mobile",
+    "accent": "from-blue-400 to-indigo-500",
+    "items": [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Flutter",
+      "Dart",
+      "HTML5",
+      "CSS3",
+      "Bootstrap"
+    ]
+  },
+  {
+    "title": "Backend & APIs",
+    "accent": "from-violet-400 to-purple-500",
+    "items": [
+      "FastAPI",
+      "Flask",
+      "REST APIs",
+      "Firebase",
+      "Supabase"
+    ]
+  },
+  {
+    "title": "Databases & Tools",
+    "accent": "from-emerald-400 to-cyan-500",
+    "items": [
+      "PostgreSQL",
+      "MySQL",
+      "SQLite",
+      "Git",
+      "GitHub",
+      "Docker"
+    ]
+  }
+] as const;
+
 export default function Home() {
   const { t, lang } = useLanguage();
   const [activeProject, setActiveProject] = useState<Project | null>(null);
@@ -502,23 +552,28 @@ export default function Home() {
 
   return (
     <SmoothScroll>
-      <div className="min-h-screen bg-[#09090b] text-zinc-100 relative selection:bg-blue-500/30 selection:text-white">
-        {/* Subtle ambient top glow */}
+      <div className="min-h-screen bg-[#04060d] text-slate-100 relative overflow-x-hidden selection:bg-cyan-500/30 selection:text-white">
+        {/* Futuristic Ambient Lighting & Cyber Grid */}
+        <div aria-hidden className="pointer-events-none fixed inset-0 z-0 cyber-grid" />
         <div
           aria-hidden
-          className="pointer-events-none fixed inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_75%_50%_at_50%_-10%,rgba(59,130,246,0.14),transparent)] z-0"
+          className="pointer-events-none fixed -top-40 left-1/4 w-[540px] h-[540px] rounded-full bg-cyan-500/10 blur-[120px] z-0"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none fixed top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-violet-600/10 blur-[120px] z-0"
         />
 
-        {/* Sticky Header */}
-        <header className="sticky top-0 inset-x-0 z-50 bg-[#09090b]/80 backdrop-blur-md border-b border-white/10">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        {/* Sticky Futuristic Navbar */}
+        <header className="sticky top-0 inset-x-0 z-50 bg-[#04060d]/75 backdrop-blur-md border-b border-cyan-500/15">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-50 cursor-pointer"
+              className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-white cursor-pointer"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden />
-              <span>Janarthanan P</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" aria-hidden />
+              <span>JANARTHANAN P</span>
             </button>
 
             <NavBar />
@@ -528,7 +583,7 @@ export default function Home() {
                 href="./resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-full bg-zinc-100 text-zinc-950 hover:bg-white transition-colors"
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-[0_0_20px_rgba(56,189,248,0.3)] hover:brightness-110 transition-all"
               >
                 Resume ↗
               </a>
@@ -537,35 +592,30 @@ export default function Home() {
                 onClick={() => setMobileMenuOpen((v) => !v)}
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
-                className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"
+                className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-cyan-500/25 bg-slate-900/80 text-cyan-300 cursor-pointer"
               >
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                  {mobileMenuOpen ? (
-                    <path d="M18 6L6 18M6 6l12 12" />
-                  ) : (
-                    <path d="M4 7h16M4 12h16M4 17h16" />
-                  )}
+                  {mobileMenuOpen ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
                 </svg>
               </button>
             </div>
           </div>
 
-          {/* Mobile Drawer Menu */}
           {mobileMenuOpen && (
-            <div className="md:hidden border-t border-white/10 bg-[#09090b]/95 backdrop-blur-md px-4 py-4 space-y-2">
+            <div className="md:hidden border-t border-cyan-500/15 bg-[#04060d]/95 backdrop-blur-md px-4 py-4 space-y-1.5">
               {[
                 { id: "hero", label: t("nav.home") },
                 { id: "about", label: t("nav.about") },
+                { id: "stack", label: "Skills" },
                 { id: "project1", label: t("nav.project") },
                 { id: "experience", label: t("nav.experience") },
-                { id: "education", label: t("nav.education") },
                 { id: "contact", label: t("nav.contact") },
               ].map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => scrollToSection(item.id)}
-                  className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5 cursor-pointer"
+                  className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-cyan-500/10 cursor-pointer"
                 >
                   {item.label}
                 </button>
@@ -574,7 +624,7 @@ export default function Home() {
                 href="./resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-zinc-100 text-zinc-950 mt-2"
+                className="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-cyan-500 to-violet-600 text-white mt-2"
               >
                 {t("hero.cv")} ↗
               </a>
@@ -583,196 +633,241 @@ export default function Home() {
         </header>
 
         <main className="relative z-10">
-          {/* 1. Hero (Single Column) */}
+          {/* 1. FUTURISTIC HERO */}
           <section
             data-kb-section="hero"
-            className="max-w-3xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-white/10"
+            className="min-h-[calc(100vh-4rem)] max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row items-center justify-between gap-10"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-8">
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border border-white/15 flex-none">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="./profile.png"
-                  alt="Janarthanan P"
-                  className="w-full h-full object-cover object-top"
-                />
+            <div className="w-full lg:w-7/12 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono">
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                {t("header.availability")}
               </div>
-              <div>
-                <span className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  {t("header.availability")}
+
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[0.98] text-white">
+                <span className="block text-slate-300 text-lg sm:text-xl font-mono font-normal tracking-widest uppercase mb-3">
+                  {t("hero.greeting")}
                 </span>
-                <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-50 leading-tight">
-                  <HeroWord text="Janarthanan P" delay={80} />
-                </h1>
-                <p className="text-sm sm:text-base text-zinc-400 mt-1">
-                  Aspiring Software Engineer · Full Stack &amp; Flutter Developer · Vellore, India
-                </p>
-              </div>
-            </div>
+                <span className="bg-gradient-to-r from-white via-cyan-200 to-violet-300 bg-clip-text text-transparent">
+                  Janarthanan P
+                </span>
+              </h1>
 
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed mb-8">
-              {t("hero.tagline")} Final-year Computer Science &amp; Engineering student with three internships, a published AI research paper, and production web &amp; mobile apps.
-            </p>
+              <p className="text-base sm:text-xl font-semibold text-cyan-300/95 tracking-wide">
+                Software Developer <span className="text-violet-400">|</span> Full Stack Developer <span className="text-violet-400">|</span> Python Developer
+              </p>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="./resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition-colors"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                  <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
-                  <path d="M14 3v5h5" />
-                </svg>
-                {t("hero.cv")}
-              </a>
-              <button
-                type="button"
-                onClick={() => scrollToSection("project1")}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 border border-white/10 text-zinc-100 hover:bg-zinc-800 transition-colors cursor-pointer"
-              >
-                View Projects
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection("contact")}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 border border-white/10 text-zinc-100 hover:bg-zinc-800 transition-colors cursor-pointer"
-              >
-                {t("hero.hire")}
-              </button>
-              <div className="flex items-center gap-2 sm:ml-auto">
+              <p className="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
+                Final-year Computer Science &amp; Engineering student crafting scalable web platforms, Flutter mobile apps, and AI-driven systems with clean architecture.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("project1")}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-[0_0_25px_rgba(34,211,238,0.35)] hover:brightness-110 transition-all cursor-pointer"
+                >
+                  View Projects
+                  <span aria-hidden>→</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("contact")}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-slate-900/80 border border-cyan-400/30 text-cyan-100 hover:border-cyan-300 hover:bg-cyan-500/10 transition-all cursor-pointer"
+                >
+                  {t("hero.hire")}
+                </button>
+
                 <a
-                  href="https://www.linkedin.com/in/janarthanan-p-/"
+                  href="./resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="w-10 h-10 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-slate-900/70 border border-white/10 text-slate-200 hover:border-white/30 transition-all"
                 >
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>
-                    <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.4 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 6.99V22h-4.56v-6.59c0-1.57-.03-3.6-2.19-3.6-2.19 0-2.53 1.71-2.53 3.48V22H7.62V8z" />
-                  </svg>
+                  {t("hero.cv")} ↗
                 </a>
+              </div>
+
+              <div className="flex items-center gap-3 pt-2">
                 <a
                   href="https://github.com/janarth-24"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="w-10 h-10 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
+                  className="w-10 h-10 rounded-xl bg-slate-900/80 border border-white/10 flex items-center justify-center text-slate-300 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors"
                 >
-                  <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden>
+                  <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden>
                     <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/janarthanan-p-/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="w-10 h-10 rounded-xl bg-slate-900/80 border border-white/10 flex items-center justify-center text-slate-300 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden>
+                    <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.4 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 6.99V22h-4.56v-6.59c0-1.57-.03-3.6-2.19-3.6-2.19 0-2.53 1.71-2.53 3.48V22H7.62V8z" />
                   </svg>
                 </a>
               </div>
             </div>
+
+            {/* 3D Animated Digital Cyber Sphere */}
+            <div className="w-full lg:w-5/12 h-[320px] sm:h-[400px] lg:h-[460px] relative">
+              <div
+                aria-hidden
+                className="absolute inset-8 rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-600/20 blur-3xl pointer-events-none"
+              />
+              <FuturisticHero3D />
+            </div>
           </section>
 
-          {/* 2. About & Metrics (Single Column) */}
+          {/* 2. ABOUT (Futuristic Split-Screen) */}
           <section
             data-kb-section="about"
-            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
+            className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/10"
           >
-            <Reveal>
-              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
-                {t("about.subtitle")}
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50 mb-6">
-                {t("about.title")}
-              </h2>
-            </Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              {/* Left Visual Card */}
+              <Reveal className="lg:col-span-5">
+                <div className="relative rounded-2xl p-[1px] bg-gradient-to-br from-cyan-400/50 via-blue-500/25 to-violet-500/50 shadow-[0_0_40px_rgba(56,189,248,0.12)]">
+                  <div className="rounded-2xl bg-[#070b18] p-5 space-y-4">
+                    <div className="flex items-center justify-between text-xs font-mono text-slate-400 border-b border-white/10 pb-3">
+                      <span className="flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                        <span className="ml-2 text-cyan-300">developer.profile</span>
+                      </span>
+                      <span>v2026</span>
+                    </div>
 
-            <Reveal delay={80} className="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed mb-8">
-              <p>{t("about.body1")}</p>
-              <p>{t("about.body2")}</p>
-              <p>{t("about.body3")}</p>
-              <p>{t("about.body4")}</p>
-            </Reveal>
-
-            <Reveal delay={140} className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {[
-                { value: "8.445", label: "B.E. CGPA" },
-                { value: "3", label: "Internships" },
-                { value: "1", label: "Published Paper" },
-                { value: "4+", label: "Projects Built" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-xl bg-zinc-900/70 border border-white/10 p-4"
-                >
-                  <p className="text-xl sm:text-2xl font-bold text-zinc-50">{stat.value}</p>
-                  <p className="text-xs text-zinc-400 mt-0.5">{stat.label}</p>
+                    <div className="relative aspect-[4/4] rounded-xl overflow-hidden border border-white/10">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="./profile.png"
+                        alt="Janarthanan P"
+                        className="w-full h-full object-cover object-top"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#04060d] via-[#04060d]/80 to-transparent">
+                        <p className="text-sm font-bold text-white">Janarthanan P</p>
+                        <p className="text-xs text-cyan-300">B.E. CSE (2027) · Anna University · CGPA 8.445/10</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              ))}
-            </Reveal>
+              </Reveal>
+
+              {/* Right Bio & Metrics */}
+              <div className="lg:col-span-7 space-y-6">
+                <Reveal>
+                  <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-2">
+                    {t("about.subtitle")}
+                  </p>
+                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                    {t("about.title")}
+                  </h2>
+                </Reveal>
+
+                <Reveal delay={80} className="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  <p>{t("about.body1")}</p>
+                  <p>{t("about.body2")}</p>
+                  <p>{t("about.body3")}</p>
+                  <p>{t("about.body4")}</p>
+                </Reveal>
+
+                <Reveal delay={140} className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                  {[
+                    { value: "8.445", label: "B.E. CGPA" },
+                    { value: "3", label: "Internships" },
+                    { value: "1", label: "Published Paper" },
+                    { value: "4+", label: "Projects Built" },
+                  ].map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="rounded-xl bg-slate-900/70 border border-cyan-500/20 p-4 hover:border-cyan-400/50 transition-colors"
+                    >
+                      <p className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 to-violet-300 bg-clip-text text-transparent">
+                        {stat.value}
+                      </p>
+                      <p className="text-xs text-slate-400 mt-0.5">{stat.label}</p>
+                    </div>
+                  ))}
+                </Reveal>
+              </div>
+            </div>
           </section>
 
-          {/* 3. Skills & Capabilities (Single Column) */}
+          {/* 3. SKILLS (Floating Tech Icons + Categorized Cards) */}
           <section
             data-kb-section="stack"
-            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
+            className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/10"
           >
-            <Reveal>
-              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
-                Technical Stack
+            <Reveal className="mb-10">
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-2">
+                Core Capabilities
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50 mb-6">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
                 {t("stack.title")}
               </h2>
             </Reveal>
 
-            <Reveal delay={80} className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-6 mb-6">
-              <div className="flex flex-wrap gap-2">
-                {SKILLS_FLAT.map((s) => (
-                  <span
-                    key={s.slug}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-950 border border-white/10 text-xs sm:text-sm text-zinc-200"
-                  >
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style={{ color: `#${s.hex}` }} aria-hidden>
-                      <path d={s.path} />
-                    </svg>
-                    {s.title}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
-
-            <div className="space-y-3" data-kb-section="services">
-              {services.map((svc, idx) => (
-                <Reveal
-                  key={`svc-${idx}`}
-                  delay={idx * 60}
-                  className="rounded-2xl bg-zinc-900/50 border border-white/10 p-5 flex items-start gap-4"
+            {/* Interactive Floating Icons */}
+            <div className="flex flex-wrap gap-3 mb-10">
+              {SKILLS_FLAT.map((s, idx) => (
+                <div
+                  key={s.slug}
+                  style={{ animationDelay: `${(idx % 5) * 0.45}s` }}
+                  className="float-icon inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-white/10 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(34,211,238,0.2)] transition-all text-xs sm:text-sm text-slate-200"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-400/20 text-blue-300 flex items-center justify-center flex-none">
-                    {svc.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-base font-semibold text-zinc-100">
-                      {pick(svc.title, lang)}
-                    </h3>
-                    <p className="text-sm text-zinc-400 mt-1 leading-relaxed">
-                      {pick(svc.desc, lang)}
-                    </p>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style={{ color: `#${s.hex}` }} aria-hidden>
+                    <path d={s.path} />
+                  </svg>
+                  <span>{s.title}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Categorized Skill Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" data-kb-section="services">
+              {SKILL_CATEGORIES.map((cat, idx) => (
+                <Reveal
+                  key={cat.title}
+                  delay={idx * 80}
+                  className="rounded-2xl bg-slate-900/60 border border-white/10 p-6 hover:border-cyan-400/40 transition-all group"
+                >
+                  <div className={`h-1 w-12 rounded-full bg-gradient-to-r ${cat.accent} mb-4`} />
+                  <h3 className="text-base font-bold text-white mb-4">{cat.title}</h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {cat.items.map((item) => (
+                      <span
+                        key={item}
+                        className="px-2.5 py-1 rounded-md text-xs bg-[#04060d] border border-white/10 text-slate-300 group-hover:border-cyan-500/20"
+                      >
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </Reveal>
               ))}
             </div>
           </section>
 
-          {/* 4. Projects (Single Column with Images + APK Link) */}
+          {/* 4. PROJECTS (Large Interactive Cards with Images, Hover Glow & APK) */}
           <section
             data-kb-section="project1"
-            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
+            className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/10"
           >
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <Reveal>
-                <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
+                <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-2">
                   {t("projects.kicker")}
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
-                  Selected Projects
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                  Featured Projects
                 </h2>
               </Reveal>
 
@@ -782,10 +877,10 @@ export default function Home() {
                     key={cat}
                     type="button"
                     onClick={() => setProjectFilter(cat)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
                       projectFilter === cat
-                        ? "bg-zinc-100 text-zinc-950 border-zinc-100"
-                        : "bg-zinc-900 text-zinc-300 border-white/10 hover:border-white/25"
+                        ? "bg-gradient-to-r from-cyan-500 to-violet-600 text-white border-transparent shadow-[0_0_16px_rgba(34,211,238,0.3)]"
+                        : "bg-slate-900/70 text-slate-300 border-white/10 hover:border-cyan-400/40"
                     }`}
                   >
                     {cat}
@@ -794,174 +889,100 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
               {filteredProjects.map((p, idx) => (
                 <Reveal
                   key={p.num}
-                  delay={idx * 70}
+                  delay={idx * 80}
                   as="article"
-                  className="rounded-2xl bg-zinc-900/60 border border-white/10 overflow-hidden hover:border-white/20 transition-colors group"
+                  className={`rounded-2xl bg-[#070b18]/90 border border-white/10 overflow-hidden hover:border-cyan-400/50 hover:shadow-[0_0_35px_rgba(34,211,238,0.14)] transition-all duration-300 group flex flex-col justify-between ${
+                    p.num === "01" && projectFilter === "All" ? "lg:col-span-2" : ""
+                  }`}
                 >
-                  {/* Project Preview Image */}
-                  {p.media && p.media[0] && (
-                    <div
-                      className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-zinc-950 cursor-pointer"
-                      onClick={() => setActiveProject(p)}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={p.media[0]}
-                        alt={pick(p.name, lang)}
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                      />
-                      <div className="absolute top-3 left-3 flex items-center gap-2">
-                        <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-zinc-950/85 backdrop-blur-sm border border-white/10 text-zinc-200">
-                          {p.num} · {p.category}
-                        </span>
-                        {p.num === "01" && (
-                          <span className="px-2.5 py-1 rounded-md text-[11px] font-medium bg-blue-500/90 text-white">
-                            Featured
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="p-5 sm:p-7" data-kb-section={p.section}>
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-50 mb-2">
-                      {pick(p.name, lang)}
-                    </h3>
-                    <p className="text-sm sm:text-base text-zinc-300 leading-relaxed mb-5">
-                      {pick(p.desc, lang)}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {p.stack.map((s) => (
-                        <span
-                          key={s}
-                          className="px-2.5 py-1 rounded-md text-xs bg-zinc-950 border border-white/10 text-zinc-300"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/10">
-                      <button
-                        type="button"
+                  <div>
+                    {p.media && p.media[0] && (
+                      <div
+                        className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#04060d] cursor-pointer"
                         onClick={() => setActiveProject(p)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition-colors cursor-pointer"
                       >
-                        {t("projects.viewMore")} →
-                      </button>
-                      {p.url && (
-                        <a
-                          href={p.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-zinc-950 border border-white/10 text-zinc-200 hover:border-white/25 transition-colors"
-                        >
-                          Live Demo ↗
-                        </a>
-                      )}
-                      {p.apk && (
-                        <a
-                          href={p.apk}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 hover:bg-emerald-500/25 transition-colors"
-                        >
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                            <rect x="7" y="2" width="10" height="20" rx="2" />
-                            <path d="M12 18h.01" />
-                          </svg>
-                          Android APK / Mobile ↗
-                        </a>
-                      )}
-                      {p.github && (
-                        <a
-                          href={p.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-zinc-950 border border-white/10 text-zinc-200 hover:border-white/25 transition-colors"
-                        >
-                          GitHub ↗
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </section>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={p.media[0]}
+                          alt={pick(p.name, lang)}
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#070b18] via-transparent to-transparent opacity-60" />
+                        <div className="absolute top-3 left-3 flex items-center gap-2">
+                          <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#04060d]/85 backdrop-blur-sm border border-cyan-400/30 text-cyan-300">
+                            {p.num} · {p.category}
+                          </span>
+                          {p.num === "01" && (
+                            <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-gradient-to-r from-cyan-500 to-violet-600 text-white">
+                              Featured
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    )}
 
-          {/* 5. Experience (Single Column) */}
-          <section
-            data-kb-section="experience"
-            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
-          >
-            <Reveal className="mb-8">
-              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
-                {t("experience.subtitle")}
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
-                {t("experience.title")}
-              </h2>
-            </Reveal>
-
-            <div className="space-y-5">
-              {experiences.map((exp, idx) => (
-                <Reveal
-                  key={`${exp.company}-${idx}`}
-                  delay={idx * 70}
-                  as="article"
-                  className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-7"
-                >
-                  <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
-                    <div>
-                      <h3 className="text-lg font-bold text-zinc-50">
-                        {pick(exp.role, lang)}
+                    <div className="p-6 sm:p-8" data-kb-section={p.section}>
+                      <h3 className="text-2xl font-bold tracking-tight text-white mb-2 group-hover:text-cyan-200 transition-colors">
+                        {pick(p.name, lang)}
                       </h3>
-                      <p className="text-sm text-zinc-400">
-                        {exp.company} · {pick(exp.location, lang)}
+                      <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+                        {pick(p.desc, lang)}
                       </p>
-                    </div>
-                    <span className="font-mono text-xs text-zinc-300 px-2.5 py-1 rounded-full border border-white/10 bg-zinc-950 self-start whitespace-nowrap">
-                      {pick(exp.period, lang)}
-                    </span>
-                  </header>
 
-                  <ul className="space-y-2 mb-4 text-sm text-zinc-300">
-                    {exp.bullets.map((b, i) => (
-                      <li key={i} className="flex gap-2.5 leading-relaxed">
-                        <span className="mt-2 flex-none w-1.5 h-1.5 rounded-full bg-blue-400" />
-                        <span>{pick(b, lang)}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
-                    <div className="flex flex-wrap gap-1.5">
-                      {exp.stack.map((s) => (
-                        <span key={s} className="px-2.5 py-0.5 rounded-md text-xs bg-zinc-950 border border-white/10 text-zinc-300">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                    {exp.certificates && exp.certificates.length > 0 && (
-                      <div className="flex flex-wrap gap-3">
-                        {exp.certificates.map((cert, i) => (
-                          <a
-                            key={i}
-                            href={cert.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-xs font-medium text-blue-400 hover:underline"
+                      <div className="flex flex-wrap gap-1.5">
+                        {p.stack.map((s) => (
+                          <span
+                            key={s}
+                            className="px-2.5 py-1 rounded-md text-xs bg-[#04060d] border border-white/10 text-slate-300"
                           >
-                            {pick(cert.label, lang)} ↗
-                          </a>
+                            {s}
+                          </span>
                         ))}
                       </div>
+                    </div>
+                  </div>
+
+                  <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setActiveProject(p)}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:brightness-110 transition-all cursor-pointer"
+                    >
+                      {t("projects.viewMore")} →
+                    </button>
+                    {p.url && (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-[#04060d] border border-cyan-400/30 text-cyan-200 hover:bg-cyan-500/10 transition-colors"
+                      >
+                        Live Demo ↗
+                      </a>
+                    )}
+                    {p.apk && (
+                      <a
+                        href={p.apk}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+                      >
+                        Android APK / Mobile ↗
+                      </a>
+                    )}
+                    {p.github && (
+                      <a
+                        href={p.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-[#04060d] border border-white/15 text-slate-200 hover:border-white/35 transition-colors"
+                      >
+                        GitHub ↗
+                      </a>
                     )}
                   </div>
                 </Reveal>
@@ -969,296 +990,297 @@ export default function Home() {
             </div>
           </section>
 
-          {/* 6. Education & Certifications (Single Column) */}
+          {/* 5. EXPERIENCE & EDUCATION (Modern Animated Timeline) */}
           <section
-            data-kb-section="education"
-            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
+            data-kb-section="experience"
+            className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/10"
           >
-            <Reveal className="mb-8">
-              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
-                {t("education.subtitle")}
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
-                {t("education.title")} &amp; {t("certifications.title")}
-              </h2>
-            </Reveal>
-
-            <div className="space-y-4 mb-8">
-              {education.map((edu, idx) => (
-                <Reveal
-                  key={`edu-${idx}`}
-                  delay={idx * 70}
-                  className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-6"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                    <div>
-                      <h3 className="text-base sm:text-lg font-bold text-zinc-50">
-                        {pick(edu.role, lang)}
-                      </h3>
-                      <p className="text-sm text-zinc-400 mt-0.5">{edu.company}</p>
-                    </div>
-                    <span className="font-mono text-xs text-zinc-300 px-2.5 py-1 rounded-full border border-white/10 bg-zinc-950 self-start">
-                      {pick(edu.period, lang)}
-                    </span>
-                  </div>
-                  <p className="text-sm text-zinc-300 mt-3">{pick(edu.summary, lang)}</p>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal delay={120} className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-6" data-kb-section="certifications">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-300 mb-4">
-                Verified Certificates
-              </h3>
-              <div className="space-y-2.5">
-                {certifications.map((cert, i) => (
-                  <a
-                    key={i}
-                    href={cert.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-3 p-3 rounded-xl bg-zinc-950 border border-white/10 hover:border-white/25 transition-colors group"
-                  >
-                    <div>
-                      <p className="text-sm font-medium text-zinc-100 group-hover:text-blue-400 transition-colors">
-                        {pick(cert.title, lang)}
-                      </p>
-                      <p className="text-xs text-zinc-400">{cert.issuer}</p>
-                    </div>
-                    <span className="text-xs text-zinc-400">↗</span>
-                  </a>
-                ))}
-              </div>
-            </Reveal>
-          </section>
-
-          {/* 7. Publications & Achievements (Single Column) */}
-          <section
-            data-kb-section="publications"
-            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-white/10"
-          >
-            <Reveal className="mb-8">
-              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
-                Research &amp; Recognition
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
-                Publications &amp; Achievements
-              </h2>
-            </Reveal>
-
-            <div className="space-y-5" data-kb-section="awards">
-              {publications.map((pub, idx) => (
-                <Reveal
-                  key={`pub-${idx}`}
-                  className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-7"
-                >
-                  <span className="inline-block text-[11px] uppercase tracking-wider text-blue-300 border border-blue-400/30 bg-blue-500/10 rounded-full px-2.5 py-0.5 mb-3">
-                    Published Paper · {pub.company}
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-bold text-zinc-50 mb-2">
-                    {pick(pub.role, lang)}
-                  </h3>
-                  <p className="text-sm text-zinc-300 leading-relaxed mb-3">
-                    {pick(pub.summary, lang)}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+              {/* Experience Timeline */}
+              <div className="lg:col-span-7">
+                <Reveal className="mb-8">
+                  <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-2">
+                    {t("experience.subtitle")}
                   </p>
-                  <ul className="space-y-1.5 text-sm text-zinc-300 mb-4">
-                    {pub.bullets.map((b, i) => (
-                      <li key={i} className="flex gap-2">
-                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-400 flex-none" />
-                        <span>{pick(b, lang)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="flex flex-wrap gap-1.5">
-                    {pub.stack.map((s) => (
-                      <span key={s} className="px-2.5 py-0.5 rounded-md text-xs bg-zinc-950 border border-white/10 text-zinc-300">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
+                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                    {t("experience.title")}
+                  </h2>
                 </Reveal>
-              ))}
 
-              {awards.map((aw, idx) => (
-                <Reveal
-                  key={`aw-${idx}`}
-                  delay={idx * 70}
-                  className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-6"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
-                    <div>
-                      <h3 className="text-base sm:text-lg font-bold text-zinc-50">
-                        {pick(aw.role, lang)}
-                      </h3>
-                      <p className="text-xs text-zinc-400 mt-0.5">{aw.company}</p>
-                    </div>
-                    <span className="font-mono text-xs text-zinc-400">{pick(aw.period, lang)}</span>
-                  </div>
-                  <p className="text-sm text-zinc-300 leading-relaxed">{pick(aw.summary, lang)}</p>
-                  {aw.bullets.length > 0 && (
-                    <ul className="mt-3 space-y-1.5 text-sm text-zinc-300">
-                      {aw.bullets.map((b, i) => (
-                        <li key={i} className="flex gap-2">
-                          <span className="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-400 flex-none" />
-                          <span>{pick(b, lang)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                <div className="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-cyan-400 before:via-blue-500 before:to-violet-600">
+                  {experiences.map((exp, idx) => (
+                    <Reveal
+                      key={`${exp.company}-${idx}`}
+                      delay={idx * 80}
+                      as="article"
+                      className="relative rounded-2xl bg-[#070b18]/90 border border-white/10 p-6 hover:border-cyan-400/40 transition-colors"
+                    >
+                      <span
+                        aria-hidden
+                        className="absolute -left-[23px] top-7 w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-[#04060d] shadow-[0_0_12px_#22d3ee]"
+                      />
+                      <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                        <div>
+                          <h3 className="text-lg font-bold text-white">{pick(exp.role, lang)}</h3>
+                          <p className="text-sm text-cyan-300/90">
+                            {exp.company} · {pick(exp.location, lang)}
+                          </p>
+                        </div>
+                        <span className="font-mono text-xs text-slate-300 px-2.5 py-1 rounded-full border border-white/10 bg-[#04060d] self-start">
+                          {pick(exp.period, lang)}
+                        </span>
+                      </header>
+
+                      <ul className="space-y-2 mb-4 text-sm text-slate-300">
+                        {exp.bullets.map((b, i) => (
+                          <li key={i} className="flex gap-2.5 leading-relaxed">
+                            <span className="mt-2 flex-none w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                            <span>{pick(b, lang)}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+                        <div className="flex flex-wrap gap-1.5">
+                          {exp.stack.map((s) => (
+                            <span key={s} className="px-2.5 py-0.5 rounded-md text-xs bg-[#04060d] border border-white/10 text-slate-300">
+                              {s}
+                            </span>
+                          ))}
+                        </div>
+                        {exp.certificates && exp.certificates.length > 0 && (
+                          <div className="flex flex-wrap gap-3">
+                            {exp.certificates.map((cert, i) => (
+                              <a
+                                key={i}
+                                href={cert.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-xs font-medium text-cyan-300 hover:underline"
+                              >
+                                {pick(cert.label, lang)} ↗
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+
+              {/* Education, Certificates, Publications & Achievements */}
+              <div className="lg:col-span-5 space-y-6" data-kb-section="education">
+                <Reveal className="mb-2">
+                  <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-400 mb-2">
+                    {t("education.subtitle")}
+                  </p>
+                  <h2 className="text-3xl font-bold tracking-tight text-white">
+                    {t("education.title")} &amp; Research
+                  </h2>
                 </Reveal>
-              ))}
+
+                {education.map((edu, idx) => (
+                  <Reveal
+                    key={`edu-${idx}`}
+                    delay={idx * 70}
+                    className="rounded-2xl bg-[#070b18]/90 border border-white/10 p-5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-base font-bold text-white">{pick(edu.role, lang)}</h3>
+                      <span className="font-mono text-xs text-cyan-300">{pick(edu.period, lang)}</span>
+                    </div>
+                    <p className="text-sm text-slate-400 mt-1">{edu.company}</p>
+                    <p className="text-sm text-slate-300 mt-2">{pick(edu.summary, lang)}</p>
+                  </Reveal>
+                ))}
+
+                {publications.map((pub, idx) => (
+                  <Reveal
+                    key={`pub-${idx}`}
+                    className="rounded-2xl bg-[#070b18]/90 border border-violet-500/30 p-5"
+                    data-kb-section="publications"
+                  >
+                    <span className="inline-block text-[10px] uppercase tracking-wider text-violet-300 border border-violet-400/30 bg-violet-500/10 rounded-full px-2.5 py-0.5 mb-2">
+                      Published Paper · {pub.company}
+                    </span>
+                    <h3 className="text-base font-bold text-white mb-1">{pick(pub.role, lang)}</h3>
+                    <p className="text-xs text-slate-300 leading-relaxed mb-2">{pick(pub.summary, lang)}</p>
+                    <p className="text-xs font-mono text-cyan-300">ISBN: 978-93-94412-34-7</p>
+                  </Reveal>
+                ))}
+
+                <Reveal className="rounded-2xl bg-[#070b18]/90 border border-white/10 p-5" data-kb-section="awards">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-cyan-300 mb-3">
+                    Leadership &amp; Hackathons
+                  </h3>
+                  <div className="space-y-3 text-xs sm:text-sm text-slate-300">
+                    {awards.map((aw, idx) => (
+                      <div key={idx} className="pb-2 border-b border-white/5 last:border-none last:pb-0">
+                        <p className="font-semibold text-white">{pick(aw.role, lang)}</p>
+                        <p className="text-xs text-slate-400 mt-0.5">{aw.company}</p>
+                        <p className="text-xs text-slate-300 mt-1">{pick(aw.summary, lang)}</p>
+                      </div>
+                    ))}
+                  </div>
+                </Reveal>
+
+                <Reveal className="rounded-2xl bg-[#070b18]/90 border border-white/10 p-5" data-kb-section="certifications">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-cyan-300 mb-3">
+                    Verified Certificates
+                  </h3>
+                  <div className="space-y-2">
+                    {certifications.map((cert, i) => (
+                      <a
+                        key={i}
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#04060d] border border-white/10 hover:border-cyan-400/40 transition-colors text-xs"
+                      >
+                        <span className="font-medium text-slate-200">{pick(cert.title, lang)}</span>
+                        <span className="text-cyan-300">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                </Reveal>
+              </div>
             </div>
           </section>
 
-          {/* 8. Activity & GitHub Repositories (Single Column) */}
-          <div className="border-b border-white/10">
+          {/* 6. GITHUB & LINKEDIN ACTIVITY */}
+          <div className="border-t border-white/10">
             <SocialFeed />
           </div>
 
-          {/* 9. Contact (Single Column) */}
+          {/* 7. FUTURISTIC CONTACT SECTION */}
           <section
             data-kb-section="contact"
-            className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-16"
+            className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/10"
           >
-            <Reveal className="mb-8">
-              <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2">
-                Get in touch
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">
-                Let&apos;s Connect
-              </h2>
-              <p className="text-sm text-zinc-400 mt-2">
-                Have a question, project idea, or software/internship opportunity? Reach out directly or send a message below.
-              </p>
-            </Reveal>
+            <div className="rounded-3xl overflow-hidden border border-cyan-500/25 bg-[#070b18]/90 shadow-[0_0_50px_rgba(34,211,238,0.1)] grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-5 bg-gradient-to-br from-cyan-600/90 via-blue-700/90 to-violet-800/90 p-8 sm:p-10 text-white flex flex-col justify-between gap-8">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-200 mb-2">
+                    Let&apos;s Collaborate
+                  </p>
+                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+                    Build Something Extraordinary
+                  </h2>
+                  <p className="text-sm sm:text-base text-blue-100 leading-relaxed">
+                    Open to Software Developer, Full Stack, Python, and Flutter opportunities. Let&apos;s connect and create impactful products.
+                  </p>
+                </div>
 
-            <div className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 sm:p-7 space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="p-3.5 rounded-xl bg-zinc-950 border border-white/10 hover:border-white/25 transition-colors"
-                >
-                  <p className="text-xs text-zinc-400">Email</p>
-                  <p className="text-zinc-100 font-medium mt-0.5 truncate">{EMAIL}</p>
-                </a>
-                <a
-                  href="tel:+919489326089"
-                  className="p-3.5 rounded-xl bg-zinc-950 border border-white/10 hover:border-white/25 transition-colors"
-                >
-                  <p className="text-xs text-zinc-400">Phone</p>
-                  <p className="text-zinc-100 font-medium mt-0.5">+91 94893 26089</p>
-                </a>
-                <div className="p-3.5 rounded-xl bg-zinc-950 border border-white/10">
-                  <p className="text-xs text-zinc-400">Location</p>
-                  <p className="text-zinc-100 font-medium mt-0.5">Vellore, India</p>
+                <div className="space-y-3 text-sm">
+                  <a href={`mailto:${EMAIL}`} className="flex items-center gap-3 hover:underline break-all">
+                    <span className="px-2 py-1 rounded bg-white/15 font-mono text-xs">EMAIL</span>
+                    <span>{EMAIL}</span>
+                  </a>
+                  <a href="tel:+919489326089" className="flex items-center gap-3 hover:underline">
+                    <span className="px-2 py-1 rounded bg-white/15 font-mono text-xs">PHONE</span>
+                    <span>+91 94893 26089</span>
+                  </a>
+                  <div className="flex items-center gap-3">
+                    <span className="px-2 py-1 rounded bg-white/15 font-mono text-xs">BASE</span>
+                    <span>Vellore, Tamil Nadu, India</span>
+                  </div>
                 </div>
               </div>
 
-              <form
-                className="space-y-4"
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  const form = e.currentTarget;
-                  const formData = new FormData(form);
-                  const name = String(formData.get("name") || "").trim();
-                  const email = String(formData.get("email") || "").trim();
-                  const subject = String(formData.get("subject") || "").trim();
-                  const message = String(formData.get("message") || "").trim();
-                  setContactStatus("sending");
-                  try {
-                    const pbUrl = process.env.NEXT_PUBLIC_POCKETBASE_URL;
-                    if (pbUrl) {
-                      const PocketBase = (await import("pocketbase")).default;
-                      const pb = new PocketBase(pbUrl);
-                      await pb.collection("contacts").create({ name, email, subject, message }, { requestKey: null });
-                      setContactStatus("sent");
-                      form.reset();
-                      return;
+              <div className="lg:col-span-7 p-8 sm:p-10">
+                <h3 className="text-xl font-bold text-white mb-6">Send a Direct Message</h3>
+                <form
+                  className="space-y-4"
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    const form = e.currentTarget;
+                    const formData = new FormData(form);
+                    const name = String(formData.get("name") || "").trim();
+                    const email = String(formData.get("email") || "").trim();
+                    const subject = String(formData.get("subject") || "").trim();
+                    const message = String(formData.get("message") || "").trim();
+                    setContactStatus("sending");
+                    try {
+                      const pbUrl = process.env.NEXT_PUBLIC_POCKETBASE_URL;
+                      if (pbUrl) {
+                        const PocketBase = (await import("pocketbase")).default;
+                        const pb = new PocketBase(pbUrl);
+                        await pb.collection("contacts").create({ name, email, subject, message }, { requestKey: null });
+                        setContactStatus("sent");
+                        form.reset();
+                        return;
+                      }
+                    } catch {
+                      // Fall back to mailto
                     }
-                  } catch {
-                    // Fall back to mailto
-                  }
-                  const mailtoBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-                  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
-                  setContactStatus("mailto");
-                  form.reset();
-                }}
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    const mailtoBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+                    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
+                    setContactStatus("mailto");
+                    form.reset();
+                  }}
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      name="name"
+                      placeholder="Your Name"
+                      required
+                      className="w-full bg-[#04060d] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                    />
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="Your Email"
+                      required
+                      className="w-full bg-[#04060d] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                    />
+                  </div>
                   <input
                     type="text"
-                    name="name"
-                    placeholder="Your Name"
+                    name="subject"
+                    placeholder="Subject"
                     required
-                    className="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-blue-400"
+                    className="w-full bg-[#04060d] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
                   />
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Your Email"
+                  <textarea
+                    name="message"
+                    placeholder="Tell me about your project or role..."
                     required
-                    className="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-blue-400"
+                    rows={4}
+                    className="w-full bg-[#04060d] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 resize-none"
                   />
-                </div>
-                <input
-                  type="text"
-                  name="subject"
-                  placeholder="Subject"
-                  required
-                  className="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-blue-400"
-                />
-                <textarea
-                  name="message"
-                  placeholder="Tell me about your project or opportunity..."
-                  required
-                  rows={4}
-                  className="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-blue-400 resize-none"
-                />
-                {contactStatus === "sent" && (
-                  <p className="text-sm text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-2.5">
-                    Message sent successfully! I&apos;ll get back to you soon.
-                  </p>
-                )}
-                {contactStatus === "mailto" && (
-                  <p className="text-sm text-blue-300 bg-blue-500/10 border border-blue-400/20 rounded-xl px-4 py-2.5">
-                    Opening your email app to send the message directly to {EMAIL}.
-                  </p>
-                )}
-                <button
-                  type="submit"
-                  disabled={contactStatus === "sending"}
-                  className="w-full bg-zinc-100 hover:bg-white disabled:opacity-60 text-zinc-950 font-semibold text-sm py-3 rounded-xl transition-colors cursor-pointer"
-                >
-                  {contactStatus === "sending" ? "Sending..." : "Send Message"}
-                </button>
-              </form>
+                  {contactStatus === "sent" && (
+                    <p className="text-sm text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-2.5">
+                      Message sent successfully! I&apos;ll get back to you soon.
+                    </p>
+                  )}
+                  {contactStatus === "mailto" && (
+                    <p className="text-sm text-cyan-300 bg-cyan-500/10 border border-cyan-400/20 rounded-xl px-4 py-2.5">
+                      Opening your email app to send the message directly to {EMAIL}.
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={contactStatus === "sending"}
+                    className="w-full bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:brightness-110 disabled:opacity-60 text-white font-semibold text-sm py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(34,211,238,0.25)] cursor-pointer"
+                  >
+                    {contactStatus === "sending" ? "Sending..." : "Send Message →"}
+                  </button>
+                </form>
+              </div>
             </div>
           </section>
 
-          {/* 10. Footer */}
-          <footer className="border-t border-white/10 bg-[#09090b]">
-            <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-              <div>
-                <p className="text-sm font-semibold text-zinc-100">Janarthanan P</p>
-                <p className="text-xs text-zinc-400 mt-1">
-                  © {new Date().getFullYear()} · Built with Next.js &amp; Tailwind CSS
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-400">
-                <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="hover:text-zinc-100 cursor-pointer">
-                  Top
-                </button>
-                <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-100">
-                  Resume
-                </a>
-                <a href="https://github.com/janarth-24" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-100">
-                  GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/janarthanan-p-/" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-100">
-                  LinkedIn
-                </a>
-                <CopyEmail email={EMAIL} className="hover:text-zinc-100 cursor-pointer">
+          {/* FOOTER */}
+          <footer className="border-t border-white/10 bg-[#04060d]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+              <p>© {new Date().getFullYear()} Janarthanan P · Built with Next.js, Tailwind CSS &amp; React Three Fiber</p>
+              <div className="flex items-center gap-5">
+                <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300">Resume</a>
+                <a href="https://github.com/janarth-24" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300">GitHub</a>
+                <a href="https://www.linkedin.com/in/janarthanan-p-/" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300">LinkedIn</a>
+                <CopyEmail email={EMAIL} className="hover:text-cyan-300 cursor-pointer">
                   <span>Copy Email</span>
                 </CopyEmail>
               </div>

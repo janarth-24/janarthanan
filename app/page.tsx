@@ -26,6 +26,7 @@ type Localised = { es: string; en: string };
 type Project = ProjectDetail & {
   align: "left" | "right";
   section: "project1" | "project2" | "project3" | "project4";
+  category: "Full Stack" | "AI / ML" | "Web";
 };
 
 const projects: Project[] = [
@@ -57,6 +58,7 @@ const projects: Project[] = [
     highlights: ["react", "python", "git", "github"],
     align: "left",
     section: "project1",
+    category: "Full Stack",
   },
   {
     num: "02",
@@ -84,6 +86,7 @@ const projects: Project[] = [
     highlights: ["python", "javascript", "html5", "css"],
     align: "right",
     section: "project2",
+    category: "AI / ML",
   },
   {
     num: "03",
@@ -110,6 +113,7 @@ const projects: Project[] = [
     highlights: ["react", "python", "postgresql", "javascript"],
     align: "left",
     section: "project3",
+    category: "Full Stack",
   },
   {
     num: "04",
@@ -134,6 +138,7 @@ const projects: Project[] = [
     highlights: ["html5", "css", "javascript"],
     align: "right",
     section: "project4",
+    category: "Web",
   },
 ];
 
@@ -459,15 +464,19 @@ export default function Home() {
   const { t, lang } = useLanguage();
   const isMobile = useIsMobile();
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [projectFilter, setProjectFilter] = useState<"All" | "Full Stack" | "AI / ML" | "Web">("All");
   const [contactStatus, setContactStatus] = useState<null | "sending" | "sent" | "mailto">(null);
+
+  const filteredProjects =
+    projectFilter === "All"
+      ? projects
+      : projects.filter((p) => p.category === projectFilter);
 
   return (
     <>
       <SmoothScroll>
       <div className="relative">
-        {/* Desktop: persistent 3D scene fullscreen behind content. On mobile
-            the canvas lives inside the hero instead (see below) so it scrolls
-            away and the rest of the page is clean, fast 2D. */}
+        {/* Desktop: persistent 3D scene fullscreen behind content. */}
         {!isMobile && (
           <div className="fixed inset-0 z-0">
             <FrozenKeyboard />
@@ -475,22 +484,30 @@ export default function Home() {
         )}
 
         {/* Header */}
-        <header className="fixed top-0 inset-x-0 z-50 px-6 sm:px-10 md:px-14 py-5 flex items-center justify-between pointer-events-none">
-          <div className="flex items-center gap-3 pointer-events-auto">
-            <span
+        <header className="fixed top-0 inset-x-0 z-50 px-6 sm:px-10 md:px-14 py-4 flex items-center justify-between bg-ink-0/60 backdrop-blur-md border-b border-white/5 pointer-events-auto">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               data-cursor="hover"
-              className="text-sm font-semibold tracking-tight text-ice-100 whitespace-nowrap"
+              className="text-sm font-semibold tracking-tight text-ice-50 whitespace-nowrap cursor-pointer"
             >
               Janarthanan P
-            </span>
-            {/* Wrapper (not the pill itself) carries the hide: .status-pill
-                hard-sets display:inline-flex, which beats Tailwind's .hidden
-                due to CSS source order, so hiding must happen on a parent. */}
-            <span className="hidden md:inline-flex">
+            </button>
+            <span className="hidden lg:inline-flex">
               <span className="status-pill">{t("header.availability")}</span>
             </span>
           </div>
           <NavBar />
+          <a
+            href="./resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="hover"
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-ice-50 transition-colors"
+          >
+            Resume ↗
+          </a>
         </header>
 
         <SectionNav />
@@ -499,28 +516,26 @@ export default function Home() {
           {/* Hero */}
           <section
             data-kb-section="hero"
-            className="min-h-screen flex flex-col justify-center p-6 sm:p-10 md:p-14"
+            className="min-h-screen flex flex-col justify-center px-6 sm:px-10 md:px-14 pt-20 pb-10 max-w-6xl mx-auto"
           >
-            {/* Mobile-only 3D centerpiece. Lives inside the hero (scrolls away
-                with it) and takes pointer events so keycaps are tappable. */}
             {isMobile && (
-              <div className="w-full h-[34vh] mt-12 -mb-4 pointer-events-auto">
+              <div className="w-full h-[32vh] mt-4 mb-2 pointer-events-auto">
                 <FrozenKeyboard mobile />
               </div>
             )}
-            <div className="mt-2 md:mt-20">
+            <div className="max-w-2xl">
               <p
-                className="text-[11px] uppercase tracking-[0.3em] text-ice-300 mb-5 fade-in-up"
+                className="text-[11px] uppercase tracking-[0.3em] text-ice-300 mb-4 fade-in-up"
                 style={{ ["--d" as string]: "0ms" }}
               >
                 {t("hero.greeting")}
               </p>
-              <h1 className="text-[12vw] md:text-[8vw] lg:text-[6.5vw] font-bold tracking-tight text-ice-50 leading-[0.95] mt-4 mb-2">
+              <h1 className="text-5xl sm:text-7xl md:text-[5.25rem] font-bold tracking-tight text-ice-50 leading-[0.95]">
                 <HeroWord text="Janarthanan P" delay={120} />
               </h1>
               <p
-                className="mt-8 text-base sm:text-lg md:text-xl text-ice-200 max-w-xl leading-relaxed fade-in-up"
-                style={{ ["--d" as string]: "520ms" }}
+                className="mt-6 text-base sm:text-lg text-ice-200 max-w-xl leading-relaxed fade-in-up"
+                style={{ ["--d" as string]: "420ms" }}
               >
                 {t("hero.roleLine")}
                 <br />
@@ -529,8 +544,8 @@ export default function Home() {
 
               {/* CTAs */}
               <div
-                className="mt-10 flex flex-wrap items-center gap-3 pointer-events-auto fade-in-up"
-                style={{ ["--d" as string]: "700ms" }}
+                className="mt-8 flex flex-wrap items-center gap-3 pointer-events-auto fade-in-up"
+                style={{ ["--d" as string]: "620ms" }}
               >
                 <a
                   href={lang === "en" ? "./cv_en.pdf" : "./cv.pdf"}
@@ -553,17 +568,25 @@ export default function Home() {
                   className="frost-btn"
                   onClick={() =>
                     document
-                      .querySelector<HTMLElement>(
-                        '[data-kb-section="contact"]'
-                      )
+                      .querySelector<HTMLElement>('[data-kb-section="project1"]')
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                  }
+                >
+                  View Projects
+                </button>
+                <button
+                  type="button"
+                  data-cursor="hover"
+                  data-magnetic
+                  className="frost-btn"
+                  onClick={() =>
+                    document
+                      .querySelector<HTMLElement>('[data-kb-section="contact"]')
                       ?.scrollIntoView({ behavior: "smooth", block: "start" })
                   }
                 >
                   {t("hero.hire")}
                 </button>
-                {/* Mobile-only full-width break: forces the social icons onto
-                    their own row below the two primary buttons. Hidden on md+
-                    so desktop keeps everything on a single line. */}
                 <div className="basis-full h-0 md:hidden" aria-hidden />
                 <a
                   href="https://www.linkedin.com/in/janarthanan-p-/"
@@ -594,10 +617,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Animated scroll indicator at bottom */}
             <div
-              className="mt-10 md:mt-auto flex items-center gap-3 fade-in-up"
-              style={{ ["--d" as string]: "900ms" }}
+              className="mt-12 md:mt-auto flex items-center gap-3 fade-in-up"
+              style={{ ["--d" as string]: "820ms" }}
             >
               <span className="scroll-indicator">
                 <span>{t("hero.scroll")}</span>
@@ -609,731 +631,457 @@ export default function Home() {
             </div>
           </section>
 
-          {/* About */}
+          {/* Bento About & Technical Stack */}
           <section
             data-kb-section="about"
-            className="relative py-24 md:min-h-screen flex flex-col justify-center p-6 sm:p-10 md:p-14 overflow-hidden"
+            className="relative py-20 px-6 sm:px-10 md:px-14"
           >
-            <div className="w-full max-w-5xl relative mx-auto flex flex-col md:flex-row items-center md:items-start gap-10 md:gap-16">
-              <div className="flex-1 w-full max-w-2xl text-left">
-                <Reveal className="text-center md:text-left">
-                  <p className="font-mono text-sm text-ice-400 mb-3">
-                    {t("about.subtitle")}
-                  </p>
-                </Reveal>
-                <Reveal delay={80} className="text-center md:text-left">
-                  <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ice-50 mb-6">
-                    {t("about.title")}
-                  </h2>
-                </Reveal>
-                <Reveal delay={160} className="space-y-4 text-left bg-white/[0.02] border border-white/5 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
-                  <p className="text-ice-200 text-base sm:text-lg leading-relaxed">
-                    {t("about.body1")}
-                  </p>
-                  <p className="text-ice-200 text-base sm:text-lg leading-relaxed">
-                    {t("about.body2")}
-                  </p>
-                  <p className="text-ice-200 text-base sm:text-lg leading-relaxed">
-                    {t("about.body3")}
-                  </p>
-                  <p className="text-ice-200 text-base sm:text-lg leading-relaxed">
-                    {t("about.body4")}
-                  </p>
-                </Reveal>
-              </div>
-              
-              <Reveal delay={240} className="flex-none md:mt-16">
-                <div className="relative w-56 sm:w-64 md:w-72 lg:w-80 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-ice-700/30 shadow-[0_0_40px_rgba(234,242,251,0.1)] pointer-events-auto group">
-                  <div className="absolute inset-0 bg-ice-500/20 mix-blend-overlay group-hover:opacity-0 transition-opacity duration-500 z-10"></div>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="./profile.png"
-                    alt="Janarthanan P"
-                    className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-105"
-                  />
-                </div>
+            <div className="max-w-6xl mx-auto">
+              <Reveal className="mb-10">
+                <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
+                  {t("about.subtitle")}
+                </p>
+                <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-ice-50">
+                  {t("about.title")}
+                </h2>
               </Reveal>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pointer-events-auto">
+                {/* Bio Card */}
+                <Reveal className="lg:col-span-7 rounded-2xl bg-white/[0.03] border border-white/10 p-6 sm:p-8 backdrop-blur-sm flex flex-col justify-between gap-6">
+                  <div className="space-y-4 text-ice-200 text-sm sm:text-base leading-relaxed">
+                    <p>{t("about.body1")}</p>
+                    <p>{t("about.body2")}</p>
+                    <p>{t("about.body3")}</p>
+                    <p>{t("about.body4")}</p>
+                  </div>
+
+                  {/* Key Metrics Row */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/10">
+                    <div className="rounded-xl bg-white/[0.03] border border-white/5 p-3">
+                      <p className="text-xl font-bold text-ice-50">8.445</p>
+                      <p className="text-[11px] text-ice-400 mt-0.5">B.E. CGPA</p>
+                    </div>
+                    <div className="rounded-xl bg-white/[0.03] border border-white/5 p-3">
+                      <p className="text-xl font-bold text-ice-50">3</p>
+                      <p className="text-[11px] text-ice-400 mt-0.5">Internships</p>
+                    </div>
+                    <div className="rounded-xl bg-white/[0.03] border border-white/5 p-3">
+                      <p className="text-xl font-bold text-ice-50">1</p>
+                      <p className="text-[11px] text-ice-400 mt-0.5">Published Paper</p>
+                    </div>
+                    <div className="rounded-xl bg-white/[0.03] border border-white/5 p-3">
+                      <p className="text-xl font-bold text-ice-50">4+</p>
+                      <p className="text-[11px] text-ice-400 mt-0.5">Projects Built</p>
+                    </div>
+                  </div>
+                </Reveal>
+
+                {/* Portrait & Core Stack Card */}
+                <div className="lg:col-span-5 flex flex-col gap-5" data-kb-section="stack">
+                  <Reveal delay={100} className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm flex items-center gap-5">
+                    <div className="relative w-24 h-28 sm:w-28 sm:h-32 flex-none rounded-xl overflow-hidden border border-white/15 group">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="./profile.png"
+                        alt="Janarthanan P"
+                        className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500"
+                      />
+                    </div>
+                    <div>
+                      <p className="text-lg font-bold text-ice-50">Janarthanan P</p>
+                      <p className="text-xs text-ice-300 mt-1">B.E. Computer Science &amp; Engineering (2027)</p>
+                      <p className="text-xs text-ice-400 mt-1">Vellore, Tamil Nadu, India</p>
+                      <a
+                        href="./resume.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block mt-3 text-xs font-medium text-blue-300 hover:underline"
+                      >
+                        View Full Resume ↗
+                      </a>
+                    </div>
+                  </Reveal>
+
+                  <Reveal delay={180} className="flex-1 rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="text-sm font-semibold uppercase tracking-wider text-ice-200">
+                        {t("stack.title")}
+                      </h3>
+                      <span className="text-[11px] font-mono text-ice-400">{SKILLS_FLAT.length} tools</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {SKILLS_FLAT.map((s) => (
+                        <span
+                          key={s.slug}
+                          data-cursor="hover"
+                          className="frost-chip inline-flex items-center gap-1.5"
+                        >
+                          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style={{ color: `#${s.hex}` }} aria-hidden>
+                            <path d={s.path} />
+                          </svg>
+                          {s.title}
+                        </span>
+                      ))}
+                    </div>
+                  </Reveal>
+                </div>
+              </div>
             </div>
           </section>
 
-          {/* Services */}
+          {/* Services / Capabilities */}
           <section
             data-kb-section="services"
-            className="relative p-6 sm:p-10 md:p-14 py-24"
+            className="relative py-16 px-6 sm:px-10 md:px-14"
           >
-            <div className="text-center mb-16">
-              <Reveal>
-                <h2 className="text-5xl sm:text-7xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
+            <div className="max-w-6xl mx-auto">
+              <Reveal className="mb-10">
+                <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
+                  {t("services.subtitle")}
+                </p>
+                <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ice-50">
                   {t("services.title")}
                 </h2>
               </Reveal>
-              <Reveal delay={120}>
-                <p className="mt-3 text-sm sm:text-base text-ice-300">
-                  {t("services.subtitle")}
-                </p>
-              </Reveal>
-            </div>
 
-            <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-              {services.map((svc, idx) => (
-                <Reveal
-                  key={`svc-${idx}`}
-                  delay={idx * 120}
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-8 shadow-2xl hover:bg-white/10 transition-colors duration-500 pointer-events-auto flex flex-col items-center text-center group"
-                >
-                  <div className="w-14 h-14 rounded-2xl bg-ice-500/20 text-ice-200 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:text-ice-50 group-hover:bg-ice-500/30 transition-all duration-300">
-                    {svc.icon}
-                  </div>
-                  <h3 className="text-xl font-bold text-ice-50 mb-3">
-                    {pick(svc.title, lang)}
-                  </h3>
-                  <p className="text-ice-200 text-sm leading-relaxed">
-                    {pick(svc.desc, lang)}
-                  </p>
-                </Reveal>
-              ))}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pointer-events-auto">
+                {services.map((svc, idx) => (
+                  <Reveal
+                    key={`svc-${idx}`}
+                    delay={idx * 90}
+                    className="rounded-2xl bg-white/[0.03] backdrop-blur-sm border border-white/10 p-7 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-300 group"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/20 text-blue-300 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                      {svc.icon}
+                    </div>
+                    <h3 className="text-lg font-semibold text-ice-50 mb-2">
+                      {pick(svc.title, lang)}
+                    </h3>
+                    <p className="text-ice-300 text-sm leading-relaxed">
+                      {pick(svc.desc, lang)}
+                    </p>
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </section>
 
-          {/* Stack — desktop relies on the 200vh scroll + sticky title while
-              the keyboard does the talking on hover. On mobile (md:) that
-              choreography is gone, so we drop the tall scroll and render a
-              real, legible skills grid with the same taglines. */}
+          {/* Featured Projects Bento Grid */}
           <section
-            data-kb-section="stack"
-            className="relative md:min-h-[200vh] p-6 sm:p-10 md:p-14"
+            data-kb-section="project1"
+            className="relative py-20 px-6 sm:px-10 md:px-14"
           >
-            <div className="relative md:h-[150vh]">
-              <div className="md:sticky md:top-28 text-center">
+            <div className="max-w-6xl mx-auto">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <Reveal>
-                  <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
-                    {t("stack.title")}
+                  <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
+                    {t("projects.kicker")}
+                  </p>
+                  <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ice-50">
+                    Selected Projects
                   </h2>
                 </Reveal>
-                <Reveal delay={120}>
-                  <p className="mt-3 text-sm sm:text-base text-ice-400">
-                    <span className="hidden md:inline">{t("stack.hint")}</span>
-                    <span className="md:hidden">{t("stack.hintMobile")}</span>
-                  </p>
-                </Reveal>
-              </div>
 
-              {/* Mobile skills grid (recovers the hover interaction as static
-                  content the keyboard can't surface on touch). */}
-              {isMobile && (
-                <div className="md:hidden mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 pointer-events-auto">
-                  {SKILLS_FLAT.map((s) => (
-                    <div
-                      key={s.slug}
-                      className="flex items-start gap-3 rounded-xl bg-ink-1/70 backdrop-blur-sm border border-ink-3 p-4"
+                <div className="flex flex-wrap gap-2 pointer-events-auto">
+                  {(["All", "Full Stack", "AI / ML", "Web"] as const).map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setProjectFilter(cat)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                        projectFilter === cat
+                          ? "bg-ice-50 text-ink-0 border-ice-50"
+                          : "bg-white/[0.03] text-ice-300 border-white/10 hover:border-white/25"
+                      }`}
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="22"
-                        height="22"
-                        fill={`#${s.hex}`}
-                        className="flex-none mt-0.5"
-                        aria-hidden
-                      >
-                        <path d={s.path} />
-                      </svg>
-                      <div>
-                        <p className="text-ice-50 font-medium text-sm">
-                          {s.title}
-                        </p>
-                        <p className="text-ice-400 text-xs mt-0.5 leading-snug">
-                          {t(`keyboard.taglines.${s.slug}`)}
-                        </p>
-                      </div>
-                    </div>
+                      {cat}
+                    </button>
                   ))}
                 </div>
-              )}
-            </div>
-          </section>
+              </div>
 
-          {/* Experience — title is sticky at top-24 (feels anchored) but sits
-              BEHIND the cards (z-0 vs. card wrapper's z-10), so as you scroll
-              the card slides over the title. The section has no extra filler
-              beyond the cards, so when you scroll past the last card the
-              section ends and the title un-pins and exits the viewport at the
-              same time — giving the "anchored then both disappear" feel. */}
-          <section
-            data-kb-section="experience"
-            className="relative p-6 sm:p-10 md:p-14 pb-24"
-          >
-            <div className="sticky top-24 sm:top-28 text-center mb-12 sm:mb-16 z-0">
-              <Reveal>
-                <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
-                  {t("experience.title")}
-                </h2>
-              </Reveal>
-              <Reveal delay={120}>
-                <p className="mt-3 text-sm sm:text-base text-ice-300">
-                  {t("experience.subtitle")}
-                </p>
-              </Reveal>
-            </div>
-
-            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-              {experiences.map((exp, idx) => (
-                <Reveal
-                  key={`${exp.company}-${idx}`}
-                  delay={idx * 120}
-                  as="article"
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
-                >
-                  <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
-                    <div>
-                      <h3 className="text-2xl sm:text-3xl font-bold text-ice-50 tracking-tight">
-                        {pick(exp.role, lang)}
-                      </h3>
-                      <p className="text-ice-400 font-medium mt-1">
-                        {exp.company}
-                        <span className="text-ice-500/80 font-normal">
-                          {" · "}
-                          {pick(exp.location, lang)}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pointer-events-auto">
+                {filteredProjects.map((p, idx) => (
+                  <Reveal
+                    key={p.num}
+                    delay={idx * 80}
+                    as="article"
+                    className={`rounded-2xl bg-white/[0.03] border border-white/10 p-6 sm:p-8 backdrop-blur-sm hover:bg-white/[0.06] hover:border-white/20 transition-all duration-300 flex flex-col justify-between ${
+                      p.num === "01" && projectFilter === "All" ? "md:col-span-2" : ""
+                    }`}
+                  >
+                    <div data-kb-section={p.section} data-kb-highlights={(p.highlights ?? []).join(",")}>
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <span className="font-mono text-xs text-ice-400">
+                          {p.num} · {p.category}
                         </span>
+                        {p.num === "01" && (
+                          <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/20">
+                            Featured
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-ice-50 mb-3">
+                        {pick(p.name, lang)}
+                      </h3>
+                      <p className="text-sm sm:text-base text-ice-300 leading-relaxed mb-5 max-w-2xl">
+                        {pick(p.desc, lang)}
                       </p>
+
+                      <div className="flex flex-wrap gap-1.5 mb-6">
+                        {p.stack.map((s) => (
+                          <span key={s} data-cursor="hover" className="frost-chip">
+                            {s}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <span className="font-mono text-xs text-ice-100 px-3 py-1 rounded-full border border-ice-700/70 bg-ink-2/60 whitespace-nowrap">
-                      {pick(exp.period, lang)}
-                    </span>
-                  </header>
 
-                  <p className="text-ice-200 leading-relaxed mb-5">
-                    {pick(exp.summary, lang)}
-                  </p>
-
-                  <ul className="space-y-2.5 mb-6">
-                    {exp.bullets.map((b, i) => (
-                      <li
-                        key={i}
-                        className="flex gap-3 text-ice-100 leading-relaxed"
-                      >
-                        <span className="mt-[0.65em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
-                        <span>{pick(b, lang)}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {exp.stack.map((s) => (
-                      <span
-                        key={s}
+                    <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+                      <button
+                        type="button"
+                        onClick={() => setActiveProject(p)}
                         data-cursor="hover"
-                        className="frost-chip"
+                        className="frost-btn frost-btn--primary !py-2 !px-4 text-xs"
                       >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                  
-                  {exp.certificates && exp.certificates.length > 0 && (
-                    <div className="mt-6 pointer-events-auto flex flex-wrap gap-3">
-                      {exp.certificates.map((cert, i) => (
+                        {t("projects.viewMore")} →
+                      </button>
+                      {p.url && (
                         <a
-                          key={i}
-                          href={cert.url}
+                          href={p.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          data-cursor="hover"
-                          className="frost-btn frost-btn--primary !py-2 !px-4 text-xs font-medium inline-flex items-center gap-2"
+                          className="frost-btn !py-2 !px-4 text-xs"
                         >
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                            <polyline points="10 9 9 9 8 9"></polyline>
-                          </svg>
-                          {pick(cert.label, lang)}
+                          Live Demo ↗
                         </a>
-                      ))}
+                      )}
+                      {p.github && (
+                        <a
+                          href={p.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="frost-btn !py-2 !px-4 text-xs"
+                        >
+                          GitHub ↗
+                        </a>
+                      )}
                     </div>
-                  )}
-                </Reveal>
-              ))}
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </section>
 
-          {/* Certifications */}
+          {/* Experience & Education Bento */}
           <section
-            data-kb-section="certifications"
-            className="relative p-6 sm:p-10 md:p-14 py-24"
+            data-kb-section="experience"
+            className="relative py-20 px-6 sm:px-10 md:px-14"
           >
-            <div className="sticky top-24 sm:top-28 text-center mb-12 sm:mb-16 z-0">
-              <Reveal>
-                <h2 className="text-5xl sm:text-7xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
-                  {t("certifications.title")}
-                </h2>
-              </Reveal>
-              <Reveal delay={120}>
-                <p className="mt-3 text-sm sm:text-base text-ice-300">
-                  {t("certifications.subtitle")}
-                </p>
-              </Reveal>
-            </div>
-
-            <div className="relative z-10 max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {certifications.map((cert, idx) => (
-                <Reveal
-                  key={`cert-${idx}`}
-                  delay={idx * 120}
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 shadow-2xl hover:bg-white/10 transition-colors duration-500 pointer-events-auto flex flex-col justify-between"
-                >
-                  <div>
-                    <h3 className="text-xl font-bold text-ice-50 mb-2 leading-tight">
-                      {pick(cert.title, lang)}
-                    </h3>
-                    <p className="text-ice-400 text-sm">{cert.issuer}</p>
-                  </div>
-                  <div className="mt-6">
-                    <a
-                      href={cert.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cursor="hover"
-                      className="frost-btn frost-btn--primary !py-2 !px-4 text-xs font-medium inline-flex items-center gap-2"
-                    >
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <polyline points="10 9 9 9 8 9"></polyline>
-                      </svg>
-                      {t("certifications.view")}
-                    </a>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-
-          {/* Projects */}
-          {projects.map((p) => (
-            <section
-              key={p.num}
-              data-kb-section={p.section}
-              data-kb-highlights={(p.highlights ?? []).join(",")}
-              className="relative py-20 md:min-h-screen flex items-center p-6 sm:p-10 md:p-14 overflow-hidden"
-            >
-              <span
-                aria-hidden
-                className={`watermark hidden md:block top-1/2 -translate-y-1/2 ${
-                  p.align === "left" ? "right-[-2vw]" : "left-[-2vw]"
-                }`}
-              >
-                {p.num}
-              </span>
-
-              <div
-                className={
-                  p.align === "left"
-                    ? "max-w-xl relative bg-white/[0.03] border border-white/5 rounded-[2rem] p-8 sm:p-12 backdrop-blur-sm shadow-2xl"
-                    : "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24 bg-white/[0.03] border border-white/5 rounded-[2rem] p-8 sm:p-12 backdrop-blur-sm shadow-2xl"
-                }
-              >
-                <Reveal>
-                  <p className="font-mono text-sm text-ice-400 mb-3">
-                    {p.num} · {t("projects.kicker")}
+            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 pointer-events-auto">
+              {/* Experience Column */}
+              <div className="lg:col-span-7 space-y-5">
+                <Reveal className="mb-6">
+                  <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
+                    {t("experience.subtitle")}
                   </p>
-                </Reveal>
-                <Reveal delay={80}>
-                  <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-ice-50 leading-[1.05] mb-4">
-                    {pick(p.name, lang)}
+                  <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ice-50">
+                    {t("experience.title")}
                   </h2>
                 </Reveal>
-                {p.badge ? (
-                  <Reveal delay={140}>
-                    <span className="inline-block text-[10px] uppercase tracking-widest text-ice-300 border border-ice-700 rounded-full px-2 py-0.5 mb-4">
-                      {pick(p.badge, lang)}
-                    </span>
-                  </Reveal>
-                ) : null}
-                <Reveal delay={180}>
-                  <p className="text-base sm:text-lg text-ice-200 leading-relaxed mb-6">
-                    {pick(p.desc, lang)}
-                  </p>
-                </Reveal>
-                <Reveal delay={260}>
-                  <div
-                    className={
-                      p.align === "right"
-                        ? "flex flex-wrap gap-1.5 md:justify-end pointer-events-auto mb-5"
-                        : "flex flex-wrap gap-1.5 pointer-events-auto mb-5"
-                    }
+
+                {experiences.map((exp, idx) => (
+                  <Reveal
+                    key={`${exp.company}-${idx}`}
+                    delay={idx * 90}
+                    as="article"
+                    className="rounded-2xl bg-white/[0.03] backdrop-blur-sm border border-white/10 p-6 sm:p-7 hover:bg-white/[0.05] transition-colors"
                   >
-                    {p.stack.map((s) => (
-                      <span
-                        key={s}
-                        data-cursor="hover"
-                        className="frost-chip"
-                      >
-                        {s}
+                    <header className="flex flex-wrap items-start justify-between gap-2 mb-3">
+                      <div>
+                        <h3 className="text-lg sm:text-xl font-bold text-ice-50">
+                          {pick(exp.role, lang)}
+                        </h3>
+                        <p className="text-sm text-ice-400 mt-0.5">
+                          {exp.company} · {pick(exp.location, lang)}
+                        </p>
+                      </div>
+                      <span className="font-mono text-xs text-ice-200 px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03]">
+                        {pick(exp.period, lang)}
                       </span>
-                    ))}
-                  </div>
+                    </header>
+
+                    <ul className="space-y-2 mb-4 text-sm text-ice-200">
+                      {exp.bullets.map((b, i) => (
+                        <li key={i} className="flex gap-2.5 leading-relaxed">
+                          <span className="mt-2 flex-none w-1.5 h-1.5 rounded-full bg-blue-400" />
+                          <span>{pick(b, lang)}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {exp.stack.map((s) => (
+                          <span key={s} className="frost-chip">{s}</span>
+                        ))}
+                      </div>
+                      {exp.certificates && exp.certificates.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {exp.certificates.map((cert, i) => (
+                            <a
+                              key={i}
+                              href={cert.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-xs font-medium text-blue-300 hover:underline"
+                            >
+                              {pick(cert.label, lang)} ↗
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+
+              {/* Education & Certifications Column */}
+              <div className="lg:col-span-5 space-y-5" data-kb-section="education">
+                <Reveal className="mb-6">
+                  <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
+                    {t("education.subtitle")}
+                  </p>
+                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ice-50">
+                    {t("education.title")}
+                  </h2>
                 </Reveal>
-                <Reveal delay={320}>
-                  <div
-                    className={
-                      p.align === "right"
-                        ? "flex md:justify-end pointer-events-auto"
-                        : "flex pointer-events-auto"
-                    }
+
+                {education.map((edu, idx) => (
+                  <Reveal
+                    key={`edu-${idx}`}
+                    delay={idx * 90}
+                    className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setActiveProject(p)}
-                      data-cursor="hover"
-                      data-magnetic
-                      className="frost-btn"
-                    >
-                      {t("projects.viewMore")}
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="14"
-                        height="14"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        aria-hidden
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-base sm:text-lg font-bold text-ice-50">
+                        {pick(edu.role, lang)}
+                      </h3>
+                      <span className="font-mono text-xs text-ice-300">{pick(edu.period, lang)}</span>
+                    </div>
+                    <p className="text-sm text-ice-400 mt-1">{edu.company}</p>
+                    <p className="text-sm text-ice-200 mt-2">{pick(edu.summary, lang)}</p>
+                  </Reveal>
+                ))}
+
+                {/* Verified Certificates */}
+                <Reveal delay={180} className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm" data-kb-section="certifications">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-ice-200 mb-4">
+                    {t("certifications.title")}
+                  </h3>
+                  <div className="space-y-3">
+                    {certifications.map((cert, i) => (
+                      <a
+                        key={i}
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:border-white/20 transition-colors group"
                       >
-                        <path d="M5 12h14M13 5l7 7-7 7" />
-                      </svg>
-                    </button>
+                        <div>
+                          <p className="text-xs sm:text-sm font-medium text-ice-100 group-hover:text-blue-300 transition-colors">
+                            {pick(cert.title, lang)}
+                          </p>
+                          <p className="text-[11px] text-ice-400">{cert.issuer}</p>
+                        </div>
+                        <span className="text-xs text-ice-400">↗</span>
+                      </a>
+                    ))}
                   </div>
                 </Reveal>
               </div>
-            </section>
-          ))}
-
-          {/* Education */}
-          <section
-            data-kb-section="education"
-            className="relative p-6 sm:p-10 md:p-14 pb-24"
-          >
-            <div className="sticky top-24 sm:top-28 text-center mb-12 sm:mb-16 z-0">
-              <Reveal>
-                <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
-                  {t("education.title")}
-                </h2>
-              </Reveal>
-              <Reveal delay={120}>
-                <p className="mt-3 text-sm sm:text-base text-ice-300">
-                  {t("education.subtitle")}
-                </p>
-              </Reveal>
-            </div>
-
-            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-              {education.map((exp, idx) => (
-                <Reveal
-                  key={`${exp.company}-${idx}`}
-                  delay={idx * 120}
-                  as="article"
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
-                >
-                  <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
-                    <div>
-                      <h3 className="text-2xl sm:text-3xl font-bold text-ice-50 tracking-tight">
-                        {pick(exp.role, lang)}
-                      </h3>
-                      <p className="text-ice-400 font-medium mt-1">
-                        {exp.company}
-                        <span className="text-ice-500/80 font-normal">
-                          {" · "}
-                          {pick(exp.location, lang)}
-                        </span>
-                      </p>
-                    </div>
-                    <span className="font-mono text-xs text-ice-100 px-3 py-1 rounded-full border border-ice-700/70 bg-ink-2/60 whitespace-nowrap">
-                      {pick(exp.period, lang)}
-                    </span>
-                  </header>
-
-                  <p className="text-ice-200 leading-relaxed mb-5">
-                    {pick(exp.summary, lang)}
-                  </p>
-
-                  {exp.bullets.length > 0 && (
-                    <ul className="space-y-2.5 mb-6">
-                      {exp.bullets.map((b, i) => (
-                        <li
-                          key={i}
-                          className="flex gap-3 text-ice-100 leading-relaxed"
-                        >
-                          <span className="mt-[0.65em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
-                          <span>{pick(b, lang)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {exp.stack.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {exp.stack.map((s) => (
-                        <span
-                          key={s}
-                          data-cursor="hover"
-                          className="frost-chip"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </Reveal>
-              ))}
             </div>
           </section>
 
-          {/* Awards */}
-          <section
-            data-kb-section="awards"
-            className="relative p-6 sm:p-10 md:p-14 pb-24"
-          >
-            <div className="sticky top-24 sm:top-28 text-center mb-12 sm:mb-16 z-0">
-              <Reveal>
-                <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
-                  {t("awards.title")}
-                </h2>
-              </Reveal>
-              <Reveal delay={120}>
-                <p className="mt-3 text-sm sm:text-base text-ice-300">
-                  {t("awards.subtitle")}
-                </p>
-              </Reveal>
-            </div>
-
-            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-              {awards.map((exp, idx) => (
-                <Reveal
-                  key={`award-${idx}`}
-                  delay={idx * 120}
-                  as="article"
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
-                >
-                  <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
-                    <div>
-                      <h3 className="text-2xl sm:text-3xl font-bold text-ice-50 tracking-tight">
-                        {pick(exp.role, lang)}
-                      </h3>
-                      <p className="text-ice-400 font-medium mt-1">
-                        {exp.company}
-                        <span className="text-ice-500/80 font-normal">
-                          {" · "}
-                          {pick(exp.location, lang)}
-                        </span>
-                      </p>
-                    </div>
-                    <span className="font-mono text-xs text-ice-100 px-3 py-1 rounded-full border border-ice-700/70 bg-ink-2/60 whitespace-nowrap">
-                      {pick(exp.period, lang)}
-                    </span>
-                  </header>
-
-                  <p className="text-ice-200 leading-relaxed mb-5">
-                    {pick(exp.summary, lang)}
-                  </p>
-
-                  {exp.bullets.length > 0 && (
-                    <ul className="space-y-2.5 mb-6">
-                      {exp.bullets.map((b, i) => (
-                        <li
-                          key={i}
-                          className="flex gap-3 text-ice-100 leading-relaxed"
-                        >
-                          <span className="mt-[0.65em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
-                          <span>{pick(b, lang)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {exp.stack.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {exp.stack.map((s) => (
-                        <span
-                          key={s}
-                          data-cursor="hover"
-                          className="frost-chip"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </Reveal>
-              ))}
-            </div>
-          </section>
-
-          {/* 
-          Testimonials
-          <section
-            data-kb-section="testimonials"
-            className="relative p-6 sm:p-10 md:p-14 py-24"
-          >
-            <div className="text-center mb-16">
-              <Reveal>
-                <h2 className="text-5xl sm:text-7xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
-                  {t("testimonials.title")}
-                </h2>
-              </Reveal>
-              <Reveal delay={120}>
-                <p className="mt-3 text-sm sm:text-base text-ice-300">
-                  {t("testimonials.subtitle")}
-                </p>
-              </Reveal>
-            </div>
-
-            <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-              {testimonials.map((test, idx) => (
-                <Reveal
-                  key={`test-${idx}`}
-                  delay={idx * 120}
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-8 shadow-2xl hover:bg-white/10 transition-colors duration-500 pointer-events-auto"
-                >
-                  <svg className="w-8 h-8 text-ice-500/50 mb-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                  </svg>
-                  <p className="text-ice-200 leading-relaxed italic mb-6">"{pick(test.quote, lang)}"</p>
-                  <div>
-                    <p className="text-ice-50 font-bold">{test.name}</p>
-                    <p className="text-ice-400 text-sm">{pick(test.title, lang)}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-
-          Extracurriculars
-          <section
-            data-kb-section="extracurriculars"
-            className="relative p-6 sm:p-10 md:p-14 py-24"
-          >
-            <div className="sticky top-24 sm:top-28 text-center mb-12 sm:mb-16 z-0">
-              <Reveal>
-                <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
-                  {t("extracurriculars.title")}
-                </h2>
-              </Reveal>
-              <Reveal delay={120}>
-                <p className="mt-3 text-sm sm:text-base text-ice-300">
-                  {t("extracurriculars.subtitle")}
-                </p>
-              </Reveal>
-            </div>
-
-            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-              {extracurriculars.map((extra, idx) => (
-                <Reveal
-                  key={`extra-${idx}`}
-                  delay={idx * 120}
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl hover:bg-white/10 transition-colors duration-500"
-                >
-                  <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
-                    <div>
-                      <h3 className="text-2xl sm:text-3xl font-bold text-ice-50 tracking-tight">
-                        {pick(extra.role, lang)}
-                      </h3>
-                      <p className="text-ice-400 font-medium mt-1">
-                        {extra.organization}
-                      </p>
-                    </div>
-                    <span className="font-mono text-xs text-ice-100 px-3 py-1 rounded-full border border-ice-700/70 bg-ink-2/60 whitespace-nowrap">
-                      {pick(extra.period, lang)}
-                    </span>
-                  </header>
-                  <p className="text-ice-200 leading-relaxed">
-                    {pick(extra.desc, lang)}
-                  </p>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-          */}
-
-          {/* Publications */}
+          {/* Leadership, Hackathons & Publications Bento */}
           <section
             data-kb-section="publications"
-            className="relative p-6 sm:p-10 md:p-14 pb-24"
+            className="relative py-16 px-6 sm:px-10 md:px-14"
           >
-            <div className="sticky top-24 sm:top-28 text-center mb-12 sm:mb-16 z-0">
-              <Reveal>
-                <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
-                  {t("publications.title")}
+            <div className="max-w-6xl mx-auto">
+              <Reveal className="mb-10">
+                <p className="font-mono text-xs uppercase tracking-widest text-ice-400 mb-2">
+                  Research &amp; Recognition
+                </p>
+                <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ice-50">
+                  Publications &amp; Achievements
                 </h2>
               </Reveal>
-              <Reveal delay={120}>
-                <p className="mt-3 text-sm sm:text-base text-ice-300">
-                  {t("publications.subtitle")}
-                </p>
-              </Reveal>
-            </div>
 
-            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-              {publications.map((exp, idx) => (
-                <Reveal
-                  key={`${exp.company}-${idx}`}
-                  delay={idx * 120}
-                  as="article"
-                  className="relative rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-2xl shadow-black/40 hover:bg-white/10 transition-colors duration-500"
-                >
-                  <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pointer-events-auto" data-kb-section="awards">
+                {publications.map((pub, idx) => (
+                  <Reveal
+                    key={`pub-${idx}`}
+                    className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 sm:p-8 backdrop-blur-sm flex flex-col justify-between"
+                  >
                     <div>
-                      <h3 className="text-2xl sm:text-3xl font-bold text-ice-50 tracking-tight">
-                        {pick(exp.role, lang)}
+                      <span className="inline-block text-[10px] uppercase tracking-widest text-blue-300 border border-blue-400/30 bg-blue-500/10 rounded-full px-2.5 py-0.5 mb-3">
+                        Published Paper · {pub.company}
+                      </span>
+                      <h3 className="text-xl font-bold text-ice-50 mb-2">
+                        {pick(pub.role, lang)}
                       </h3>
-                      <p className="text-ice-400 font-medium mt-1">
-                        {exp.company}
-                        <span className="text-ice-500/80 font-normal">
-                          {" · "}
-                          {pick(exp.location, lang)}
-                        </span>
+                      <p className="text-sm text-ice-300 leading-relaxed mb-4">
+                        {pick(pub.summary, lang)}
                       </p>
+                      <ul className="space-y-1.5 text-xs sm:text-sm text-ice-200 mb-5">
+                        {pub.bullets.map((b, i) => (
+                          <li key={i} className="flex gap-2">
+                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-none" />
+                            <span>{pick(b, lang)}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <span className="font-mono text-xs text-ice-100 px-3 py-1 rounded-full border border-ice-700/70 bg-ink-2/60 whitespace-nowrap">
-                      {pick(exp.period, lang)}
-                    </span>
-                  </header>
-
-                  <p className="text-ice-200 leading-relaxed mb-5">
-                    {pick(exp.summary, lang)}
-                  </p>
-
-                  {exp.bullets.length > 0 && (
-                    <ul className="space-y-2.5 mb-6">
-                      {exp.bullets.map((b, i) => (
-                        <li
-                          key={i}
-                          className="flex gap-3 text-ice-100 leading-relaxed"
-                        >
-                          <span className="mt-[0.65em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
-                          <span>{pick(b, lang)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {exp.stack.length > 0 && (
                     <div className="flex flex-wrap gap-1.5">
-                      {exp.stack.map((s) => (
-                        <span
-                          key={s}
-                          data-cursor="hover"
-                          className="frost-chip"
-                        >
-                          {s}
-                        </span>
+                      {pub.stack.map((s) => (
+                        <span key={s} className="frost-chip">{s}</span>
                       ))}
                     </div>
-                  )}
-                </Reveal>
-              ))}
+                  </Reveal>
+                ))}
+
+                <div className="space-y-5">
+                  {awards.map((aw, idx) => (
+                    <Reveal
+                      key={`aw-${idx}`}
+                      delay={idx * 90}
+                      className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm"
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                        <h3 className="text-base sm:text-lg font-bold text-ice-50">
+                          {pick(aw.role, lang)}
+                        </h3>
+                        <span className="font-mono text-xs text-ice-400">{pick(aw.period, lang)}</span>
+                      </div>
+                      <p className="text-xs text-ice-400 mb-2">{aw.company}</p>
+                      <p className="text-sm text-ice-200 leading-relaxed">{pick(aw.summary, lang)}</p>
+                      {aw.bullets.length > 0 && (
+                        <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-ice-300">
+                          {aw.bullets.map((b, i) => (
+                            <li key={i} className="flex gap-2">
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-ice-400 flex-none" />
+                              <span>{pick(b, lang)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
 

@@ -25,6 +25,7 @@ type Message = {
 };
 
 const QUICK_PROMPTS = [
+  "Contact & Email / Phone",
   "Summarize Janarthanan's internships",
   "Tell me about VaravuSelavu",
   "What Flutter & Mobile apps has he built?",
@@ -83,6 +84,53 @@ const LOCAL_CHUNKS: LocalChunk[] = [
 ];
 
 function localRagFallback(query: string): { answer: string; sources: Source[]; mode: string } {
+  const q = query.toLowerCase();
+  if (q.includes("email") || q.includes("mail") || q.includes("gmail")) {
+    return {
+      answer: `You can email **Janarthanan P** at **${EMAIL}**.`,
+      sources: [{ title: `Email ${EMAIL}`, category: "Contact", url: `mailto:${EMAIL}` }],
+      mode: "direct-intent",
+    };
+  }
+  if (
+    q.includes("phone") ||
+    q.includes("mobile number") ||
+    q.includes("call") ||
+    q.includes("whatsapp") ||
+    (q.includes("number") && !q.includes("isbn") && !q.includes("project"))
+  ) {
+    return {
+      answer: "Janarthanan P's phone number is **+91 94893 26089** (Vellore, Tamil Nadu, India).",
+      sources: [{ title: "Call +91 94893 26089", category: "Contact", url: "tel:+919489326089" }],
+      mode: "direct-intent",
+    };
+  }
+  if (q.includes("contact") || q.includes("reach") || q.includes("hire") || q.includes("location")) {
+    return {
+      answer:
+        `**Contact Janarthanan P**\n` +
+        `• **Email:** ${EMAIL}\n` +
+        `• **Phone:** +91 94893 26089\n` +
+        `• **Location:** Vellore, Tamil Nadu, India\n` +
+        `• **GitHub:** github.com/janarth-24\n` +
+        `• **LinkedIn:** linkedin.com/in/janarthanan-p-`,
+      sources: [
+        { title: "Email", category: "Contact", url: `mailto:${EMAIL}` },
+        { title: "Call +91 94893 26089", category: "Contact", url: "tel:+919489326089" },
+        { title: "LinkedIn", category: "Social", url: "https://www.linkedin.com/in/janarthanan-p-/" },
+        { title: "GitHub", category: "Social", url: "https://github.com/janarth-24" },
+      ],
+      mode: "direct-intent",
+    };
+  }
+  if (q.includes("resume") || q.includes("cv")) {
+    return {
+      answer: "You can view or download **Janarthanan P's Resume** directly using the link below.",
+      sources: [{ title: "Download Resume (PDF)", category: "Resume", url: "./resume.pdf" }],
+      mode: "direct-intent",
+    };
+  }
+
   const raw = query.toLowerCase().match(/[a-z0-9]+/g) ?? [];
   const expanded = [...raw];
   for (const t of raw) {

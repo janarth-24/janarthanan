@@ -19,8 +19,62 @@ SYNONYMS: dict[str, list[str]] = {
     "paper": ["publication", "research", "iccis", "isbn", "kidney"],
     "research": ["publication", "paper", "iccis", "isbn", "kidney"],
     "education": ["degree", "college", "cgpa", "university", "school"],
-    "contact": ["email", "phone", "github", "linkedin", "hire"],
+    "contact": ["email", "phone", "number", "mobile", "github", "linkedin", "hire", "vellore"],
+    "email": ["mail", "gmail", "contact", "janarthanangp24"],
+    "phone": ["number", "mobile", "call", "contact", "9489326089"],
+    "number": ["phone", "mobile", "contact", "9489326089"],
+    "cgpa": ["education", "college", "degree", "8.445", "anna"],
+    "resume": ["cv", "pdf", "download"],
 }
+
+
+def direct_intent_answer(query: str) -> dict[str, Any] | None:
+    q = query.lower()
+    if any(k in q for k in ("email", "mail", "gmail")):
+        return {
+            "answer": "You can email **Janarthanan P** at **janarthanangp24@gmail.com**.",
+            "sources": [
+                {"title": "Email Janarthanan", "category": "Contact", "url": "mailto:janarthanangp24@gmail.com"}
+            ],
+            "mode": "direct-intent",
+        }
+    if any(k in q for k in ("phone", "mobile number", "call", "contact number", "whatsapp")) or (
+        "number" in q and not any(k in q for k in ("isbn", "project"))
+    ):
+        return {
+            "answer": "Janarthanan P's phone number is **+91 94893 26089** (Vellore, Tamil Nadu, India).",
+            "sources": [
+                {"title": "Call +91 94893 26089", "category": "Contact", "url": "tel:+919489326089"}
+            ],
+            "mode": "direct-intent",
+        }
+    if any(k in q for k in ("contact", "reach", "hire", "location", "address")):
+        return {
+            "answer": (
+                "**Contact Janarthanan P**\n"
+                "• **Email:** janarthanangp24@gmail.com\n"
+                "• **Phone:** +91 94893 26089\n"
+                "• **Location:** Vellore, Tamil Nadu, India\n"
+                "• **GitHub:** github.com/janarth-24\n"
+                "• **LinkedIn:** linkedin.com/in/janarthanan-p-"
+            ),
+            "sources": [
+                {"title": "Email", "category": "Contact", "url": "mailto:janarthanangp24@gmail.com"},
+                {"title": "Call +91 94893 26089", "category": "Contact", "url": "tel:+919489326089"},
+                {"title": "LinkedIn", "category": "Social", "url": "https://www.linkedin.com/in/janarthanan-p-/"},
+                {"title": "GitHub", "category": "Social", "url": "https://github.com/janarth-24"},
+            ],
+            "mode": "direct-intent",
+        }
+    if any(k in q for k in ("resume", "cv")):
+        return {
+            "answer": "You can view or download **Janarthanan P's Resume** directly using the link below.",
+            "sources": [
+                {"title": "Download Resume (PDF)", "category": "Resume", "url": "./resume.pdf"}
+            ],
+            "mode": "direct-intent",
+        }
+    return None
 
 
 def tokenize(text: str) -> list[str]:
@@ -86,6 +140,10 @@ class PortfolioRAG:
         return [item[1] for item in scored[:top_k]]
 
     def answer(self, query: str) -> dict[str, Any]:
+        direct = direct_intent_answer(query)
+        if direct is not None:
+            return direct
+
         retrieved = self.retrieve(query, top_k=3)
         sources = [
             {

@@ -87,10 +87,17 @@
     "content": "B.E. in Computer Science and Engineering at Annai Mira College of Engineering and Technology (Anna University, 2023-2027, CGPA 8.445/10). Higher Secondary (Class XII) at Dr. Natarajan Matric Hr. Sec. School (2023, 80.5%). Achievements: Treasurer of IDC-AMECT Student Club, Smart India Hackathon (SIH), MSME Idea Hackathon 4.0 & 5.0, and IDC Nexus Hackathon."
   },
   {
-    "id": "skills-contact",
-    "category": "Skills & Contact",
-    "title": "Technical Skills & Contact Information",
+    "id": "contact-details",
+    "category": "Contact",
+    "title": "Contact Details — Email, Phone, Location & Social Links",
     "url": "mailto:janarthanangp24@gmail.com",
-    "content": "Skills: Python, Java, JavaScript, TypeScript, C, C++, Dart, HTML5, CSS3, React, Next.js, Flutter, React Native, Bootstrap, FastAPI, Flask, REST APIs, Supabase, Firebase, PostgreSQL, MySQL, SQLite, Git, GitHub, VS Code, Docker, AI, Machine Learning, and Workflow Automation. Contact: janarthanangp24@gmail.com, +91 94893 26089, GitHub github.com/janarth-24, LinkedIn linkedin.com/in/janarthanan-p-."
+    "content": "Email: janarthanangp24@gmail.com. Phone / Mobile Number: +91 94893 26089. Location: Vellore, Tamil Nadu, India. GitHub: https://github.com/janarth-24. LinkedIn: https://www.linkedin.com/in/janarthanan-p-/. Portfolio: https://janarthanan-seven.vercel.app/."
+  },
+  {
+    "id": "skills-summary",
+    "category": "Skills",
+    "title": "Technical Skills & Stack",
+    "url": "https://github.com/janarth-24",
+    "content": "Programming: Python, Java, JavaScript, TypeScript, C, C++, Dart. Frontend & Mobile: HTML5, CSS3, React, Next.js, Flutter, React Native, Bootstrap. Backend & APIs: FastAPI, Flask, REST APIs, Supabase, Firebase. Databases: PostgreSQL, MySQL, SQLite, Cloud Firestore. Tools & Interests: Git, GitHub, VS Code, Docker, Artificial Intelligence, Machine Learning, Workflow Automation."
   }
 ]

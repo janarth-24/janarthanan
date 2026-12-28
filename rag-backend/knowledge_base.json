@@ -1,0 +1,96 @@
+[
+  {
+    "id": "profile",
+    "category": "Profile",
+    "title": "Janarthanan P — Software Developer",
+    "url": "https://janarthanan-seven.vercel.app/",
+    "content": "Janarthanan P is a final-year Computer Science and Engineering student at Annai Mira College of Engineering and Technology (Anna University, 2023-2027, CGPA 8.445/10) in Vellore, India. He specializes in Software Development, Full Stack Web Development, Python, Flutter, and Artificial Intelligence / Machine Learning."
+  },
+  {
+    "id": "project-varavuselavu",
+    "category": "Project",
+    "title": "VaravuSelavu (Personal Finance & Investment Tracker)",
+    "url": "https://varavu-selavu-sigma.vercel.app",
+    "repo": "https://github.com/janarth-24/VaravuSelavu",
+    "content": "VaravuSelavu is a full-stack personal finance, cashflow, and investment tracker for Web and Mobile. Built with React, TypeScript, FastAPI, Python, PostgreSQL, React Native, and Expo. Features include income/expense/transfer logging across Cash, Bank, UPI, Card, and Wallet accounts, carry-forward summaries, investment portfolio tracking, budgets, bill reminders, savings goals, and CSV/PDF statement export."
+  },
+  {
+    "id": "project-aquanova",
+    "category": "Project",
+    "title": "Aquanova (Califnco Water Purifier E-Commerce)",
+    "url": "https://aquanova-blond.vercel.app",
+    "repo": "https://github.com/janarth-24/aquanova",
+    "content": "Aquanova is a full-stack water purifier e-commerce system built with React Native (Expo Router, TypeScript) for Customer & Dealer mobile apps, React (Vite, TypeScript) for the Admin Web Panel, Firebase (Auth, Firestore, Cloud Functions, FCM), Razorpay, OpenStreetMap, Cloudinary, and n8n AI Instagram automation."
+  },
+  {
+    "id": "project-attendance",
+    "category": "Project",
+    "title": "Academic Management (Attendance)",
+    "url": "https://github.com/janarth-24/attendance",
+    "content": "Academic Management (Attendance) is a cross-platform Flutter and Dart mobile application backed by Firebase and Cloud Functions. It features live GPS-based geofencing attendance verification so students can check in only within the classroom radius, plus student, teacher, and administrator modules."
+  },
+  {
+    "id": "project-kidney",
+    "category": "Project",
+    "title": "Kidney Disease Prediction using Machine Learning",
+    "url": "https://github.com/janarth-24/kidney-disease-prediction",
+    "content": "A machine learning system in Python and Scikit-learn to classify patients based on clinical attributes and identify kidney disease risk levels. Includes data preprocessing, feature scaling, exploratory data analysis, and model comparison across SVM, Random Forest, and XGBoost."
+  },
+  {
+    "id": "project-tomato",
+    "category": "Project",
+    "title": "Tomato Plant Disease Detection & Yield Loss Prediction",
+    "url": "https://github.com/janarth-24/ai-projects-",
+    "content": "A deep learning computer vision project built with Python, TensorFlow, OpenCV, Flask, HTML, CSS, and JavaScript. Trained on tomato leaf images to classify plant diseases, estimate crop yield loss based on severity, and serve real-time predictions via a Flask backend."
+  },
+  {
+    "id": "project-mastersk",
+    "category": "Project",
+    "title": "Master SK Academy Website",
+    "url": "https://master-sk-academy.vercel.app",
+    "repo": "https://github.com/janarth-24/Master_SK_Academy",
+    "content": "A responsive educational website for Master SK Academy in Vellore built with HTML5, CSS3, JavaScript, and Bootstrap, featuring course listings, academic details, and contact sections."
+  },
+  {
+    "id": "exp-starvik",
+    "category": "Experience",
+    "title": "Flutter Developer Intern — Starvik Solution Pvt Ltd",
+    "url": "https://drive.google.com/file/d/1vKZOhTlWNUED2uZn-hiZbyHcxECY89ac/view?usp=sharing",
+    "content": "Flutter Developer Intern at Starvik Solution Pvt Ltd (June 2026 - July 2026, Vellore, India). Developed cross-platform Android and iOS mobile apps using Flutter and Dart, designed responsive Material Design UIs, and integrated REST APIs and Firebase (Authentication and Cloud Firestore)."
+  },
+  {
+    "id": "exp-neuraglobal",
+    "category": "Experience",
+    "title": "Full Stack Developer Intern — NeuraGlobal",
+    "url": "https://drive.google.com/file/d/12RAcERrRLzKnFxccdTjIxlwUYuCJn8og/view?usp=sharing",
+    "content": "Full Stack Developer Intern at NeuraGlobal (February 2026 - March 2026, Vellore, India). Contributed to Lingua AI, an AI-powered language learning platform, developing frontend and backend modules with React, Flask, Python, REST APIs, and SQL database operations."
+  },
+  {
+    "id": "exp-edunet",
+    "category": "Experience",
+    "title": "AI & IBM Cloud Technologies Intern — Edunet Foundation (IBM SkillsBuild)",
+    "url": "https://drive.google.com/file/d/1k1cUnhRpOLbEhJC49ClVrAxweFuF4vdX/view?usp=sharing",
+    "content": "Completed a 4-week internship (June 2025 - July 2025) focused on Artificial Intelligence and IBM Cloud Technologies, applying machine learning concepts, AI workflows, data analysis, and cloud computing fundamentals."
+  },
+  {
+    "id": "publication-iccis",
+    "category": "Publication",
+    "title": "Published Research Paper — ICCIS 3.0 (ISBN: 978-93-94412-34-7)",
+    "url": "./resume.pdf",
+    "content": "Published 'A Comprehensive Study of Artificial Intelligence Applications in Kidney Disease and Future Directions for Research' in the Proceedings of the Third International Conference on Cyber & Information Security (ICCIS 3.0), organized by Dwaraka Doss Goverdhan Doss Vaishnav College, Chennai, September 2025. ISBN: 978-93-94412-34-7."
+  },
+  {
+    "id": "education-achievements",
+    "category": "Education & Achievements",
+    "title": "Education, Leadership & Hackathons",
+    "url": "./resume.pdf",
+    "content": "B.E. in Computer Science and Engineering at Annai Mira College of Engineering and Technology (Anna University, 2023-2027, CGPA 8.445/10). Higher Secondary (Class XII) at Dr. Natarajan Matric Hr. Sec. School (2023, 80.5%). Achievements: Treasurer of IDC-AMECT Student Club, Smart India Hackathon (SIH), MSME Idea Hackathon 4.0 & 5.0, and IDC Nexus Hackathon."
+  },
+  {
+    "id": "skills-contact",
+    "category": "Skills & Contact",
+    "title": "Technical Skills & Contact Information",
+    "url": "mailto:janarthanangp24@gmail.com",
+    "content": "Skills: Python, Java, JavaScript, TypeScript, C, C++, Dart, HTML5, CSS3, React, Next.js, Flutter, React Native, Bootstrap, FastAPI, Flask, REST APIs, Supabase, Firebase, PostgreSQL, MySQL, SQLite, Git, GitHub, VS Code, Docker, AI, Machine Learning, and Workflow Automation. Contact: janarthanangp24@gmail.com, +91 94893 26089, GitHub github.com/janarth-24, LinkedIn linkedin.com/in/janarthanan-p-."
+  }
+]

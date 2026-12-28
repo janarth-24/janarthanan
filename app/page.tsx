@@ -11,6 +11,7 @@ import SkillsSection from "@/components/sections/SkillsSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import TimelineSection from "@/components/sections/TimelineSection";
 import ContactSection from "@/components/sections/ContactSection";
+import RagAssistant from "@/components/RagAssistant";
 
 export default function Home() {
   const [activeProject, setActiveProject] = useState<ProjectDetail | null>(null);
@@ -120,6 +121,7 @@ export default function Home() {
           project={activeProject}
           onClose={() => setActiveProject(null)}
         />
+        <RagAssistant />
       </div>
     </SmoothScroll>
   );

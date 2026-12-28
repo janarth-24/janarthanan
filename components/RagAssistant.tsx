@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   ACHIEVEMENTS,
   EDUCATION,
@@ -38,18 +38,29 @@ type LocalChunk = {
   content: string;
 };
 
+const SYNONYMS: Record<string, string[]> = {
+  flutter: ["mobile", "dart", "android", "attendance", "starvik"],
+  mobile: ["flutter", "expo", "react", "native", "android", "apk"],
+  ai: ["machine", "learning", "deep", "tensorflow", "scikit", "kidney", "tomato", "iccis"],
+  ml: ["machine", "learning", "svm", "xgboost", "kidney", "tomato"],
+  internship: ["intern", "experience", "starvik", "neuraglobal", "edunet", "ibm"],
+  internships: ["intern", "experience", "starvik", "neuraglobal", "edunet", "ibm"],
+  paper: ["publication", "research", "iccis", "isbn", "kidney"],
+  research: ["publication", "paper", "iccis", "isbn", "kidney"],
+};
+
 const LOCAL_CHUNKS: LocalChunk[] = [
   ...PROJECTS.map((p) => ({
     title: p.name.en,
     category: `Project · ${p.category}`,
     url: p.url || p.github,
-    content: `${p.name.en} (${p.category}): ${p.desc.en} Stack: ${p.stack.join(", ")}. Features: ${p.features.join("; ")}`,
+    content: `${p.desc.en} Stack: ${p.stack.join(", ")}. Features: ${p.features.join("; ")}`,
   })),
   ...EXPERIENCES.map((e) => ({
     title: `${e.role} — ${e.company}`,
     category: "Experience",
     url: e.certificates[0]?.url,
-    content: `${e.role} at ${e.company} (${e.period}, ${e.location}). ${e.bullets.join(" ")} Stack: ${e.stack.join(", ")}.`,
+    content: `${e.period} (${e.location}). ${e.bullets.join(" ")} Stack: ${e.stack.join(", ")}.`,
   })),
   {
     title: PUBLICATION.title,
@@ -72,12 +83,21 @@ const LOCAL_CHUNKS: LocalChunk[] = [
 ];
 
 function localRagFallback(query: string): { answer: string; sources: Source[]; mode: string } {
-  const tokens = query.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  const raw = query.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  const expanded = [...raw];
+  for (const t of raw) {
+    if (SYNONYMS[t]) expanded.push(...SYNONYMS[t]);
+  }
+  const rawSet = new Set(raw);
+
   const scored = LOCAL_CHUNKS.map((chunk) => {
-    const hay = `${chunk.title} ${chunk.category} ${chunk.content}`.toLowerCase();
+    const titleHay = `${chunk.title} ${chunk.category}`.toLowerCase();
+    const bodyHay = chunk.content.toLowerCase();
     let score = 0;
-    for (const tok of tokens) {
-      if (hay.includes(tok)) score += 1;
+    for (const tok of expanded) {
+      const weight = rawSet.has(tok) ? 2 : 0.7;
+      if (titleHay.includes(tok)) score += 3 * weight;
+      if (bodyHay.includes(tok)) score += 1 * weight;
     }
     return { score, chunk };
   }).sort((a, b) => b.score - a.score);
@@ -87,22 +107,59 @@ function localRagFallback(query: string): { answer: string; sources: Source[]; m
   );
 
   return {
-    answer: top.map((c) => `• ${c.title}\n  ${c.content}`).join("\n\n"),
+    answer:
+      "Based on Janarthanan's verified portfolio:\n\n" +
+      top.map((c) => `**${c.title}**\n${c.content}`).join("\n\n"),
     sources: top.map((c) => ({ title: c.title, category: c.category, url: c.url })),
     mode: "local-rag",
   };
 }
 
+function renderFormattedText(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={i} className="font-semibold text-cyan-200">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <Fragment key={i}>{part}</Fragment>;
+  });
+}
+
+const INITIAL_MESSAGE: Message = {
+  role: "assistant",
+  text: "Hi! I'm **Janarthanan's Portfolio AI** (RAG). Ask me anything about his projects, internships, technical skills, or ICCIS 3.0 research paper.",
+};
+
 export default function RagAssistant() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      text: "Hi! I'm Janarthanan's Portfolio RAG Assistant. Ask me about his projects, internships, skills, or research paper.",
-    },
-  ]);
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+  const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
+  const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      endRef.current?.scrollIntoView({ behavior: "auto" });
+    }
+  }, [messages, open]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen((v) => !v);
+      } else if (e.key === "Escape" && open) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const ask = async (question: string) => {
     const q = question.trim();
@@ -154,25 +211,38 @@ export default function RagAssistant() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50">
       {open && (
-        <div className="mb-3 w-[calc(100vw-2.5rem)] sm:w-[390px] rounded-2xl border border-cyan-500/30 bg-[#070b18]/95 backdrop-blur-md shadow-[0_0_40px_rgba(34,211,238,0.18)] overflow-hidden flex flex-col max-h-[520px]">
+        <div className="mb-3 w-[calc(100vw-1.5rem)] sm:w-[420px] rounded-2xl border border-cyan-500/35 bg-[#070b18]/95 backdrop-blur-md shadow-[0_0_45px_rgba(34,211,238,0.2)] overflow-hidden flex flex-col max-h-[560px]">
           {/* Header */}
-          <div className="px-4 py-3 border-b border-white/10 bg-[#04060d] flex items-center justify-between">
+          <div className="px-4 py-3 border-b border-white/10 bg-[#04060d] flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
               <span className="text-xs font-mono font-semibold text-white">
                 Janarthanan RAG AI
               </span>
+              <span className="hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400">
+                Ctrl+K
+              </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close AI assistant"
-              className="text-xs text-slate-400 hover:text-white cursor-pointer px-1.5 py-0.5"
-            >
-              ✕
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setMessages([INITIAL_MESSAGE])}
+                title="Reset chat"
+                className="text-[11px] font-mono text-slate-400 hover:text-cyan-300 px-2 py-1 rounded hover:bg-white/5 cursor-pointer"
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close AI assistant"
+                className="text-xs text-slate-400 hover:text-white cursor-pointer px-1.5 py-1"
+              >
+                ✕
+              </button>
+            </div>
           </div>
 
           {/* Messages */}
@@ -180,28 +250,47 @@ export default function RagAssistant() {
             {messages.map((m, idx) => (
               <div
                 key={idx}
-                className={`rounded-xl p-3 whitespace-pre-line leading-relaxed ${
+                className={`rounded-xl p-3.5 whitespace-pre-line leading-relaxed ${
                   m.role === "user"
                     ? "ml-8 bg-gradient-to-r from-cyan-600/30 to-violet-600/30 border border-cyan-400/30 text-white"
-                    : "mr-4 bg-[#04060d] border border-white/10 text-slate-200"
+                    : "mr-2 bg-[#04060d] border border-white/10 text-slate-200"
                 }`}
               >
-                <p>{m.text}</p>
-                {m.sources && m.sources.length > 0 && (
-                  <div className="mt-2.5 pt-2 border-t border-white/10 flex flex-wrap gap-1.5">
-                    {m.sources.map((s) =>
-                      s.url ? (
-                        <a
-                          key={s.title}
-                          href={s.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-500/20"
-                        >
-                          {s.title} ↗
-                        </a>
-                      ) : null
+                <div>{renderFormattedText(m.text)}</div>
+
+                {m.role === "assistant" && idx > 0 && (
+                  <div className="mt-2.5 pt-2 border-t border-white/10 space-y-2">
+                    {m.sources && m.sources.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {m.sources.map((s) =>
+                          s.url ? (
+                            <a
+                              key={s.title}
+                              href={s.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-500/20"
+                            >
+                              {s.title} ↗
+                            </a>
+                          ) : null
+                        )}
+                      </div>
                     )}
+                    <div className="flex items-center justify-between text-[10px] font-mono text-slate-500">
+                      <span>{m.mode || "rag"}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(m.text.replace(/\*\*/g, ""));
+                          setCopiedIdx(idx);
+                          setTimeout(() => setCopiedIdx(null), 1500);
+                        }}
+                        className="hover:text-cyan-300 cursor-pointer"
+                      >
+                        {copiedIdx === idx ? "Copied ✓" : "Copy"}
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
@@ -211,6 +300,7 @@ export default function RagAssistant() {
                 Retrieving portfolio context...
               </div>
             )}
+            <div ref={endRef} />
           </div>
 
           {/* Quick Prompts */}

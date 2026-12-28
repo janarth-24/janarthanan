@@ -8,13 +8,35 @@ from typing import Any
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 
+SYNONYMS: dict[str, list[str]] = {
+    "flutter": ["mobile", "dart", "android", "ios", "attendance", "starvik"],
+    "mobile": ["flutter", "expo", "react", "native", "android", "apk"],
+    "ai": ["machine", "learning", "deep", "tensorflow", "scikit", "kidney", "tomato", "iccis"],
+    "ml": ["machine", "learning", "svm", "xgboost", "random", "forest", "kidney", "tomato"],
+    "internship": ["intern", "experience", "starvik", "neuraglobal", "edunet", "ibm"],
+    "internships": ["intern", "experience", "starvik", "neuraglobal", "edunet", "ibm"],
+    "experience": ["intern", "starvik", "neuraglobal", "edunet"],
+    "paper": ["publication", "research", "iccis", "isbn", "kidney"],
+    "research": ["publication", "paper", "iccis", "isbn", "kidney"],
+    "education": ["degree", "college", "cgpa", "university", "school"],
+    "contact": ["email", "phone", "github", "linkedin", "hire"],
+}
+
 
 def tokenize(text: str) -> list[str]:
     return TOKEN_RE.findall(text.lower())
 
 
+def expand_query(tokens: list[str]) -> list[str]:
+    expanded = list(tokens)
+    for tok in tokens:
+        if tok in SYNONYMS:
+            expanded.extend(SYNONYMS[tok])
+    return expanded
+
+
 class PortfolioRAG:
-    """Lightweight TF-IDF + optional Gemini RAG engine over Janarthanan's verified portfolio data."""
+    """Weighted TF-IDF + synonym-expanded RAG engine with optional Gemini 2.5 Flash synthesis."""
 
     def __init__(self, kb_path: Path | None = None) -> None:
         path = kb_path or Path(__file__).parent / "knowledge_base.json"
@@ -25,26 +47,35 @@ class PortfolioRAG:
             tokenize(f"{c['title']} {c['category']} {c['content']}")
             for c in self.chunks
         ]
+        self.title_tokens = [
+            set(tokenize(f"{c['title']} {c['category']}")) for c in self.chunks
+        ]
         self.doc_freq: Counter[str] = Counter()
         for tokens in self.doc_tokens:
             self.doc_freq.update(set(tokens))
         self.n_docs = len(self.chunks)
 
     def retrieve(self, query: str, top_k: int = 3) -> list[dict[str, Any]]:
-        q_tokens = tokenize(query)
-        if not q_tokens:
+        raw_tokens = tokenize(query)
+        if not raw_tokens:
             return self.chunks[:top_k]
 
+        q_tokens = expand_query(raw_tokens)
         q_counts = Counter(q_tokens)
+        raw_set = set(raw_tokens)
         scored: list[tuple[float, dict[str, Any]]] = []
 
-        for chunk, d_tokens in zip(self.chunks, self.doc_tokens):
+        for chunk, d_tokens, t_tokens in zip(
+            self.chunks, self.doc_tokens, self.title_tokens
+        ):
             d_counts = Counter(d_tokens)
             score = 0.0
             for term, q_tf in q_counts.items():
                 if term in d_counts:
                     idf = math.log((self.n_docs + 1) / (self.doc_freq[term] + 1)) + 1.0
-                    score += (1 + math.log(d_counts[term])) * q_tf * idf
+                    weight = 2.0 if term in raw_set else 0.7
+                    title_boost = 2.5 if term in t_tokens else 1.0
+                    score += (1 + math.log(d_counts[term])) * q_tf * idf * weight * title_boost
             if score > 0:
                 norm = math.sqrt(len(d_tokens) or 1)
                 scored.append((score / norm, chunk))
@@ -94,11 +125,10 @@ class PortfolioRAG:
             except Exception:
                 pass
 
-        # Deterministic grounded synthesis when GEMINI_API_KEY is not set
-        summary_lines = [f"• **{c['title']}**: {c['content']}" for c in retrieved]
+        summary_lines = [f"**{c['title']}**\n{c['content']}" for c in retrieved]
         return {
-            "answer": "Here is what I found from Janarthanan's verified portfolio:\n\n"
+            "answer": "Based on Janarthanan's verified portfolio:\n\n"
             + "\n\n".join(summary_lines),
             "sources": sources,
-            "mode": "tfidf-rag",
+            "mode": "fastapi-rag",
         }
